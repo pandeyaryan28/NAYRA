@@ -284,6 +284,44 @@ describe('NAYRA Built-in CA Tracker — Digital Economics Exercises Integration'
       fireEvent.keyDown(window, { key: 'ArrowLeft' });
       expect(screen.getByText(/Economists regard decision making as important because:/i)).toBeInTheDocument();
     });
+
+    it('engages true viewport fullscreen mode via portal to document.body, bypassing AppShell sidebar constraints', () => {
+      const { container } = render(
+        <div id="mock-app-shell">
+          <div id="mock-sidebar">Sidebar</div>
+          <div className="view-enter">
+            <ExerciseSessionView
+              chapterNumber={1}
+              chapterId="eco-ch-01"
+              chapterTitle="Nature & Scope of Business Economics"
+              mode="practice"
+              questions={mockQuestions}
+              onComplete={vi.fn()}
+              onExit={vi.fn()}
+            />
+          </div>
+        </div>
+      );
+
+      // Initially, ExerciseSessionView is inside .view-enter
+      expect(container.querySelector('.view-enter')?.querySelector('.max-w-6xl')).toBeInTheDocument();
+
+      // Press 'f' to toggle Fullscreen Mode
+      fireEvent.keyDown(window, { key: 'f' });
+
+      // When fullscreen is active, it must be portaled directly to document.body outside #mock-app-shell
+      const fullscreenContainer = document.body.querySelector('.fixed.inset-0.z-\\[999999\\]');
+      expect(fullscreenContainer).toBeInTheDocument();
+      expect(fullscreenContainer?.parentElement).toBe(document.body);
+      expect(document.getElementById('mock-app-shell')?.contains(fullscreenContainer)).toBe(false);
+
+      // Press 'f' again to exit Fullscreen Mode
+      fireEvent.keyDown(window, { key: 'f' });
+
+      // Reverts cleanly to standard layout
+      expect(document.body.querySelector('.fixed.inset-0.z-\\[999999\\]')).not.toBeInTheDocument();
+      expect(container.querySelector('.view-enter')?.querySelector('.max-w-6xl')).toBeInTheDocument();
+    });
   });
 
   describe('4. QuestionPalette Internal Filtering', () => {

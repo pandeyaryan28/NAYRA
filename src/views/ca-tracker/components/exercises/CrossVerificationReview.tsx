@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   CheckCircle2,
   XCircle,
@@ -48,29 +49,53 @@ export const CrossVerificationReview: React.FC<CrossVerificationReviewProps> = (
   const [highlightedQuestionId, setHighlightedQuestionId] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Fullscreen Mode Toggle (HTML5 Fullscreen API with Viewport Immersive Fallback)
+  // Fullscreen Mode Toggle (HTML5 Fullscreen API with Viewport Immersive Body Portal)
   const toggleFullscreen = useCallback(async () => {
     try {
-      if (!document.fullscreenElement && !isFullscreen) {
-        if (document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
-        }
+      const isCurrentlyFs = Boolean(
+        document.fullscreenElement ||
+        (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement
+      );
+
+      if (!isCurrentlyFs && !isFullscreen) {
         setIsFullscreen(true);
-      } else {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          await document.exitFullscreen();
+        try {
+          if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+          } else if ((document.documentElement as unknown as { webkitRequestFullscreen?: () => Promise<void> }).webkitRequestFullscreen) {
+            await (document.documentElement as unknown as { webkitRequestFullscreen: () => Promise<void> }).webkitRequestFullscreen();
+          }
+        } catch (err) {
+          console.warn('Native requestFullscreen unavailable or rejected, active via portal fallback:', err);
         }
+      } else {
         setIsFullscreen(false);
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (
+            (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement &&
+            (document as unknown as { webkitExitFullscreen?: () => Promise<void> }).webkitExitFullscreen
+          ) {
+            await (document as unknown as { webkitExitFullscreen: () => Promise<void> }).webkitExitFullscreen();
+          }
+        } catch (err) {
+          console.warn('Exit fullscreen rejected:', err);
+        }
       }
     } catch {
-      // Graceful fallback for browser restrictions / iframes
       setIsFullscreen((prev) => !prev);
     }
   }, [isFullscreen]);
 
+  // Synchronize native browser fullscreen changes (e.g. Esc key pressed)
   useEffect(() => {
     const handleFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
+      const isFs = Boolean(
+        document.fullscreenElement ||
+        (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement
+      );
+      setIsFullscreen(isFs);
     };
     document.addEventListener('fullscreenchange', handleFsChange);
     document.addEventListener('webkitfullscreenchange', handleFsChange);
@@ -79,6 +104,17 @@ export const CrossVerificationReview: React.FC<CrossVerificationReviewProps> = (
       document.removeEventListener('webkitfullscreenchange', handleFsChange);
     };
   }, []);
+
+  // Body scroll lock during immersive fullscreen
+  useEffect(() => {
+    if (isFullscreen && typeof document !== 'undefined') {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+  }, [isFullscreen]);
 
   // Keyboard shortcut [F] to toggle fullscreen review mode
   useEffect(() => {
@@ -229,12 +265,12 @@ export const CrossVerificationReview: React.FC<CrossVerificationReviewProps> = (
             'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30',
         };
 
-  return (
+  const content = (
     <div
       className={cn(
         'flex flex-col select-none transition-all duration-300',
         isFullscreen
-          ? 'fixed inset-0 z-[100] w-screen h-screen overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-4 sm:p-6 lg:p-8 gap-6'
+          ? 'fixed inset-0 z-[999999] w-screen h-screen overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-4 sm:p-6 lg:p-8 gap-6'
           : 'min-h-[calc(100vh-5rem)] max-w-6xl mx-auto px-4 py-6 gap-6'
       )}
     >
@@ -825,4 +861,10 @@ export const CrossVerificationReview: React.FC<CrossVerificationReviewProps> = (
     </div>
   </div>
 );
+
+if (isFullscreen && typeof document !== 'undefined') {
+  return createPortal(content, document.body);
+}
+
+return content;
 };

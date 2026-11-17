@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Clock,
   Bookmark,
@@ -63,28 +64,53 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
   const [showPracticeAnswer, setShowPracticeAnswer] = useState<Record<string, boolean>>({});
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Fullscreen Mode Toggle
+  // Fullscreen Mode Toggle (HTML5 Fullscreen API with Viewport Immersive Body Portal)
   const toggleFullscreen = useCallback(async () => {
     try {
-      if (!document.fullscreenElement && !isFullscreen) {
-        if (document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
-        }
+      const isCurrentlyFs = Boolean(
+        document.fullscreenElement ||
+        (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement
+      );
+
+      if (!isCurrentlyFs && !isFullscreen) {
         setIsFullscreen(true);
-      } else {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          await document.exitFullscreen();
+        try {
+          if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+          } else if ((document.documentElement as unknown as { webkitRequestFullscreen?: () => Promise<void> }).webkitRequestFullscreen) {
+            await (document.documentElement as unknown as { webkitRequestFullscreen: () => Promise<void> }).webkitRequestFullscreen();
+          }
+        } catch (err) {
+          console.warn('Native requestFullscreen unavailable or rejected, active via portal fallback:', err);
         }
+      } else {
         setIsFullscreen(false);
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (
+            (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement &&
+            (document as unknown as { webkitExitFullscreen?: () => Promise<void> }).webkitExitFullscreen
+          ) {
+            await (document as unknown as { webkitExitFullscreen: () => Promise<void> }).webkitExitFullscreen();
+          }
+        } catch (err) {
+          console.warn('Exit fullscreen rejected:', err);
+        }
       }
     } catch {
       setIsFullscreen((prev) => !prev);
     }
   }, [isFullscreen]);
 
+  // Synchronize native browser fullscreen changes (e.g. Esc key pressed)
   useEffect(() => {
     const handleFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
+      const isFs = Boolean(
+        document.fullscreenElement ||
+        (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement
+      );
+      setIsFullscreen(isFs);
     };
     document.addEventListener('fullscreenchange', handleFsChange);
     document.addEventListener('webkitfullscreenchange', handleFsChange);
@@ -93,6 +119,17 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
       document.removeEventListener('webkitfullscreenchange', handleFsChange);
     };
   }, []);
+
+  // Body scroll lock during immersive fullscreen
+  useEffect(() => {
+    if (isFullscreen && typeof document !== 'undefined') {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+  }, [isFullscreen]);
 
   // Timer states (60 seconds per question allocated in exam mode)
   const initialExamSeconds = questions.length * 60;
@@ -301,12 +338,12 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
   const progressPercentage = totalQuestions > 0 ? Math.round(((currentIndex + 1) / totalQuestions) * 100) : 0;
   const displayUnitTitle = unitTitle || currentQ?.unitTitle;
 
-  return (
+  const content = (
     <div
       className={cn(
         'flex flex-col select-none transition-all duration-300',
         isFullscreen
-          ? 'fixed inset-0 z-[100] w-screen h-screen overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-4 sm:p-6 lg:p-8 gap-5'
+          ? 'fixed inset-0 z-[999999] w-screen h-screen overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-4 sm:p-6 lg:p-8 gap-5'
           : 'min-h-[calc(100vh-5rem)] max-w-6xl mx-auto px-4 py-5 gap-5'
       )}
     >
@@ -775,4 +812,10 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
       )}
     </div>
   );
+
+  if (isFullscreen && typeof document !== 'undefined') {
+    return createPortal(content, document.body);
+  }
+
+  return content;
 };
