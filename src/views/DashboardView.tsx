@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Calendar,
@@ -8,8 +8,7 @@ import {
   UtensilsCrossed,
   ArrowRight,
   Play,
-  BookOpen,
-  Cpu,
+  AlertCircle,
 } from 'lucide-react';
 import { useData } from '@/context/DataContext';
 import { useFocus } from '@/context/FocusContext';
@@ -17,11 +16,29 @@ import { Button } from '@/components/common/Button';
 import { Badge } from '@/components/common/Badge';
 import { HStack, VStack, Spacer } from '@/components/swiftui/SwiftUIStack';
 import { SwiftUIGauge, RingData } from '@/components/swiftui/SwiftUIGauge';
-import { formatTimeRange, formatSecondsToHoursMinutes, getTodayDateString } from '@/lib/utils';
+import {
+  formatTimeRange,
+  formatSecondsToHoursMinutes,
+  getTodayDateString,
+  formatGoogleTasksDue,
+} from '@/lib/utils';
+import { isTaskInList } from '@/views/TasksView';
+import { isPast, isToday, parseISO } from 'date-fns';
+import { TaskItem, TaskPriority } from '@/types';
 
 export const DashboardView: React.FC = () => {
   const navigate = useNavigate();
-  const { events, tasks, habits, calorieEntries, settings, toggleTaskComplete, focusStats, toggleHabitDate } = useData();
+  const {
+    events,
+    tasks,
+    taskLists,
+    habits,
+    calorieEntries,
+    settings,
+    toggleTaskComplete,
+    focusStats,
+    toggleHabitDate,
+  } = useData();
   const { timerState, remainingSeconds, startTimer, selectTask } = useFocus();
 
   const todayStr = getTodayDateString();
@@ -31,7 +48,122 @@ export const DashboardView: React.FC = () => {
     .filter((e) => e.start.startsWith(todayStr))
     .sort((a, b) => a.start.localeCompare(b.start));
 
-  const pendingTasks = tasks.filter((t) => t.status === 'needsAction').slice(0, 5);
+  // Resolve user's primary "My Tasks" default list
+  const defaultList = useMemo(() => {
+    return (
+      taskLists.find(
+        (l) => l.isDefault || l.id === 'list_default' || (l.title || '').trim().toLowerCase() === 'my tasks'
+      ) || taskLists[0]
+    );
+  }, [taskLists]);
+
+  // Priority tasks: strictly from user's "My Tasks" list and active (uncompleted, unarchived)
+  const activeMyTasks = useMemo(() => {
+    return tasks.filter((t) => {
+      if (t.status === 'completed' || t.completed || t.archived) return false;
+      if (defaultList) {
+        return isTaskInList(t, defaultList, taskLists);
+      }
+      return (
+        !t.taskListId ||
+        t.taskListId === 'list_default' ||
+        t.taskListId === '@default' ||
+        (t.taskListName || '').trim().toLowerCase() === 'my tasks'
+      );
+    });
+  }, [tasks, defaultList, taskLists]);
+
+  // Helper functions for task categorization
+  const isMissedTask = (t: TaskItem): boolean => {
+    if (!t.due || t.due.trim() === '') return false;
+    try {
+      const parsed = parseISO(t.due);
+      if (isNaN(parsed.getTime())) return false;
+      return isPast(parsed) && !isToday(parsed);
+    } catch {
+      return false;
+    }
+  };
+
+  const isTodayTask = (t: TaskItem): boolean => {
+    if (!t.due || t.due.trim() === '') return false;
+    try {
+      const parsed = parseISO(t.due);
+      if (isNaN(parsed.getTime())) return false;
+      return isToday(parsed);
+    } catch {
+      return false;
+    }
+  };
+
+  const isUnscheduledTask = (t: TaskItem): boolean => {
+    if (!t.due || t.due.trim() === '') return true;
+    try {
+      const parsed = parseISO(t.due);
+      return isNaN(parsed.getTime());
+    } catch {
+      return true;
+    }
+  };
+
+  const priorityWeight: Record<TaskPriority, number> = {
+    high: 3,
+    medium: 2,
+    low: 1,
+  };
+
+  // Reconfigured Dashboard Algorithm:
+  // 1. Only tasks from the user's "My Tasks" list
+  // 2. Firstly show missed (past due) tasks
+  // 3. Then show today's tasks and unscheduled tasks underneath
+  const priorityTasks = useMemo(() => {
+    const missed: TaskItem[] = [];
+    const todayItems: TaskItem[] = [];
+    const unscheduled: TaskItem[] = [];
+
+    activeMyTasks.forEach((t) => {
+      if (isMissedTask(t)) {
+        missed.push(t);
+      } else if (isTodayTask(t)) {
+        todayItems.push(t);
+      } else if (isUnscheduledTask(t)) {
+        unscheduled.push(t);
+      }
+      // Future scheduled tasks are excluded from the immediate top priority action widget
+    });
+
+    // Missed tasks: high priority first, then oldest overdue first (most critical), then title
+    const sortedMissed = [...missed].sort((a, b) => {
+      const pDiff = (priorityWeight[b.priority] || 2) - (priorityWeight[a.priority] || 2);
+      if (pDiff !== 0) return pDiff;
+      const dueA = a.due || '';
+      const dueB = b.due || '';
+      const dDiff = dueA.localeCompare(dueB);
+      if (dDiff !== 0) return dDiff;
+      return (a.title || '').localeCompare(b.title || '');
+    });
+
+    // Today's tasks: high priority first, then title
+    const sortedToday = [...todayItems].sort((a, b) => {
+      const pDiff = (priorityWeight[b.priority] || 2) - (priorityWeight[a.priority] || 2);
+      if (pDiff !== 0) return pDiff;
+      return (a.title || '').localeCompare(b.title || '');
+    });
+
+    // Unscheduled tasks: high priority first, then title
+    const sortedUnscheduled = [...unscheduled].sort((a, b) => {
+      const pDiff = (priorityWeight[b.priority] || 2) - (priorityWeight[a.priority] || 2);
+      if (pDiff !== 0) return pDiff;
+      return (a.title || '').localeCompare(b.title || '');
+    });
+
+    return [...sortedMissed, ...sortedToday, ...sortedUnscheduled];
+  }, [activeMyTasks]);
+
+  const missedCount = useMemo(() => {
+    return priorityTasks.filter(isMissedTask).length;
+  }, [priorityTasks]);
+
   const todayHabits = habits.slice(0, 4);
 
   // Calorie calculations
@@ -180,7 +312,12 @@ export const DashboardView: React.FC = () => {
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 Top Priority Tasks
               </h3>
-              <span className="text-xs text-zinc-400 font-mono">({pendingTasks.length})</span>
+              <span className="text-xs text-zinc-400 font-mono">({priorityTasks.length})</span>
+              {missedCount > 0 && (
+                <Badge variant="danger" className="text-[10px] px-1.5 py-0 font-medium">
+                  {missedCount} Missed
+                </Badge>
+              )}
             </HStack>
             <Button
               variant="ghost"
@@ -192,47 +329,77 @@ export const DashboardView: React.FC = () => {
             </Button>
           </div>
 
-          <div className="space-y-2">
-            {pendingTasks.length === 0 ? (
+          <div className="space-y-2 max-h-[380px] overflow-y-auto pr-0.5">
+            {priorityTasks.length === 0 ? (
               <div className="py-8 text-center text-xs text-zinc-400">
                 All priority tasks completed. Good work!
               </div>
             ) : (
-              pendingTasks.map((t) => (
-                <div
-                  key={t.id}
-                  className="flex items-center justify-between p-2.5 rounded-xl border border-black/[0.05] dark:border-white/[0.08] bg-white/50 dark:bg-white/[0.03] backdrop-blur-md hover:bg-white/80 dark:hover:bg-white/[0.07] transition-all duration-150 shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <button
-                      onClick={() => toggleTaskComplete(t.id)}
-                      className="h-4 w-4 rounded-sm border border-zinc-400 dark:border-zinc-600 hover:border-zinc-800 dark:hover:border-zinc-200 transition-colors shrink-0 task-checkbox-pop"
-                    />
-                    <div className="truncate">
-                      <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200 block truncate">
-                        {t.title}
-                      </span>
-                      {t.due && (
-                        <span className="text-[10px] text-zinc-400 font-mono">
-                          Due: {t.due}
-                        </span>
-                      )}
+              priorityTasks.map((t) => {
+                const isMissed = isMissedTask(t);
+                const isDueTodayItem = isTodayTask(t);
+
+                return (
+                  <div
+                    key={t.id}
+                    className={`flex items-center justify-between p-2.5 rounded-xl border backdrop-blur-md transition-all duration-150 shadow-[0_1px_2px_rgba(0,0,0,0.02)] ${
+                      isMissed
+                        ? 'border-rose-200/60 dark:border-rose-900/40 bg-rose-50/30 dark:bg-rose-950/20 hover:bg-rose-50/60 dark:hover:bg-rose-950/30'
+                        : 'border-black/[0.05] dark:border-white/[0.08] bg-white/50 dark:bg-white/[0.03] hover:bg-white/80 dark:hover:bg-white/[0.07]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => toggleTaskComplete(t.id)}
+                        className="apple-checkbox rounded-[999px] shrink-0 task-checkbox-pop"
+                        aria-label={`Mark "${t.title}" as complete`}
+                      />
+                      <div className="truncate">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200 block truncate">
+                            {t.title}
+                          </span>
+                          {t.priority === 'high' && (
+                            <span className="text-[10px] font-semibold text-rose-500 bg-rose-500/10 px-1.5 py-0.2 rounded shrink-0">
+                              High
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          {isMissed ? (
+                            <span className="text-[10px] text-rose-500 dark:text-rose-400 font-medium font-mono flex items-center gap-1">
+                              <AlertCircle className="h-3 w-3 shrink-0" />
+                              Missed • Due {formatGoogleTasksDue(t.due!)}
+                            </span>
+                          ) : isDueTodayItem ? (
+                            <span className="text-[10px] text-blue-500 dark:text-blue-400 font-medium font-mono flex items-center gap-1">
+                              <Calendar className="h-3 w-3 shrink-0" />
+                              Today
+                            </span>
+                          ) : (
+                            <span className="text-[10px] text-zinc-400 font-mono">
+                              Unscheduled
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleStartTaskFocus(t)}
+                        className="h-7 text-[11px] px-2 text-zinc-600 dark:text-zinc-300 gap-1 transition-transform active:scale-95 swiftui-press"
+                        title="Start Focus Session on this task"
+                      >
+                        <Clock className="h-3 w-3" /> Focus
+                      </Button>
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleStartTaskFocus(t)}
-                      className="h-7 text-[11px] px-2 text-zinc-600 dark:text-zinc-300 gap-1 transition-transform active:scale-95 swiftui-press"
-                      title="Start Focus Session on this task"
-                    >
-                      <Clock className="h-3 w-3" /> Focus
-                    </Button>
-                  </div>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </div>
@@ -379,49 +546,6 @@ export const DashboardView: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Integrated Special Modules Launcher */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-        <div
-          onClick={() => navigate('/ca-tracker')}
-          className="p-5 rounded-2xl apple-card-surface liquid-glass-card liquid-glass-interactive backdrop-blur-2xl border border-white/80 dark:border-white/10 bg-white/75 dark:bg-zinc-900/75 hover:border-zinc-400/80 dark:hover:border-zinc-600/80 transition-all cursor-pointer flex items-center justify-between group interactive-card card-enter stagger-5 swiftui-press"
-        >
-          <div className="flex items-center gap-4">
-            <div className="h-10 w-10 rounded-xl bg-white/80 dark:bg-white/[0.08] border border-black/[0.05] dark:border-white/[0.1] text-zinc-800 dark:text-zinc-200 flex items-center justify-center transition-transform group-hover:scale-105 shadow-[0_2px_6px_rgba(0,0,0,0.04)]">
-              <BookOpen className="h-5 w-5" />
-            </div>
-            <div>
-              <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-500 transition-colors">
-                CA Foundation Exam Tracker
-              </h4>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                4-Paper ICAI syllabus blueprint, 40/50% threshold pass engine & spaced revisions.
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:translate-x-1.5 transition-transform" />
-        </div>
-
-        <div
-          onClick={() => navigate('/scint-engine')}
-          className="p-5 rounded-2xl apple-card-surface liquid-glass-card liquid-glass-interactive backdrop-blur-2xl border border-white/80 dark:border-white/10 bg-white/75 dark:bg-zinc-900/75 hover:border-zinc-400/80 dark:hover:border-zinc-600/80 transition-all cursor-pointer flex items-center justify-between group interactive-card card-enter stagger-6 swiftui-press"
-        >
-          <div className="flex items-center gap-4">
-            <div className="h-10 w-10 rounded-xl bg-white/80 dark:bg-white/[0.08] border border-black/[0.05] dark:border-white/[0.1] text-zinc-800 dark:text-zinc-200 flex items-center justify-center transition-transform group-hover:scale-105 shadow-[0_2px_6px_rgba(0,0,0,0.04)]">
-              <Cpu className="h-5 w-5" />
-            </div>
-            <div>
-              <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-500 transition-colors">
-                SCInt Semiconductor Diligence
-              </h4>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                34-Node techno-economic venture blueprints, 6-tier supply chain & ISM 2.0 subsidies.
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:translate-x-1.5 transition-transform" />
         </div>
       </div>
     </div>
