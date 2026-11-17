@@ -22,6 +22,7 @@ import {
 import { loadExerciseAttempts, saveExerciseAttempt } from '@/lib/ca/exerciseStorage';
 import { useCATracker } from '@/context/CATrackerContext';
 import { QuestionPalette } from './QuestionPalette';
+import { QuestionGraphVisualizer } from './QuestionGraphVisualizer';
 import { Button } from '../Button';
 import { Card } from '../Card';
 import { MathText } from '../MathText';
@@ -651,9 +652,12 @@ export const CrossVerificationReview: React.FC<CrossVerificationReviewProps> = (
                     </button>
                   </div>
 
+                  {/* Vector Graph Illustration if present */}
+                  <QuestionGraphVisualizer question={q} />
+
                   {/* Context Data Table if present */}
                   {q.context && q.context.trim() && !/test your knowledge/i.test(q.context) && !/multiple choice/i.test(q.context) && (
-                    <div className="mb-4 p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-800/50 font-mono text-xs text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed overflow-x-auto">
+                    <div className="mb-4">
                       <MathText text={q.context} block />
                     </div>
                   )}

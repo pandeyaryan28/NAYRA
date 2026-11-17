@@ -13,10 +13,47 @@ interface TextSegment {
 }
 
 /**
- * Normalizes text and math tokens:
+ * Checks whether text contains a GitHub-flavored Markdown table.
+ */
+function isMarkdownTable(str: string): boolean {
+  if (!str) return false;
+  const lines = str.trim().split('\n').map((l) => l.trim()).filter(Boolean);
+  if (lines.length < 2) return false;
+  const hasPipes = lines[0].startsWith('|') && lines[0].endsWith('|');
+  const hasDivider = lines.some((l) => /^\|(?:\s*:?-+:?\s*\|)+$/.test(l));
+  return hasPipes && hasDivider;
+}
+
+/**
+ * Parses markdown table lines into headers and body rows.
+ */
+function parseMarkdownTable(str: string): { headers: string[]; rows: string[][] } {
+  const lines = str.trim().split('\n').map((l) => l.trim()).filter(Boolean);
+  const dividerIdx = lines.findIndex((l) => /^\|(?:\s*:?-+:?\s*\|)+$/.test(l));
+
+  if (dividerIdx === -1) {
+    return { headers: [], rows: [] };
+  }
+
+  const parseRow = (line: string) =>
+    line
+      .replace(/^\|/, '')
+      .replace(/\|$/, '')
+      .split('|')
+      .map((c) => c.trim());
+
+  const headers = dividerIdx > 0 ? parseRow(lines[dividerIdx - 1]) : parseRow(lines[0]);
+  const rows = lines.slice(dividerIdx + 1).map(parseRow);
+
+  return { headers, rows };
+}
+
+/**
+ * Normalizes text, currency, and math tokens:
  * 1. Converts currency backticks (` 100, Price (`)) into the official Indian Rupee symbol (₹100, Price (₹)).
  * 2. Normalizes LaTeX brackets \( ... \) and \[ ... \] into $ ... $ and $$ ... $$.
- * 3. Safely wraps isolated LaTeX commands (e.g. \frac, \sqrt, \log_2, exponents) in $ delimiters without corrupting English prose.
+ * 3. Replaces unicode symbols (≥, ≤, ≠, ±, ×, ÷, ≈, ∞, √) with standard LaTeX commands.
+ * 4. Safely wraps isolated LaTeX commands (e.g. \frac, \sqrt, \le, \ge, \log_2, exponents) in $ delimiters without corrupting English prose.
  */
 function normalizeMathText(rawText: string): string {
   if (!rawText) return '';
@@ -33,29 +70,45 @@ function normalizeMathText(rawText: string): string {
     .replace(/\\\[([\s\S]*?)\\\]/g, '$$$$$1$$$$')
     .replace(/\\\(([\s\S]*?)\\\)/g, '$$$1$$');
 
-  // 3. If text already contains explicit math delimiters ($), do not auto-wrap whole text
-  if (text.includes('$')) {
-    return text;
-  }
+  // 3. Normalize common Unicode math characters to LaTeX equivalents
+  text = text
+    .replace(/≥/g, '\\ge ')
+    .replace(/≤/g, '\\le ')
+    .replace(/≠/g, '\\ne ')
+    .replace(/±/g, '\\pm ')
+    .replace(/×/g, '\\times ')
+    .replace(/÷/g, '\\div ')
+    .replace(/≈/g, '\\approx ')
+    .replace(/∞/g, '\\infty ');
 
-  // 4. Check if text contains raw LaTeX math commands like \frac, \sqrt, \sum, etc.
-  const hasLatexCommand = /\\(frac|sqrt|sum|int|lim|binom|pm|times|div|le|ge|ne|alpha|beta|sigma|mu|lambda|pi|log|infty|approx|cdot)/.test(text);
+  // 4. Split by existing math blocks ($...$ or $$...$$) to avoid double-wrapping
+  const mathSplitRegex = /(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g;
+  const segments = text.split(mathSplitRegex);
 
-  if (hasLatexCommand) {
-    const hasEnglishWords = /[A-Za-z]{3,}\s+[A-Za-z]{3,}/.test(text);
-    if (!hasEnglishWords) {
-      // Entire text is a standalone formula like \frac{p}{p+q} or \sqrt{x+1}
-      return `$${text}$`;
+  const processed = segments.map((segment) => {
+    // If already enclosed in math delimiters, return untouched
+    if (segment.startsWith('$')) {
+      return segment;
     }
-    // Text has English prose mixed with LaTeX commands, e.g. "The derivative of \sqrt{x+1} is:"
-    // Wrap only the LaTeX commands and their parameters
-    text = text.replace(
-      /(\\?(?:frac|sqrt|binom)\{[^{}]+\}(?:\{[^{}]+\})?|\\(?:sum|int|lim)(?:_\{[^{}]+\})?(?:\^\{[^{}]+\})?|\\[a-zA-Z]+(?:\{[^{}]+\})*)/g,
+
+    let segmentText = segment;
+
+    // Check for unwrapped LaTeX commands
+    const latexCommandRegex = /(\\?(?:frac|sqrt|binom)\{[^{}]+\}(?:\{[^{}]+\})?|\\(?:sum|int|lim)(?:_\{[^{}]+\})?(?:\^\{[^{}]+\})?|\\[a-zA-Z]+(?:\{[^{}]+\})*)/g;
+    if (latexCommandRegex.test(segmentText)) {
+      segmentText = segmentText.replace(latexCommandRegex, '$$$1$$');
+    }
+
+    // Check for isolated algebraic powers like x^2, x^3, z^{10}, 2^x, (x+1)^2
+    segmentText = segmentText.replace(
+      /(?<![a-zA-Z0-9$])([a-zA-Z]\^[0-9]+|[a-zA-Z]\^\{[^{}]+\}|\([a-zA-Z0-9+\-]+\)\^[0-9]+)(?![a-zA-Z0-9$])/g,
       '$$$1$$'
     );
-  }
 
-  return text;
+    return segmentText;
+  });
+
+  return processed.join('');
 }
 
 /**
@@ -114,12 +167,48 @@ function sanitizeKatexContent(content: string): string {
 }
 
 /**
- * Renders mathematical expressions, financial signs/symbols, and plain text with KaTeX.
+ * Renders mathematical expressions, financial signs/symbols, markdown tables, and plain text with KaTeX.
  * Supports inline ($...$) and block ($$...$$) LaTeX expressions,
  * preserving fluid Apple-style typography, Indian Rupee currency (₹),
  * and dark/light mode parity.
  */
 export const MathText: React.FC<MathTextProps> = React.memo(({ text, className = '', block = false }) => {
+  // If the text is a Markdown table, render as Apple-styled responsive data table
+  if (text && isMarkdownTable(text)) {
+    const { headers, rows } = parseMarkdownTable(text);
+    return (
+      <div className={`w-full my-3 overflow-x-auto rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl shadow-sm ${className}`}>
+        <table className="w-full text-xs text-left border-collapse">
+          {headers.length > 0 && (
+            <thead>
+              <tr className="bg-black/[0.03] dark:bg-white/[0.04] border-b border-black/[0.06] dark:border-white/[0.08]">
+                {headers.map((h, i) => (
+                  <th key={i} className="px-3.5 py-2.5 font-semibold text-zinc-900 dark:text-zinc-100 text-center">
+                    <MathText text={h} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+          )}
+          <tbody>
+            {rows.map((row, rIdx) => (
+              <tr
+                key={rIdx}
+                className="border-b last:border-0 border-black/[0.04] dark:border-white/[0.04] hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+              >
+                {row.map((cell, cIdx) => (
+                  <td key={cIdx} className="px-3.5 py-2 text-zinc-800 dark:text-zinc-200 text-center font-mono text-[11px]">
+                    <MathText text={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   const segments = useMemo(() => parseMathSegments(text), [text]);
 
   if (!text) return null;

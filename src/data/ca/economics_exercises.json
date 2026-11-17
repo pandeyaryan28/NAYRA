@@ -3057,7 +3057,7 @@
             },
             {
               "key": "d",
-              "text": "Decrease in the outlay of sellers. 1.101"
+              "text": "Decrease in the outlay of sellers."
             }
           ],
           "correctOption": "b",
@@ -3367,7 +3367,7 @@
             },
             {
               "key": "d",
-              "text": "There is a need to increase the income of consumers so that they can purchase potatoes. 1.103"
+              "text": "There is a need to increase the income of consumers so that they can purchase potatoes."
             }
           ],
           "correctOption": "c",
@@ -3700,7 +3700,7 @@
             },
             {
               "key": "b",
-              "text": "producers wish they could sell at a higher price 1.105"
+              "text": "producers wish they could sell at a higher price"
             },
             {
               "key": "c",
@@ -4010,7 +4010,7 @@
             },
             {
               "key": "b",
-              "text": "larger quantity is supplied at a given price 1.107"
+              "text": "larger quantity is supplied at a given price"
             },
             {
               "key": "c",
@@ -4280,7 +4280,7 @@
           "questionNumber": 90,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "The figure below shows the budget constraint of a consumer with an income of ₹900/- to spend on two commodities, namely ice cream and chocolates. 1.109 The prices of these two commodities respectively are:",
+          "questionText": "The figure below shows the budget constraint of a consumer with an income of ₹900/- to spend on two commodities, namely Ice Cream (on the Y-axis) and Chocolates (on the X-axis). The prices of these two commodities respectively are:",
           "context": null,
           "options": [
             {
@@ -4301,7 +4301,8 @@
             }
           ],
           "correctOption": "b",
-          "explanation": "Public finance governs government revenue, expenditure, debt management, and macroeconomic stabilization. Under ICAI guidelines, (B) '₹20 and ₹10' correctly defines this fiscal tool or concept."
+          "explanation": "With a total consumer budget of ₹900, if only Ice Cream is purchased (Y-axis), maximum quantity is 45 units. Price of Ice Cream = ₹900 / 45 = ₹20 per unit. If only Chocolates are purchased (X-axis), maximum quantity is 90 units. Price of Chocolates = ₹900 / 90 = ₹10 per unit. Hence, the prices are ₹20 and ₹10 respectively. Option (b) is correct.",
+          "diagramType": "economics-budget-line"
         },
         {
           "id": "beco-ch02-q091",
@@ -4572,11 +4573,11 @@
             },
             {
               "key": "c",
-              "text": "Perfectly elastic"
+              "text": "Perfectly inelastic"
             },
             {
               "key": "d",
-              "text": "Perfectly inelastic 1.111"
+              "text": "Perfectly inelastic"
             }
           ],
           "correctOption": "d",
@@ -4838,7 +4839,7 @@
           "questionNumber": 108,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "The following diagram shows the relationship between price of Good X and quantity demanded of Good Y. What we infer from the diagram is;",
+          "questionText": "The following diagram shows the relationship between the price of Good X ($P_X$) and quantity demanded of Good Y ($Q_Y$). From the upward-sloping cross-demand curve, we infer that:",
           "context": null,
           "options": [
             {
@@ -4847,11 +4848,11 @@
             },
             {
               "key": "b",
-              "text": "Good X and Good Y are perfect substitutes"
+              "text": "Good X and Good Y are inferior goods"
             },
             {
               "key": "c",
-              "text": "Good X and Good Y are remote substitutes 1.113"
+              "text": "Good X and Good Y are unrelated goods"
             },
             {
               "key": "d",
@@ -4859,7 +4860,8 @@
             }
           ],
           "correctOption": "d",
-          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (D) 'Good X and Good Y are close substitutes' is the correct response."
+          "explanation": "An upward-sloping cross-demand curve indicates a positive cross-price elasticity of demand ($E_c > 0$): as the price of Good X rises, consumers substitute away from X and demand more of Good Y. This characterizes substitute goods (e.g., tea and coffee). Therefore, option (d) is correct.",
+          "diagramType": "economics-cross-demand-substitutes"
         },
         {
           "id": "beco-ch02-q109",
@@ -4869,7 +4871,7 @@
           "questionNumber": 109,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "The diagram given below shows",
+          "questionText": "The diagram below shows a shift of the demand curve from $D_1$ to $D_2$ as consumer income rises. This indicates:",
           "context": null,
           "options": [
             {
@@ -4890,7 +4892,8 @@
             }
           ],
           "correctOption": "c",
-          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (C) 'A change in demand which is caused by a rise in income and the good is an inferior good' is the correct response."
+          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (C) 'A change in demand which is caused by a rise in income and the good is an inferior good' is the correct response.",
+          "diagramType": "economics-demand-leftward-shift-inferior"
         },
         {
           "id": "beco-ch02-q110",
@@ -4900,7 +4903,7 @@
           "questionNumber": 110,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "Which of the following alternatives would be true if the event presented in the following diagram occurs?",
+          "questionText": "Which of the following alternatives would be true if the event presented in the diagram below occurs (supply curve shifting leftward from $S_1$ to $S_2$)?",
           "context": null,
           "options": [
             {
@@ -4921,7 +4924,8 @@
             }
           ],
           "correctOption": "b",
-          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (B) 'A shortage of raw materials and consequent increase in raw material price' is the correct response."
+          "explanation": "A leftward shift of the supply curve represents a decrease in supply at every price level. This is caused by adverse supply shocks, such as a shortage of essential raw materials or an increase in input prices, raising production costs. Therefore, option (b) is correct.",
+          "diagramType": "economics-supply-leftward-shift"
         },
         {
           "id": "beco-ch02-q111",
@@ -4993,8 +4997,8 @@
           "questionNumber": 113,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "If a short run supply curve is plotted for the following table which presents price and quantity of fighter aircrafts, what will be its shape? Price in millions of $ Number of Aircrafts 124 28 140 28 150 28 160 28 175 28",
-          "context": null,
+          "questionText": "If a short-run supply curve is plotted for the schedule shown above, which presents price and quantity of fighter aircrafts, what will be its shape?",
+          "context": "| Price ($ Millions) | Number of Aircrafts |\n|:---:|:---:|\n| $124 | 28 |\n| $140 | 28 |\n| $150 | 28 |\n| $160 | 28 |\n| $175 | 28 |",
           "options": [
             {
               "key": "a",
@@ -5010,7 +5014,7 @@
             },
             {
               "key": "d",
-              "text": "A perfectly elastic supply curve 1.115"
+              "text": "A perfectly elastic supply curve"
             }
           ],
           "correctOption": "c",
@@ -5024,8 +5028,8 @@
           "questionNumber": 114,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "The average income of residents of two cities A and B and the corresponding change in demand for two goods is given in the following table. Which of the following statements is true? City %Increase In % change in demand % change in Income for Good X demand for Good Y A 12 6.5 - 2.3 B 9 5.6 1.6",
-          "context": null,
+          "questionText": "The table above shows the average income of residents in two cities A and B and the corresponding change in demand for two goods. Which of the following statements is true?",
+          "context": "| City | % Increase in Income | % Change in Demand (Good X) | % Change in Demand (Good Y) |\n|:---:|:---:|:---:|:---:|\n| **City A** | 12% | +6.5% | -2.3% |\n| **City B** | 9% | +5.6% | +1.6% |",
           "options": [
             {
               "key": "a",
@@ -5041,7 +5045,7 @@
             },
             {
               "key": "d",
-              "text": "Need more information to make an accurate comment Refer to the figure below. Answer questions 115 and 116"
+              "text": "Need more information to make an accurate comment"
             }
           ],
           "correctOption": "b",
@@ -5055,7 +5059,7 @@
           "questionNumber": 115,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "If this consumer is spending her entire income and consuming at point B, what advise will you give her?",
+          "questionText": "In the indifference curve and budget line diagram below, if this consumer is spending her entire income and consuming at point B (where $MRS_{xy} > P_x/P_y$), what advice will you give her?",
           "context": null,
           "options": [
             {
@@ -5076,7 +5080,8 @@
             }
           ],
           "correctOption": "b",
-          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (B) 'Consume more of Good X and less of Good Y' is the correct response."
+          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (B) 'Consume more of Good X and less of Good Y' is the correct response.",
+          "diagramType": "economics-indifference-curve-budget-line"
         },
         {
           "id": "beco-ch02-q116",
@@ -5086,7 +5091,7 @@
           "questionNumber": 116,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "Which of the following statements is true about this consumer?",
+          "questionText": "Referring to the indifference curve and budget line diagram below, which of the following statements is true about this consumer?",
           "context": null,
           "options": [
             {
@@ -5103,11 +5108,12 @@
             },
             {
               "key": "d",
-              "text": "All the above Refer to the figure below. Answer questions 117 and 118"
+              "text": "All of the above"
             }
           ],
           "correctOption": "d",
-          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (D) 'All the above Refer to the figure below. Answer questions 117 and 118' is the correct response."
+          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (D) 'All the above Refer to the figure below. Answer questions 117 and 118' is the correct response.",
+          "diagramType": "economics-indifference-curve-budget-line"
         },
         {
           "id": "beco-ch02-q117",
@@ -5117,7 +5123,7 @@
           "questionNumber": 117,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "The effect on consumer surplus of a fall in price from E to F is",
+          "questionText": "In the consumer surplus diagram below, what is the effect on consumer surplus when price falls from $E$ to $F$?",
           "context": null,
           "options": [
             {
@@ -5138,7 +5144,8 @@
             }
           ],
           "correctOption": "d",
-          "explanation": "Alfred Marshall defined Consumer Surplus as the difference between what a consumer is willing to pay and what they actually pay (Potential Price - Actual Price). Thus, (D) 'None of the above' is correct."
+          "explanation": "Alfred Marshall defined Consumer Surplus as the difference between what a consumer is willing to pay and what they actually pay (Potential Price - Actual Price). Thus, (D) 'None of the above' is correct.",
+          "diagramType": "economics-consumer-surplus-fall-in-price"
         },
         {
           "id": "beco-ch02-q118",
@@ -5148,7 +5155,7 @@
           "questionNumber": 118,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "When price rises from F to E, the increase in revenue earned by the seller is",
+          "questionText": "In the diagram below, when price rises from $F$ to $E$, the increase in expenditure/revenue earned by the seller on existing quantity is:",
           "context": null,
           "options": [
             {
@@ -5169,7 +5176,8 @@
             }
           ],
           "correctOption": "a",
-          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (A) 'Equivalent to area EFGR' is the correct response."
+          "explanation": "Under the Theory of Demand and Supply (Chapter 2), market equilibrium is determined by the intersection of demand and supply curves. Evaluating consumer choice, utility maximization, or elasticity parameters confirms that (A) 'Equivalent to area EFGR' is the correct response.",
+          "diagramType": "economics-consumer-surplus-fall-in-price"
         },
         {
           "id": "beco-ch02-q119",
@@ -5227,7 +5235,7 @@
             },
             {
               "key": "d",
-              "text": "Demand will not shift, but the quantity of cars sold per month will increase. 1.117"
+              "text": "Demand will not shift, but the quantity of cars sold per month will increase."
             }
           ],
           "correctOption": "b",
@@ -5655,7 +5663,7 @@
           "unitNumberInChapter": null,
           "unitTitle": null,
           "questionText": "What is the total output when 2 hours of labour are employed?",
-          "context": "Use the following information to answer questions 14-16.",
+          "context": "Production Schedule of Labour:\n• 1 hour of labour: Total Output = 100 units, MP = 100 units\n• 2 hours of labour: MP = 80 units (Total Output = 180 units)\n• 3 hours of labour: Total Output = 240 units (MP = 60 units)",
           "options": [
             {
               "key": "a",
@@ -5686,7 +5694,7 @@
           "unitNumberInChapter": null,
           "unitTitle": null,
           "questionText": "What is the marginal product of the third hour of labour?",
-          "context": null,
+          "context": "Production Schedule of Labour:\n• 1 hour of labour: Total Output = 100 units, MP = 100 units\n• 2 hours of labour: MP = 80 units (Total Output = 180 units)\n• 3 hours of labour: Total Output = 240 units (MP = 60 units)",
           "options": [
             {
               "key": "a",
@@ -5717,7 +5725,7 @@
           "unitNumberInChapter": null,
           "unitTitle": null,
           "questionText": "What is the average product of the first three hours of labour?",
-          "context": null,
+          "context": "Production Schedule of Labour:\n• 1 hour of labour: Total Output = 100 units, MP = 100 units\n• 2 hours of labour: MP = 80 units (Total Output = 180 units)\n• 3 hours of labour: Total Output = 240 units (MP = 60 units)",
           "options": [
             {
               "key": "a",
@@ -6058,7 +6066,7 @@
           "unitNumberInChapter": null,
           "unitTitle": null,
           "questionText": "The average fixed cost of 2 units of output is:",
-          "context": "Use the following data to answer questions 27-29.",
+          "context": "Short-Run Cost Schedule:\n• Output 0 units: Total Cost = ₹240 (TFC = ₹240)\n• Output 1 unit: Total Cost = ₹330 (MC = ₹90)\n• Output 2 units: Total Cost = ₹410 (MC = ₹80)\n• Output 3 units: Total Cost = ₹480 (MC = ₹70)\n• Output 4 units: Total Cost = ₹540 (MC = ₹60)\n• Output 5 units: Total Cost = ₹610 (MC = ₹70)\n• Output 6 units: Total Cost = ₹690 (MC = ₹80)",
           "options": [
             {
               "key": "a",
@@ -6089,7 +6097,7 @@
           "unitNumberInChapter": null,
           "unitTitle": null,
           "questionText": "The marginal cost of the sixth unit of output is:",
-          "context": null,
+          "context": "Short-Run Cost Schedule:\n• Output 0 units: Total Cost = ₹240 (TFC = ₹240)\n• Output 1 unit: Total Cost = ₹330 (MC = ₹90)\n• Output 2 units: Total Cost = ₹410 (MC = ₹80)\n• Output 3 units: Total Cost = ₹480 (MC = ₹70)\n• Output 4 units: Total Cost = ₹540 (MC = ₹60)\n• Output 5 units: Total Cost = ₹610 (MC = ₹70)\n• Output 6 units: Total Cost = ₹690 (MC = ₹80)",
           "options": [
             {
               "key": "a",
@@ -6120,7 +6128,7 @@
           "unitNumberInChapter": null,
           "unitTitle": null,
           "questionText": "Diminishing marginal returns start to occur between units:",
-          "context": null,
+          "context": "Short-Run Cost Schedule:\n• Output 0 units: Total Cost = ₹240 (TFC = ₹240)\n• Output 1 unit: Total Cost = ₹330 (MC = ₹90)\n• Output 2 units: Total Cost = ₹410 (MC = ₹80)\n• Output 3 units: Total Cost = ₹480 (MC = ₹70)\n• Output 4 units: Total Cost = ₹540 (MC = ₹60)\n• Output 5 units: Total Cost = ₹610 (MC = ₹70)\n• Output 6 units: Total Cost = ₹690 (MC = ₹80)",
           "options": [
             {
               "key": "a",
@@ -7297,8 +7305,8 @@
           "questionNumber": 67,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "Use the following diagram to answer the question given below it The marginal physical product of the third unit of labour is _____, the MP of the _____ labour is Negative",
-          "context": null,
+          "questionText": "Use the production curve diagram and schedule to answer the question: The marginal physical product of the third unit of labour is _____, and the MP of the _____ unit of labour is negative:",
+          "context": "Labour Production Schedule:\nLabour (Units): 1, 2, 3, 4, 5, 6\nTotal Product (TP): 10, 22, 28, 32, 34, 32\nMarginal Product (MP): 10, 12, 6, 4, 2, -2",
           "options": [
             {
               "key": "a",
@@ -7318,7 +7326,8 @@
             }
           ],
           "correctOption": "d",
-          "explanation": "Labour represents human physical or mental effort exerted for economic reward. Key features: labour is perishable (cannot be stored), inseparable from the labourer, exhibits weak bargaining power, and possesses an individual backward-bending supply curve at high wage levels. Hence, (D) 'Six; sixth' is correct."
+          "explanation": "From the production schedule: at 3 units of labour, MP = TP(3) - TP(2) = 28 - 22 = 6 units. At 6 units of labour, TP falls from 34 to 32, so MP = 32 - 34 = -2 (negative). Hence, the answers are Six and sixth. Option (d) is correct.",
+          "diagramType": "economics-marginal-product-labour"
         },
         {
           "id": "beco-ch03-q068",
@@ -7638,7 +7647,7 @@
           "questionNumber": 78,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "In figure below, possible reason why the average variable cost curve approaches the average total cost curve as output rises is:",
+          "questionText": "In the cost curves figure below, the possible reason why the Average Variable Cost ($AVC$) curve approaches the Average Total Cost ($ATC$) curve as output rises is:",
           "context": null,
           "options": [
             {
@@ -7655,11 +7664,12 @@
             },
             {
               "key": "d",
-              "text": "Average fixed costs are falling as output rises."
+              "text": "Average fixed costs ($AFC$) are falling as output rises."
             }
           ],
           "correctOption": "d",
-          "explanation": "Total Variable Cost (TVC) varies directly with output (starts at zero and rises, initially at a decreasing rate due to increasing returns, then at an increasing rate due to diminishing returns). Average Variable Cost (AVC) is U-shaped. Thus, (D) 'Average fixed costs are falling as output rises.' is correct."
+          "explanation": "Average Total Cost is the sum of Average Variable Cost and Average Fixed Cost: $ATC = AVC + AFC$. Therefore, the vertical gap between $ATC$ and $AVC$ equals $AFC$. As output expands, $AFC = TFC / Q$ continuously declines towards zero, causing $AVC$ to approach $ATC$ without ever intersecting it. Therefore, option (d) is correct.",
+          "diagramType": "economics-atc-avc-afc-curves"
         },
         {
           "id": "beco-ch03-q079",
@@ -10159,28 +10169,29 @@
           "questionNumber": 75,
           "unitNumberInChapter": null,
           "unitTitle": null,
-          "questionText": "At price P 1, the firm in the figure would produce",
+          "questionText": "In the competitive firm cost curves diagram below, at market price $P_1$ (which lies strictly below the minimum of the Average Variable Cost curve), the firm would produce:",
           "context": null,
           "options": [
             {
               "key": "a",
-              "text": "Zero output"
+              "text": "Zero output (shutdown)"
             },
             {
               "key": "b",
-              "text": "Q3."
+              "text": "Output $Q_3$"
             },
             {
               "key": "c",
-              "text": "Q5."
+              "text": "Output $Q_5$"
             },
             {
               "key": "d",
-              "text": "Q6."
+              "text": "Output $Q_6$"
             }
           ],
           "correctOption": "a",
-          "explanation": "Under Price Determination in Different Markets (Chapter 4), firm behavior and price-output equilibrium depend on market structure characteristics. Evaluating the revenue and cost conditions verifies that (A) 'Zero output' is the correct choice."
+          "explanation": "If market price falls below the minimum Average Variable Cost ($P < \\min AVC$), the firm cannot even cover its variable operating expenses. In the short run, it minimizes losses by shutting down completely and producing zero output. Point $P_2 = \\min AVC$ is the shutdown point, so at $P_1 < P_2$, output is zero. Option (a) is correct.",
+          "diagramType": "economics-firm-shutdown-price"
         },
         {
           "id": "beco-ch04-q076",
@@ -12699,7 +12710,7 @@
           "questionNumber": 9,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: The Keynesian Theory of Determination of National Income",
-          "questionText": "In the Keynesian cross diagram, the point at which the aggregate demand function crosses the 45-degree line indicates the",
+          "questionText": "In the Keynesian cross diagram below, the point at which the aggregate demand function crosses the 45-degree line represents:",
           "context": null,
           "options": [
             {
@@ -12720,7 +12731,8 @@
             }
           ],
           "correctOption": "c",
-          "explanation": "In National Income Accounting (Chapter 6), macroeconomic aggregates are evaluated using the value-added, income, and expenditure methods. Applying official SNA and Keynesian circular flow definitions confirms that (C) 'equilibrium level of income which may or may not be full employment level of income' is correct."
+          "explanation": "In National Income Accounting (Chapter 6), macroeconomic aggregates are evaluated using the value-added, income, and expenditure methods. Applying official SNA and Keynesian circular flow definitions confirms that (C) 'equilibrium level of income which may or may not be full employment level of income' is correct.",
+          "diagramType": "economics-keynesian-cross"
         },
         {
           "id": "beco-ch06-u2-q010",
@@ -14314,8 +14326,8 @@
           "questionNumber": 2,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: The Process of Budget Preparation and Fiscal Policy",
-          "questionText": "The revenue deficit for country A is",
-          "context": "The following hypothetical figures relate to country A",
+          "questionText": "The Revenue Deficit for Country A is:",
+          "context": "Fiscal Budget Data for Country A:\n• Revenue Expenditure: ₹24,500 Crores\n• Revenue Receipts: ₹20,000 Crores",
           "options": [
             {
               "key": "a",
@@ -14624,8 +14636,8 @@
           "questionNumber": 12,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: The Process of Budget Preparation and Fiscal Policy",
-          "questionText": "The capital receipts are",
-          "context": "The following table relates to the revenue and expenditure figures of a hypothetical",
+          "questionText": "The total capital receipts of Country A are:",
+          "context": "Capital Receipts Components for Country A:\n• Recovery of loans: ₹5.1 lakh Crores\n• Disinvestment / other receipts: ₹11.6 lakh Crores\n• Borrowings and liabilities: ₹6.8 lakh Crores",
           "options": [
             {
               "key": "a",

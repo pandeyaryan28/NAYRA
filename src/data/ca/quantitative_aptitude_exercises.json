@@ -878,7 +878,7 @@
           "exerciseQuestionNumber": 19,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 1(A) - Ratio",
-          "questionText": "If x : y = 3 : 4, the value of x2y + xy2 : x3 + y3 is",
+          "questionText": "If x : y = 3 : 4, the value of $\\frac{x^2y + xy^2}{x^3 + y^3}$ is",
           "context": "",
           "options": [
             {
@@ -1241,7 +1241,7 @@
           "exerciseQuestionNumber": 5,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 1(B) - Proportion",
-          "questionText": "The fourth proportional to 2a, a2, c is",
+          "questionText": "The fourth proportional to $2a, a^2, c$ is",
           "context": "",
           "options": [
             {
@@ -1802,7 +1802,7 @@
           "exerciseQuestionNumber": 22,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 1(B) - Proportion",
-          "questionText": "and Dividendo If u/v = w/p, then (u – v)/(u + v) = (w – p)/(w + p). The process is called",
+          "questionText": "And Dividendo If u/v = w/p, then (u – v)/(u + v) = (w – p)/(w + p). The process is called",
           "context": "",
           "options": [
             {
@@ -1934,7 +1934,7 @@
           "exerciseQuestionNumber": 26,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 1(B) - Proportion",
-          "questionText": "a c ba+ b+c If = = then is 4 5 9 c",
+          "questionText": "A c ba+ b+c If = = then is 4 5 9 c",
           "context": "",
           "options": [
             {
@@ -2000,7 +2000,7 @@
           "exerciseQuestionNumber": 28,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 1(B) - Proportion",
-          "questionText": "a b If = then 4 5 a+4 b-5 a+4 b+5 a-4 b+5",
+          "questionText": "A b If = then 4 5 a+4 b-5 a+4 b+5 a-4 b+5",
           "context": "",
           "options": [
             {
@@ -2033,7 +2033,7 @@
           "exerciseQuestionNumber": 29,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 1(B) - Proportion",
-          "questionText": "a-4 b+5 a-4 b-5 a+4 b-5 a b If a : b = 4 : 1 the n + is b a",
+          "questionText": "A-4 b+5 a-4 b-5 a+4 b-5 a b If a : b = 4 : 1 the n + is b a",
           "context": "",
           "options": [
             {
@@ -2066,7 +2066,7 @@
           "exerciseQuestionNumber": 30,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 1(B) - Proportion",
-          "questionText": "x y z If = = then b+c a c+a b a+b c (b – c)x + (c – a)y + (a – b)z is",
+          "questionText": "X y z If = = then b+c a c+a b a+b c (b – c)x + (c – a)y + (a – b)z is",
           "context": "",
           "options": [
             {
@@ -2363,7 +2363,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 1(C) - Laws of Indices",
-          "questionText": "x a–b ×x b–c ×x c–a is equal to",
+          "questionText": "X a–b ×x b–c ×x c–a is equal to",
           "context": "",
           "options": [
             {
@@ -2792,7 +2792,7 @@
           "exerciseQuestionNumber": 22,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 1(C) - Laws of Indices",
-          "questionText": "n n - 1 n+1 x n is equal to",
+          "questionText": "N n - 1 n+1 x n is equal to",
           "context": "",
           "options": [
             {
@@ -2825,7 +2825,7 @@
           "exerciseQuestionNumber": 23,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 1(C) - Laws of Indices",
-          "questionText": "If a3–b3 = (a–b) (a2 + ab + b2), then the simplified form of x l l 2 +lm+m 2 x m m 2 +mn+n 2 x n l 2 + ln+n 2 xm n l x x",
+          "questionText": "If $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$, then the simplified form of x l l 2 +lm+m 2 x m m 2 +mn+n 2 x n l 2 + ln+n 2 xm n l x x",
           "context": "",
           "options": [
             {
@@ -2924,7 +2924,7 @@
           "exerciseQuestionNumber": 26,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 1(C) - Laws of Indices",
-          "questionText": "a+b b+c c+a The value of x xb xc a b c a x x x",
+          "questionText": "A+b b+c c+a The value of x xb xc a b c a x x x",
           "context": "",
           "options": [
             {
@@ -3188,28 +3188,28 @@
           "exerciseQuestionNumber": 34,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 1(C) - Laws of Indices",
-          "questionText": "Part (iv): 23 = 8 log28 = 3 i.e. the logarithm of 8 to the base 2 is 3 Remarks: 1. The two equations ax = n and x = logan are only transformations of each other and should be remembered to change one form of the relation into the other. 2. The logarithm of 1 to any base is zero. This is because any number raised to the power zero is one. Since a0 = 1 , loga1 = 0 3. The logarithm of any quantity to the same base is unity. This is because any quantity raised to the power 1 is that quantity only. Since a1 = a , logaa = 1 ILLUSTRATIONS: 1. If loga 2 = , find the value of a. We have a1/6 = 2 a = ( 2 ) = 23 = 8 2. Find the logarithm of 5832 to the base 3 2. Let us take log 3 2 5832 = x We may write, (3 2 )x = 5832 = 8 729= 2 3 3 6 =( 2 )6 (3)6 =(3 2 ) 6 Hence, x = 6 Logarithms of numbers to the base 10 are known as common logarithm. 1.4.1 Fundamental Laws of Logarithm 1. Logarithm of the product of two numbers is equal to the sum of the logarithms of the numbers to the same base, i.e. logamn = logam + logan Proof: Let logam = x so that ax = m – (I) Logan = y so that a = n y – (II) Multiplying (I) and (II), we get m × n = ax × ay = ax+y logamn = x + y (by definition) logamn = logam + logan 2. The logarithm of the quotient of two numbers is equal to the difference of their logarithms to the same base, i.e. m loga = logam – logan n Proof: Let logam = x so that ax = m ————(I) logan = y so that ay = n ———————(II) Dividing (I) by (II) we get m ax x-y = y =a n a Then by the definition of logarithm, we get m loga = x – y = logam – logan n Similarly, log a 1 = log a 1 - log a n = 0 - log a n = – logan [ loga1 = 0] n Illustration I: log ½ = log 1 – log 2 = –log 2 3. Logarithm of the number raised to the power is equal to the index of the power multiplied by the logarithm of the number to the same base i.e. logamn = n logam Proof: Let logam = x so that ax = m Raising the power n on both sides we get (ax)n = (m)n axn = mn (by definition) logamn = nx i.e. logamn = n logam Illustration II: 1(a) Find the logarithm of 1728 to the base 2 3. Solution: We have 1728 = 26 × 33 = 26 × ( 3)6 = (2 3)6; and so, we may write log 2 3 1728 = 6 1(b) Solve log 10 25 - 2log 10 3 + log 1018 Solution: The given expression = log 10 25 - log 10 3 + log 10 18 = log 10 5 - log 10 9 + log 10 18 5x18 = log 10 = log 10 10 =1 1.4.2 Change of Base If the logarithm of a number to any base is given, then the logarithm of the same number to any other base can be determined from the following relation. log a m log a m = log b m log a b log b m = log a b Proof: Let logam = x, logbm = y and logab = z Then by definition, ax = m, by = m and az = b Also ax = by = (az)y = ayz Therefore, x = yz logam = logbm logab log a m log b m = log a b Putting m = a, we have logaa = logba logab logba logab = 1, since logaa = 1. Example 1: Change the base of log531 into the common logarithmic base. log b x Solution: Since log a x = log b a log 10 31 log 5 31= log 10 5 log 3 8 Example 2: Prove that = 3 log 10 2 log 9 16 log 4 10 Solution: Change all the logarithms on L.H.S. to the base 10 by using the formula. log a x log bx= , we may write loga b log 10 8 log 10 2 3 3log 10 2 log 3 8 log 10 3 log 10 3 log 10 3 log 10 16 log 10 2 4 4log 10 2 log 916 2 log 10 9 log 10 3 2log 10 3 log 10 10 1 1 log 410 2 log10 10 = 1 log 10 4 log 10 2 2 log 10 2 3 log 10 2 2 log 10 3 2 log 10 2 L.H.S.= log 10 10 = 1 log 10 3 4 log 10 2 1 = 3 log102 = R.H.S. Logarithm Tables: The logarithm of a number consists of two parts, the whole part or the integral part is called the characteristic and the decimal part is called the mantissa where the former can be known by mere inspection, the latter has to be obtained from the logarithm tables. Characteristic: The characteristic of the logarithm of any number greater than 1 is positive and is one less than the number of digits to the left of the decimal point in the given number. The characteristic of the logarithm of any number less than one (1) is negative and numerically one more than the number of zeros to the right of the decimal point. If there is no zero then obviously it will be –1. The following table will illustrate it. Number Characteristic 3 [ the One less than the number of digits to left of the decimal point ] 6.21 0 Number Characteristic .8 .07 –1 –2 [ One more than the number of zeros on the right immediately after the decimal point. ] .00507 –3 .000670 –4 Zero on positive characteristic when the number under consideration is greater than unity: Since 100 = 1 , log 1 = 0 101 = 10 , log 10 = 1 102 = 100 , log 100 = 2 103 = 1000 , log 1000 = 3 All numbers lying between 1 and 10 i.e. numbers with 1 digit in the integral part have their logarithms lying between 0 and 1. Therefore, their integral parts are zero only. All numbers lying between 10 and 100 have two digits in their integral parts. Their logarithms lie between 1 and 2. Therefore, numbers with two digits have integral parts with 1 as characteristic. In general, the logarithm of a number containing n digits only in its integral parts is (n – 1) + a decimal. For example, the characteristics of log 75, log 79326, log 1.76 are 1, 4 and 0 respectively. Negative characteristics Since 10 -1 = = 0.1 log 0.1= - 1 10 -2 = = 0.01 log 0.01= - 2 All numbers lying between 1 and 0.1 have logarithms lying between 0 and –1, i.e. greater than – 1 and less than 0. Since the decimal part is always written positive, the characteristic is –1. All numbers lying between 0.1 and 0.01 have their logarithms lying between –1 and –2 as characteristic of their logarithms. In general, the logarithm of a number having n zeros just after the decimal point is – (n + 1) + a decimal. Hence, we deduce that the characteristic of the logarithm of a number less than unity is one more than the number of zeros just after the decimal point and is negative. Mantissa The mantissa is the fractional part of the logarithm of a given number. Number Mantissa Logarithm Log 4594 = (……… 6623) = 3.6623 Log 459.4 = (……… 6623) = 2.6623 Log 45.94 = (……… 6623) = 1.6623 Log 4.594 = (……… 6623) = 0.6623 Log .4594 = (……… 6623) = 1 .6623 Thus with the same figures there will be difference in the characteristic only. It should be remembered, that the mantissa is always a positive quantity. The other way to indicate this is – Log .004594 = – 3 + .6623 = 3.6623. Negative mantissa must be converted into a positive mantissa before reference to a logarithm table. For example – 3.6872 = – 4 + (1 – 3.6872) = 4 + 0.3128 = 4.3128 It may be noted that 4 .3128 is different from – 4.3128 as – 4.3128 is a negative number whereas, in 4 .3128, 4 is negative while .3128 is positive. Illustration I: Add 4.74628 and 3.42367 – 4 + .74628 3 + .42367 –1 + 1.16995 = 0.16995 Antilogarithms If x is the logarithm of a given number n with a given base then n is called the antilogarithm (antilog) of x to that base. This can be expressed as follows: If logan = x then n = antilog x For example, if log 61720 = 4.7904 then 61720 = antilog 4.7904 Number Logarithm 206 2.3139 20.6 1.3139 2.06 0.3139 – .206 1.3139 – .0206 2.3139 Example 1: Find the value of log 5 if log 2 is equal to .3010. Solution: log5 = log = log 10 - log 2 = 1 – .3010 = .6990 Example 2: Find the number whose logarithm is 2.4678. Solution: From the antilog table, for mantissa .467, the number = 2931 for mean difference 8, the number = 5 for mantissa .4678, the number = 2936 The characteristic is 2, therefore, the number must have 3 digits in the integral part. Hence, Antilog 2.4678 = 293.6 Example 3: Find the number whose logarithm is –2.4678. Solution: -2.4678 = - 3 + 3 - 2.4678 = - 3 + .5322 = 3.5322 For mantissa .532, the number = 3404 For mean difference 2, the number = 2 for mantissa .5322, the number = 3406 The characteristic is –3, therefore, the number is less than one and there must be two zeros just after the decimal point. Thus, Antilog (–2.4678) = 0.003406 Relation between Indices and Logarithm Let x = logam and y = logan ax = m and ay = n so ax. ay = mn or ax+y = mn or x +y = logamn 1 1 or logam + logan = logamn [ logaa = 1] or logamn = logam + logan Also, (m/n) = ax/ay or (m/n) = ax–y or loga (m/n) = (x–y) or loga (m/n) = logam – logan [ logaa = 1] Again m n = m.m.m. ———————— to n times so logamn = loga(m.m.m ——————— to n times) or logamn = logam + logam + logam + —————— + logam or logamn = n logam Now a0 = 1 0 = loga1 Let logba = x and logab = y a = bx and b=ay so a = (ay)x or axy =a or xy =1 or logba × logab = 1 let logbc = x & logcb = y c = bx & b = cy so c = cxy or xy = l logbc × logcb = l Example 1: Find the logarithm of 64 to the base 2 2 Solution: log2 264=log 2 2 82 =2 log2 28 =2log2 2(2 2)2= 4 log2 22 2 = 4x1= 4 Example 2: If logabc = x, logbca = y, logcab = z, prove that 1 1 1 1 x +1 y +1 z +1 Solution: x+1 = logabc + logaa = logaabc y+1 = logbca + logbb = logbabc z+1 = logcab + logcc = logcabc 1 1 1 1 1 1 Therefore x +1 y +1 z +1 log a abc log b abc log c abc = logabca +logabcb + logabcc = log abcabc = 1 (proved) Example 3: If a=log2412, b=log3624, and c=log4836 then prove that 1+abc = 2bc Solution: 1+abc = 1+ log2412 × log3624 × log4836 = 1+ log3612 × log4836 = 1 + log4812 = log4848 + log4812 = log4848×12 = log48 (2×12)2 = 2 log4824 = 2 log3624 x log4836 = 2bc SUMMARY logamn = logam + logan Ex. log (2 × 3) = log 2 + log 3 loga(m/n) = logam – logan Ex. log (3/2) = log3 – log2 logamn = n logam Ex. log 23 = 3 log 2",
+          "questionText": "If $2^3 = 8$, then $\\log_2 8 = 3$, i.e. the logarithm of 8 to the base 2 is 3. The relationship between the exponential form $a^x = n$ and logarithmic form $x = \\log_a n$ implies:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "Ex. log1010 = 1, log22 = 1, log33 = 1 etc. loga1 = 0 (Since a0 = 1) Ex. log21 = 0, log101 = 0 etc. logba × logab = 1 Ex. log32 × log23= 1 logba × logcb = logca Ex. log32 × log53= log52 logba = log a/log b (Base changing formula) Ex. log32 = log2/log3 logba = 1/logab alogax = x (Inverse logarithm Property) The two equations ax = n and x = logan are only transformations of each other and should be remembered to change one form of the relation into the other. Since a1 = a, logaa = 1 Notes: If base is understood, base is taken as 10"
+              "text": "$\\log_a a = 1$ and $\\log_a 1 = 0$"
             },
             {
               "key": "b",
-              "text": "Thus log 10 = 1, log 1 = 0"
+              "text": "$\\log 10 = 1$ and $\\log 1 = 0$"
             },
             {
               "key": "c",
-              "text": "Logarithm using base 10 is called Common logarithm and logarithm using base e is called Natural logarithm {e = 2.33 (approx.) called exponential number}."
+              "text": "Logarithm to base 10 is called common logarithm"
             },
             {
               "key": "d",
-              "text": "None of these"
+              "text": "All the above"
             }
           ],
-          "correctOption": "a",
-          "explanation": "Using the fundamental laws of logarithms: log_a(mn) = log_a(m) + log_a(n), log_a(m/n) = log_a(m) - log_a(n), log_a(m^k) = k·log_a(m), and the base-change theorem log_b(a) = log(a)/log(b). Transforming the given logarithmic expression using these identities simplifies directly to Ex. log1010 = 1, log22 = 1, log33 = 1 etc. loga1 = 0 (Since a0 = 1) Ex. log21 = 0, log101 = 0 etc. logba × logab = 1 Ex. log32 × log23= 1 logba × logcb = logca Ex. log32 × log53= log52 logba = log a/log b (Base changing formula) Ex. log32 = log2/log3 logba = 1/logab alogax = x (Inverse logarithm Property) The two equations ax = n and x = logan are only transformations of each other and should be remembered to change one form of the relation into the other. Since a1 = a, logaa = 1 Notes: If base is understood, base is taken as 10. Therefore, option (A) is correct."
+          "correctOption": "d",
+          "explanation": "From $a^x = n \\iff x = \\log_a n$: since $a^1 = a$, $\\log_a a = 1$. Since $a^0 = 1$, $\\log_a 1 = 0$. For base 10, $\\log_{10} 10 = 1$. All statements are true. Option (d) is correct."
         },
         {
           "id": "qa-ch01-u4-q090",
@@ -3221,7 +3221,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log 6 + log 5 is expressed as",
+          "questionText": "Log 6 + log 5 is expressed as",
           "context": "",
           "options": [
             {
@@ -3254,7 +3254,7 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log28 is equal to",
+          "questionText": "$\\log_2 8$ is equal to",
           "context": "",
           "options": [
             {
@@ -3287,7 +3287,7 @@
           "exerciseQuestionNumber": 3,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log (32/4) is equal to",
+          "questionText": "Log (32/4) is equal to",
           "context": "",
           "options": [
             {
@@ -3320,7 +3320,7 @@
           "exerciseQuestionNumber": 4,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log (1 × 2 × 3) is equal to",
+          "questionText": "Log (1 × 2 × 3) is equal to",
           "context": "",
           "options": [
             {
@@ -3419,7 +3419,7 @@
           "exerciseQuestionNumber": 7,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log 2 64 is equal to",
+          "questionText": "Log 2 64 is equal to",
           "context": "",
           "options": [
             {
@@ -3452,7 +3452,7 @@
           "exerciseQuestionNumber": 8,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log 2 3 1728 is equal to",
+          "questionText": "Log 2 3 1728 is equal to",
           "context": "",
           "options": [
             {
@@ -3485,7 +3485,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log (1/81) to the base 9 is equal to",
+          "questionText": "Log (1/81) to the base 9 is equal to",
           "context": "",
           "options": [
             {
@@ -3518,7 +3518,7 @@
           "exerciseQuestionNumber": 10,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log 0.0625 to the base 2 is equal to",
+          "questionText": "Log 0.0625 to the base 2 is equal to",
           "context": "",
           "options": [
             {
@@ -3881,7 +3881,7 @@
           "exerciseQuestionNumber": 21,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 1(D) - Logarithms",
-          "questionText": "log [1 – {1 – (1 – x ) } ] 2 –1 –1 –1/2 can be written as",
+          "questionText": "Log [1 – {1 – (1 – x ) } ] 2 –1 –1 –1/2 can be written as",
           "context": "",
           "options": [
             {
@@ -4079,7 +4079,7 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "x+3 × 3 2x - y × 5x + y + 3 × 6 y +1 On simplification y+3 reduces to 6 × 10 × 15 x +1 x",
+          "questionText": "X+3 × 3 2x - y × 5x + y + 3 × 6 y +1 On simplification y+3 reduces to 6 × 10 × 15 x +1 x",
           "context": "",
           "options": [
             {
@@ -4178,7 +4178,7 @@
           "exerciseQuestionNumber": 5,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "x x 1 16 32 2 3 x 2.4 x 1 5 5 Show that x 1 x is given by 15 2 16 5 2x",
+          "questionText": "X x 1 16 32 2 3 x 2.4 x 1 5 5 Show that x 1 x is given by 15 2 16 5 2x",
           "context": "",
           "options": [
             {
@@ -4211,7 +4211,7 @@
           "exerciseQuestionNumber": 6,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a+b b+c c+a xa xb xc Show that × c × a is given by xb x x",
+          "questionText": "A+b b+c c+a xa xb xc Show that × c × a is given by xb x x",
           "context": "",
           "options": [
             {
@@ -4244,7 +4244,7 @@
           "exerciseQuestionNumber": 7,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a2 b2 c2 a+b x × b+c x × c+a x Show that 2 2 2 reduces to xb xc xa",
+          "questionText": "A2 b2 c2 a+b x × b+c x × c+a x Show that 2 2 2 reduces to xb xc xa",
           "context": "",
           "options": [
             {
@@ -4310,7 +4310,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a b c xb xc xa Show that × a × b reduces to xc x x",
+          "questionText": "A b c xb xc xa Show that × a × b reduces to xc x x",
           "context": "",
           "options": [
             {
@@ -4376,7 +4376,7 @@
           "exerciseQuestionNumber": 11,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a 2 +ab+b2 b2 +bc+c 2 c 2 +ca+a 2 xa xb xc Show that × c × a is given by xb x x",
+          "questionText": "A 2 +ab+b2 b2 +bc+c 2 c 2 +ca+a 2 xa xb xc Show that × c × a is given by xb x x",
           "context": "",
           "options": [
             {
@@ -4442,7 +4442,7 @@
           "exerciseQuestionNumber": 13,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "b+c-a c+a-b a+b-c xb xc xa Show that × a × b is given by xc x x",
+          "questionText": "B+c-a c+a-b a+b-c xb xc xa Show that × a × b is given by xc x x",
           "context": "",
           "options": [
             {
@@ -4508,7 +4508,7 @@
           "exerciseQuestionNumber": 15,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "x a b c . x b c a . x c a b –x³ would reduce to zero if a b c is given by",
+          "questionText": "X a b c . x b c a . x c a b –x³ would reduce to zero if a b c is given by",
           "context": "",
           "options": [
             {
@@ -4772,7 +4772,7 @@
           "exerciseQuestionNumber": 23,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "p If a =b , b q =c , c =a the value of pqr is given by r",
+          "questionText": "P If a =b , b q =c , c =a the value of pqr is given by r",
           "context": "",
           "options": [
             {
@@ -4805,7 +4805,7 @@
           "exerciseQuestionNumber": 24,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "p q r If a =b =c and b =ac the value of q ( p r ) / pr is given by",
+          "questionText": "P q r If a =b =c and b =ac the value of q ( p r ) / pr is given by",
           "context": "",
           "options": [
             {
@@ -4838,7 +4838,7 @@
           "exerciseQuestionNumber": 25,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a b a+b a-b x x b-a On simplification a ÷ b reduces to x a+b x b+a",
+          "questionText": "A b a+b a-b x x b-a On simplification a ÷ b reduces to x a+b x b+a",
           "context": "",
           "options": [
             {
@@ -4871,7 +4871,7 @@
           "exerciseQuestionNumber": 26,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a+b b+c c+a xb +c 2 2 xab xca On simplification a2 +b2 × bc × c2 +a2 reduces to x x x",
+          "questionText": "A+b b+c c+a xb +c 2 2 xab xca On simplification a2 +b2 × bc × c2 +a2 reduces to x x x",
           "context": "",
           "options": [
             {
@@ -5234,7 +5234,7 @@
           "exerciseQuestionNumber": 37,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a a b ab -1 b a If a =b , then the value of -a reduces to b",
+          "questionText": "A a b ab -1 b a If a =b , then the value of -a reduces to b",
           "context": "",
           "options": [
             {
@@ -5267,7 +5267,7 @@
           "exerciseQuestionNumber": 38,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "x 2 ( y ) If m=b x, n=b y and m n =b the value of xy is given by",
+          "questionText": "X 2 ( y ) If m=b x, n=b y and m n =b the value of xy is given by",
           "context": "",
           "options": [
             {
@@ -5993,7 +5993,7 @@
           "exerciseQuestionNumber": 60,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "log (1 + 2 + 3) is exactly equal to",
+          "questionText": "Log (1 + 2 + 3) is exactly equal to",
           "context": "",
           "options": [
             {
@@ -6092,7 +6092,7 @@
           "exerciseQuestionNumber": 63,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a logb-logc × b logc-loga × c loga-logb has a value of",
+          "questionText": "A logb-logc × b logc-loga × c loga-logb has a value of",
           "context": "",
           "options": [
             {
@@ -6224,7 +6224,7 @@
           "exerciseQuestionNumber": 67,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "log b (a ).log c (b ).log a (c ) is equal to",
+          "questionText": "Log b (a ).log c (b ).log a (c ) is equal to",
           "context": "",
           "options": [
             {
@@ -6290,7 +6290,7 @@
           "exerciseQuestionNumber": 69,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "b c a The value of is a log c .b log a .c log b",
+          "questionText": "B c a The value of is a log c .b log a .c log b",
           "context": "",
           "options": [
             {
@@ -6323,7 +6323,7 @@
           "exerciseQuestionNumber": 70,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "log b log c log a The value of (bc ) c . (ca ) a . (ab ) b is",
+          "questionText": "Log b log c log a The value of (bc ) c . (ca ) a . (ab ) b is",
           "context": "",
           "options": [
             {
@@ -6356,7 +6356,7 @@
           "exerciseQuestionNumber": 71,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "an bn cn The value of log + log + log is bn cn an",
+          "questionText": "An bn cn The value of log + log + log is bn cn an",
           "context": "",
           "options": [
             {
@@ -6389,7 +6389,7 @@
           "exerciseQuestionNumber": 72,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a2 b2 c2 The value of log + log + log is bc ca ab",
+          "questionText": "A2 b2 c2 The value of log + log + log is bc ca ab",
           "context": "",
           "options": [
             {
@@ -6422,7 +6422,7 @@
           "exerciseQuestionNumber": 73,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "log (a 9 ) log a 10 if the value of a is given by",
+          "questionText": "Log (a 9 ) log a 10 if the value of a is given by",
           "context": "",
           "options": [
             {
@@ -6488,7 +6488,7 @@
           "exerciseQuestionNumber": 75,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "loga logb logc = = y+z z+x x+y If y-z z-x x-y the value of a .b .c is given by",
+          "questionText": "Loga logb logc = = y+z z+x x+y If y-z z-x x-y the value of a .b .c is given by",
           "context": "",
           "options": [
             {
@@ -6785,7 +6785,7 @@
           "exerciseQuestionNumber": 84,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "log b a has a value of a",
+          "questionText": "Log b a has a value of a",
           "context": "",
           "options": [
             {
@@ -6884,7 +6884,7 @@
           "exerciseQuestionNumber": 87,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a+b 1 a b If log = (loga+logb ) then the value of + is 3 2 b a",
+          "questionText": "A+b 1 a b If log = (loga+logb ) then the value of + is 3 2 b a",
           "context": "",
           "options": [
             {
@@ -6917,7 +6917,7 @@
           "exerciseQuestionNumber": 88,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "a b log a log b If a 2 + b 2 = 7ab then the value of is log - - 3 2 2",
+          "questionText": "A b log a log b If a 2 + b 2 = 7ab then the value of is log - - 3 2 2",
           "context": "",
           "options": [
             {
@@ -7181,7 +7181,7 @@
           "exerciseQuestionNumber": 96,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "e n e n If x then the value of n is e n e n 1 1+x 1+x 1-x 1 1-x",
+          "questionText": "E n e n If x then the value of n is e n e n 1 1+x 1+x 1-x 1 1-x",
           "context": "",
           "options": [
             {
@@ -7806,7 +7806,7 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "x+4 x -5 The root of the equation + = 11 is 4 3",
+          "questionText": "The root of the equation $\\frac{x+4}{4} + \\frac{x-5}{3} = 11$ is:",
           "context": "",
           "options": [
             {
@@ -7839,7 +7839,7 @@
           "exerciseQuestionNumber": 3,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "x 2 Pick up the correct value of x for = 30 45",
+          "questionText": "Pick up the correct value of $x$ for $\\frac{x}{30} = \\frac{2}{45}$:",
           "context": "",
           "options": [
             {
@@ -7872,7 +7872,7 @@
           "exerciseQuestionNumber": 4,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "x + 24 x The solution of the equation =4+ 5 4",
+          "questionText": "The solution of the equation $\\frac{x+24}{5} = 4 + \\frac{x}{4}$ is:",
           "context": "",
           "options": [
             {
@@ -7905,24 +7905,24 @@
           "exerciseQuestionNumber": 5,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "8 is the solution of the equation x+4 x-5 x 4 x 10",
+          "questionText": "Which equation has $x = 8$ as its solution?",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "+ = 11"
+              "text": "$\\frac{x+4}{4} + \\frac{x-5}{3} = 11$"
             },
             {
               "key": "b",
-              "text": "8 4 3 2 9 x 24 x x-15 x 5"
+              "text": "$\\frac{x+4}{2} + \\frac{x+10}{9} = 8$"
             },
             {
               "key": "c",
-              "text": "4"
+              "text": "$\\frac{x-15}{10} + \\frac{x+5}{5} = 4$"
             },
             {
               "key": "d",
-              "text": "4"
+              "text": "$\\frac{x+24}{5} = 4 + \\frac{x}{4}$"
             }
           ],
           "correctOption": "b",
@@ -7938,7 +7938,7 @@
           "exerciseQuestionNumber": 6,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "5 4 10 5 y 11 y 1 y 7 The value of y that satisfies the equation - is 6 9 4",
+          "questionText": "The value of $y$ that satisfies the equation $\\frac{y+11}{6} - \\frac{y+1}{9} = \\frac{y+7}{4}$ is:",
           "context": "",
           "options": [
             {
@@ -8004,7 +8004,7 @@
           "exerciseQuestionNumber": 8,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "12x+1 15x - 1 2x - 5 The equation = + is true for 4 5 3x - 1",
+          "questionText": "The equation $\\frac{12x+1}{4} = \\frac{15x-1}{5} + \\frac{2x-5}{3x-1}$ is true for:",
           "context": "",
           "options": [
             {
@@ -8037,7 +8037,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "x 1 x 1 Pick up the correct value x for which + =0",
+          "questionText": "Pick up the correct value of $x$ for which $\\frac{x}{0.5} - \\frac{1}{0.05} = 0$:",
           "context": "",
           "options": [
             {
@@ -8054,7 +8054,7 @@
             },
             {
               "key": "d",
-              "text": "none of these = supply (s) we have"
+              "text": "none of these"
             }
           ],
           "correctOption": "c",
@@ -8499,7 +8499,7 @@
           "exerciseQuestionNumber": 23,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "x y The values of x and y satisfying the equations + =2 , x + 2y = 8 are given by the pair. 2 3",
+          "questionText": "The values of $x$ and $y$ satisfying $\\frac{x}{2} + \\frac{y}{3} = 2$ and $x + 2y = 8$ are given by the pair:",
           "context": "",
           "options": [
             {
@@ -8532,7 +8532,7 @@
           "exerciseQuestionNumber": 24,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Linear & Simultaneous Equations (Ex A, B, C)",
-          "questionText": "x y + =2 p q , x + y = p + q are satisfied by the values given by the pair.",
+          "questionText": "The values of $x$ and $y$ satisfying $\\frac{x}{p} + \\frac{y}{q} = 2$ and $x + y = p + q$ are given by the pair:",
           "context": "",
           "options": [
             {
@@ -8631,28 +8631,28 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Quadratic Equations (Ex D, E, F)",
-          "questionText": "A number consist of three digit of which the middle one is zero and the sum of the other digits is 9. The number formed by interchanging the first and third digits is more than the original number by 297 find the number. SOLUTION: Let the number be 100x + y.we have x + y = 9……(i) Also 100y + x = 100x + y + 297 …………………………….. (ii) From (ii) 99(x – y) = –297 or x – y = –3 ….……………………………………………… (iii) Adding (i) and (iii) 2x = 6 or x = 3 from (i) y = 6 Hence the number is 306. 1. Monthly incomes of two persons are in the ratio 4 : 5 and their monthly expenses are in the ratio 7 : 9. If each saves ₹50 per month find their monthly incomes.",
+          "questionText": "Monthly incomes of two persons are in the ratio $4 : 5$ and their monthly expenses are in the ratio $7 : 9$. If each saves ₹50 per month, find their monthly incomes.",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "(500, 400) 3/8 60 years"
+              "text": "₹400, ₹500"
             },
             {
               "key": "b",
-              "text": "(400, 500) 5/8 52 years"
+              "text": "₹500, ₹400"
             },
             {
               "key": "c",
-              "text": "(300, 600) 2/8 51 years"
+              "text": "₹300, ₹600"
             },
             {
               "key": "d",
-              "text": "(350, 550) 2/3 50 years"
+              "text": "₹350, ₹550"
             }
           ],
           "correctOption": "a",
-          "explanation": "Solving the linear system simultaneously by elimination or substitution (or directly back-substituting the given choices): substituting x and y into each equation validates both equalities simultaneously for (500, 400) 3/8 60 years. Therefore, option (A) is correct."
+          "explanation": "Let incomes be 4x and 5x, and expenses be 7y and 9y. Since Savings = Income - Expenditure: 4x - 7y = 50 and 5x - 9y = 50. Multiplying equation (1) by 9 and (2) by 7 gives 36x - 63y = 450 and 35x - 63y = 350. Subtracting yields x = 100. Thus, the monthly incomes are 4(100) = ₹400 and 5(100) = ₹500. Therefore, option (A) is correct."
         },
         {
           "id": "qa-ch02-u2-q028",
@@ -8796,7 +8796,7 @@
           "exerciseQuestionNumber": 7,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Quadratic Equations (Ex D, E, F)",
-          "questionText": "y is older than x by 7 years 15 years back x’s age was 3/4 of y’s age. Their present ages are:",
+          "questionText": "Y is older than x by 7 years 15 years back x’s age was 3/4 of y’s age. Their present ages are:",
           "context": "",
           "options": [
             {
@@ -9027,28 +9027,28 @@
           "exerciseQuestionNumber": 14,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Quadratic Equations (Ex D, E, F)",
-          "questionText": "Solve x 2 x 7 . x x 4 1 1 SOLUTION: x 2 x 7 . x x 4 x 1 2 x 1 29 . x x 4 x 1 4 2 x 1 29 or x x 4 2 2",
+          "questionText": "Solve the equation: $(x + \\frac{1}{x})^2 + 2(x + \\frac{1}{x}) = \\frac{45}{4}$",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "None of the above"
+              "text": "$2, \\frac{1}{2}, \\frac{-9 \\pm \\sqrt{65}}{4}$"
             },
             {
               "key": "b",
-              "text": "4ab)] 45 1 or p2 + 2p - =0 Taking p = x+ 4 x or 4p2 + 8p – 45 = 0 or 4p2 + 18p – 10p – 45 = 0 or 2p(2p + 9) – 5(2p + 9) = 0 or (2p – 5) (2p + 9) = 0. 9 5 Either 2p + 9 = 0 or 2p – 5 = 0 p= - or p = 2 2 1 9 1 5 Either x+ = - or x+ = x 2 x 2 i.e. Either 2x2 + 9x +2 = 0 or 2x2 – 5x + 2 = 0 - 9± 81-16 5± 25-16 i.e. Either x = or, x = 4 4 - 9± 65 1 i.e. Either x = or x = 2 or . 4 2"
+              "text": "$3, \\frac{1}{3}, \\frac{-5 \\pm \\sqrt{21}}{4}$"
             },
             {
               "key": "c",
-              "text": "Both (a) and (b)"
+              "text": "$1, -1, 4, -4$"
             },
             {
               "key": "d",
               "text": "None of these"
             }
           ],
-          "correctOption": "d",
-          "explanation": "For a quadratic equation ax² + bx + c = 0, the roots are given by x = [-b ± √(b² - 4ac)] / (2a). The sum of roots is α + β = -b/a and the product of roots is αβ = c/a. The discriminant Δ = b² - 4ac determines root nature. Solving the equation or testing the options confirms that None of these satisfies the equation. Therefore, option (D) is correct."
+          "correctOption": "a",
+          "explanation": "Let p = x + 1/x. Then p² + 2p - 45/4 = 0 => 4p² + 8p - 45 = 0 => (2p - 5)(2p + 9) = 0. So p = 5/2 or p = -9/2. Solving x + 1/x = 5/2 gives 2x² - 5x + 2 = 0 => x = 2, 1/2. Solving x + 1/x = -9/2 gives 2x² + 9x + 2 = 0 => x = (-9 ± √65)/4. Thus the roots are 2, 1/2, (-9 ± √65)/4. Option (A) is correct."
         },
         {
           "id": "qa-ch02-u2-q040",
@@ -9159,7 +9159,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "A solution of the quadratic equation (a+b–2c)x2 + (2a–b–c)x + (c+a–2b) = 0 is",
+          "questionText": "A solution of the quadratic equation $(a+b-2c)x^2 + (2a-b-c)x + (c+a-2b) = 0$ is:",
           "context": "",
           "options": [
             {
@@ -9192,7 +9192,7 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "If the root of the equation x2–8x+m = 0 exceeds the other by 4 then the value of m is",
+          "questionText": "If one root of the equation $x^2 - 8x + m = 0$ exceeds the other by $4$, then the value of $m$ is:",
           "context": "",
           "options": [
             {
@@ -9225,7 +9225,7 @@
           "exerciseQuestionNumber": 3,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The values of x in the equation 7(x+2p)2 + 5p2 = 35xp + 117p2 are",
+          "questionText": "The values of $x$ in the equation $7(x+2p)^2 + 5p^2 = 35xp + 117p^2$ are:",
           "context": "",
           "options": [
             {
@@ -9258,7 +9258,7 @@
           "exerciseQuestionNumber": 4,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "6x 6(x +1) The solutions of the equation + =13 are x+1 x",
+          "questionText": "The solutions of the equation $\\frac{6x}{x+1} + \\frac{6(x+1)}{x} = 13$ are:",
           "context": "",
           "options": [
             {
@@ -9291,7 +9291,7 @@
           "exerciseQuestionNumber": 5,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The satisfying values of x for the equation 1 1 1 1 = + + are x+p+q x p q",
+          "questionText": "The satisfying values of $x$ for the equation $\\frac{1}{x+p+q} = \\frac{1}{x} + \\frac{1}{p} + \\frac{1}{q}$ are:",
           "context": "",
           "options": [
             {
@@ -9324,7 +9324,7 @@
           "exerciseQuestionNumber": 6,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The values of x for the equation x2 + 9x + 18 = 6 – 4x are",
+          "questionText": "The values of x for the equation $x^2 + 9x + 18 = 6 - 4x$ are",
           "context": "",
           "options": [
             {
@@ -9357,7 +9357,7 @@
           "exerciseQuestionNumber": 7,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The values of x satisfying the equation (2x 2 +5x -2)- (2x 2 +5x -9) = 1 are",
+          "questionText": "The values of $x$ satisfying the equation $\\sqrt{2x^2 + 5x - 2} - \\sqrt{2x^2 + 5x - 9} = 1$ are:",
           "context": "",
           "options": [
             {
@@ -9390,7 +9390,7 @@
           "exerciseQuestionNumber": 8,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The solution of the equation 3x –17x + 24 = 0 are 2 2 2",
+          "questionText": "The solution of the equation $3x^2 - 17x + 24 = 0$ are:",
           "context": "",
           "options": [
             {
@@ -9423,7 +9423,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "3 3 3 3(3x 2 +15) 2x 2 +96 The equation + 2x + 9 = +6 6 7 has got the solution as",
+          "questionText": "The equation $\\frac{3(3x^2+15)}{6} + 2x + 9 = \\frac{2x^2+96}{7} + 6$ has got the solution as:",
           "context": "",
           "options": [
             {
@@ -9456,7 +9456,7 @@
           "exerciseQuestionNumber": 10,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "l m 2 l m The equation x x m 0has got two values of x to satisfy the equation 2 2 given as 2m m 2l 1",
+          "questionText": "The equation $\\frac{l}{m}x^2 - (\\frac{l}{m} + \\frac{m}{l})x + 1 = 0$ has got two values of $x$ to satisfy the equation given as:",
           "context": "",
           "options": [
             {
@@ -9489,20 +9489,20 @@
           "exerciseQuestionNumber": 11,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "or x2–15x–10x+150 = 0 or x(x–15) – 10(x–15) = 0 or (x–15) (x–10) = 0 or x = 10, 15 So the parts of 25 are 10 and 15. The sum of two numbers is 8 and the sum of their squares is 34. Taking one number as x form an equation in x and hence find the numbers. The numbers are",
+          "questionText": "The sum of two numbers is 8 and the sum of their squares is 34. Taking one number as $x$, form an equation in $x$ and find the numbers. The numbers are:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "(7, 10)"
+              "text": "(7, 1)"
             },
             {
               "key": "b",
-              "text": "(4, 4)"
+              "text": "(3, 5)"
             },
             {
               "key": "c",
-              "text": "(3, 5)"
+              "text": "(4, 4)"
             },
             {
               "key": "d",
@@ -9510,7 +9510,7 @@
             }
           ],
           "correctOption": "b",
-          "explanation": "Isolating the variable by basic algebraic transposition yields (4, 4). Substituting this back into the original equation verifies identity. Therefore, option (B) is correct."
+          "explanation": "Let the numbers be x and 8 - x. Then x² + (8 - x)² = 34 => x² + 64 - 16x + x² = 34 => 2x² - 16x + 30 = 0 => x² - 8x + 15 = 0 => (x - 3)(x - 5) = 0 => x = 3 or 5. Thus the two numbers are 3 and 5. Option (B) is correct."
         },
         {
           "id": "qa-ch02-u3-q054",
@@ -9885,7 +9885,7 @@
           "exerciseQuestionNumber": 23,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The solution of the cubic equation x3–6x2+11x–6 = 0 is given by the triplet :",
+          "questionText": "The solution of the cubic equation $x^3 - 6x^2 + 11x - 6 = 0$ is given by the triplet:",
           "context": "",
           "options": [
             {
@@ -9918,7 +9918,7 @@
           "exerciseQuestionNumber": 24,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The cubic equation x3 + 2x2 – x – 2 = 0 has 3 roots namely.",
+          "questionText": "The cubic equation $x^3 + 2x^2 - x - 2 = 0$ has 3 roots namely:",
           "context": "",
           "options": [
             {
@@ -9951,7 +9951,7 @@
           "exerciseQuestionNumber": 25,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "x, x – 4, x + 5 are the factors of the left–hand side of the equation.",
+          "questionText": "X, x – 4, x + 5 are the factors of the left–hand side of the equation.",
           "context": "",
           "options": [
             {
@@ -9984,7 +9984,7 @@
           "exerciseQuestionNumber": 26,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The equation 3x3 + 5x2 = 3x + 5 has got 3 roots and hence the factors of the left–hand side of the equation 3x3 + 5x2 – 3x – 5 = 0 are",
+          "questionText": "The equation $3x^3 + 5x^2 = 3x + 5$ has got 3 roots and hence the factors of the left-hand side are:",
           "context": "",
           "options": [
             {
@@ -10017,7 +10017,7 @@
           "exerciseQuestionNumber": 27,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The roots of the equation x3 + 7x2 – 21x – 27 = 0 are",
+          "questionText": "The roots of the equation $x^3 + 7x^2 - 21x - 27 = 0$ are",
           "context": "",
           "options": [
             {
@@ -10050,7 +10050,7 @@
           "exerciseQuestionNumber": 28,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The roots of x + x – x – 1 = 0 are 3 2",
+          "questionText": "The roots of $x^3 + x^2 - x - 1 = 0$ are:",
           "context": "",
           "options": [
             {
@@ -10083,7 +10083,7 @@
           "exerciseQuestionNumber": 29,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The satisfying value of x3 + x2 – 20x = 0 are",
+          "questionText": "The satisfying values of $x^3 + x^2 - 20x = 0$ are:",
           "context": "",
           "options": [
             {
@@ -10116,7 +10116,7 @@
           "exerciseQuestionNumber": 30,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "The roots of the cubic equation x3 – 6x2 + 9x – 4 = 0 are",
+          "questionText": "The roots of the cubic equation $x^3 - 6x^2 + 9x - 4 = 0$ are:",
           "context": "",
           "options": [
             {
@@ -10149,7 +10149,7 @@
           "exerciseQuestionNumber": 31,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Cubic & Advanced Equations (Ex G, H, I)",
-          "questionText": "If 4x3 +8x2–x–2=0 then value of (2x+3) is given by",
+          "questionText": "If $4x^3 + 8x^2 - x - 2 = 0$, then the value of $(2x+3)$ is given by:",
           "context": "",
           "options": [
             {
@@ -10215,7 +10215,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving equation x 2 - 24x + 135 = 0 are, value(s) of x",
+          "questionText": "Solving the equation $x^2 - 24x + 135 = 0$, the value(s) of $x$ are:",
           "context": "",
           "options": [
             {
@@ -10248,7 +10248,7 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "x b a b If + = + the roots of the equation are b x b a",
+          "questionText": "If $\\frac{x}{b} + \\frac{b}{x} = \\frac{a}{b} + \\frac{b}{a}$, the roots of the equation are:",
           "context": "",
           "options": [
             {
@@ -10281,7 +10281,7 @@
           "exerciseQuestionNumber": 3,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "6x+2 2x 2 -1 10x -1 Solving equation + 2 = we get roots as 4 2x +2 4x",
+          "questionText": "Solving equation $\\frac{6x+2}{4} + \\frac{2x^2-1}{2x+2} = \\frac{10x-1}{4x}$, we get roots as:",
           "context": "",
           "options": [
             {
@@ -10314,7 +10314,7 @@
           "exerciseQuestionNumber": 4,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving equation 3x 2 - 14x + 16 = 0 we get roots as",
+          "questionText": "Solving equation $3x^2 - 14x + 16 = 0$ we get roots as",
           "context": "",
           "options": [
             {
@@ -10347,7 +10347,7 @@
           "exerciseQuestionNumber": 5,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving equation 3x 2 - 14x + 8 = 0 we get roots as",
+          "questionText": "Solving equation $3x^2 - 14x + 8 = 0$, we get roots as:",
           "context": "",
           "options": [
             {
@@ -10380,7 +10380,7 @@
           "exerciseQuestionNumber": 6,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving equation b-c x 2 + c-a x + a-b = 0 following roots are obtained b-a b-c",
+          "questionText": "Solving equation $\\frac{b-c}{b-a}x^2 + \\frac{c-a}{b-c}x + \\frac{a-b}{b-c} = 0$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -10413,7 +10413,7 @@
           "exerciseQuestionNumber": 7,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "b-c a-b x 1-x Solving equation 7 +8 = 15 following roots are obtained 1-x x 64 1 1 1 49 1 1 64",
+          "questionText": "B-c a-b x 1-x Solving equation 7 +8 = 15 following roots are obtained 1-x x 64 1 1 1 49 1 1 64",
           "context": "",
           "options": [
             {
@@ -10446,7 +10446,7 @@
           "exerciseQuestionNumber": 8,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "113 2 50 65 50 65 50 65 x 1 x Solving equation 6 + = 13 following roots are obtained 1 x x 4 9 -4 -9 4 5 6 7",
+          "questionText": "Solving equation $6(\\frac{x}{1-x} + \\frac{1-x}{x}) = 13$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -10479,7 +10479,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "13 13 13 13 13 13 13 13 Solving equation z 2 -6z + 9 = 4 z 2 -6z + 6 following roots are obtained",
+          "questionText": "Solving equation $z^2 - 6z + 9 = 4\\sqrt{z^2 - 6z + 6}$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -10512,7 +10512,7 @@
           "exerciseQuestionNumber": 10,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "x+ 12p-x p +1 Solving equation = following roots are obtained x - 12p-x p -1",
+          "questionText": "Solving equation $\\frac{x + \\sqrt{12p-x}}{x - \\sqrt{12p-x}} = \\frac{\\sqrt{p}+1}{\\sqrt{p}-1}$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -10677,7 +10677,7 @@
           "exerciseQuestionNumber": 15,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "5 5 25 25 Solving equation z10 -33z 5 +32=0 the following values of z are obtained",
+          "questionText": "5 5 25 25 Solving equation $z^{10} - 33z^5 + 32 = 0$ the following values of z are obtained",
           "context": "",
           "options": [
             {
@@ -10743,7 +10743,7 @@
           "exerciseQuestionNumber": 17,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving equation x 2 -9x +18 + x 2 +2x -15 = x 2 -4x+3 following roots are obtained 2± 91 2± 94 8 8",
+          "questionText": "Solving equation $\\sqrt{x^2 - 9x + 18} + \\sqrt{x^2 + 2x - 15} = \\sqrt{x^2 - 4x + 3}$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -10776,7 +10776,7 @@
           "exerciseQuestionNumber": 18,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "3 3 3 3 Solving equation y 2 +4y-21 + y 2 -y-6 = 6y 2 -5y-39 following roots are obtained",
+          "questionText": "Solving equation $\\sqrt{y^2 + 4y - 21} + \\sqrt{y^2 - y - 6} = \\sqrt{6y^2 - 5y - 39}$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -10809,7 +10809,7 @@
           "exerciseQuestionNumber": 19,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving equation 6x 4 +11x 3 -9x 2 -11x+6=0 following roots are obtained 1 -1± 37 1 -1± 37 1 5 -7",
+          "questionText": "Solving equation $6x^4 + 11x^3 - 9x^2 - 11x + 6 = 0$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -10842,7 +10842,7 @@
           "exerciseQuestionNumber": 20,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "2 6 2 6 2 6 6 x -bc x -ca x -ab If + + =a+b+c the value of x is b+c c+a a+b",
+          "questionText": "If $\\frac{x^2-bc}{b+c} + \\frac{x^2-ca}{c+a} + \\frac{x^2-ab}{a+b} = a+b+c$, the value of $x$ is:",
           "context": "",
           "options": [
             {
@@ -10875,7 +10875,7 @@
           "exerciseQuestionNumber": 21,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "x+2 x -2 x -1 x+3 If - = - then the values of x are x -2 x +2 x +3 x -3",
+          "questionText": "If $\\frac{x+2}{x-2} - \\frac{x-2}{x+2} = \\frac{x-1}{x+3} - \\frac{x+3}{x-1}$, then the values of $x$ are:",
           "context": "",
           "options": [
             {
@@ -10908,7 +10908,7 @@
           "exerciseQuestionNumber": 22,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "x–a x–b b a If + = + then the values of x are b a x –a x–b a 2 +b2 a2 + b2 a 2 + b2",
+          "questionText": "If $\\frac{x-a}{b} + \\frac{x-b}{a} = \\frac{b}{x-a} + \\frac{a}{x-b}$, then the values of $x$ are:",
           "context": "",
           "options": [
             {
@@ -10941,7 +10941,7 @@
           "exerciseQuestionNumber": 23,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "a+b a+b a+b x -a 2 -b2 c2 If + =2 the value of x is c2 x -a 2 -b2 1 1",
+          "questionText": "If $\\frac{x-a^2-b^2}{c^2} + \\frac{c^2}{x-a^2-b^2} = 2$, the value of $x$ is:",
           "context": "",
           "options": [
             {
@@ -10974,7 +10974,7 @@
           "exerciseQuestionNumber": 24,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "a +b2 +c 2 a +b2 +c 2 1 1 Solving equation x 6 x 12 0 we get roots as follows x x",
+          "questionText": "Solving equation $(x + \\frac{1}{x})^2 - 6(x + \\frac{1}{x}) + 12 = 0$, we get roots as follows:",
           "context": "",
           "options": [
             {
@@ -11007,7 +11007,7 @@
           "exerciseQuestionNumber": 25,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "1 1 Solving equation x 10 x 24 0 we get roots as follows x x",
+          "questionText": "Solving equation $(x + \\frac{1}{x})^2 - 10(x + \\frac{1}{x}) + 24 = 0$, we get roots as follows:",
           "context": "",
           "options": [
             {
@@ -11040,7 +11040,7 @@
           "exerciseQuestionNumber": 26,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "1 1 Solving equation 2 x 5 x 2 18 0 we get roots as under x x",
+          "questionText": "Solving equation $2(x + \\frac{1}{x})^2 - 5(x + \\frac{1}{x}) - 18 = 0$, we get roots as under:",
           "context": "",
           "options": [
             {
@@ -11073,7 +11073,7 @@
           "exerciseQuestionNumber": 27,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "If are the roots of equation x 2 -5x+6=0 and > thenthe equation with roots ( + ) and ( - ) is",
+          "questionText": "If $\\alpha, \\beta$ are the roots of equation $x^2 - 5x + 6 = 0$ and $\\alpha > \\beta$, then the equation with roots $(\\alpha + \\beta)$ and $(\\alpha - \\beta)$ is:",
           "context": "",
           "options": [
             {
@@ -11106,7 +11106,7 @@
           "exerciseQuestionNumber": 28,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "If are the roots of equation x 2 -5x+6=0 and > then the equation with roots ( 2 + ) and ( + 2) is 2 2 2",
+          "questionText": "If $\\alpha, \\beta$ are the roots of equation $x^2 - 5x + 6 = 0$ and $\\alpha > \\beta$, then the equation with roots $(\\alpha^2 + \\beta)$ and $(\\alpha + \\beta^2)$ is:",
           "context": "",
           "options": [
             {
@@ -11139,7 +11139,7 @@
           "exerciseQuestionNumber": 29,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "If are the roots of equation x 2 -5x+6=0 and > then the equation with roots ( + + ) and ( - - ) is 2 2 2",
+          "questionText": "If $\\alpha, \\beta$ are the roots of equation $x^2 - 5x + 6 = 0$ and $\\alpha > \\beta$, then the equation with roots $(\\alpha^2 + \\beta^2)$ and $(\\alpha^2 - \\beta^2)$ is:",
           "context": "",
           "options": [
             {
@@ -11172,7 +11172,7 @@
           "exerciseQuestionNumber": 30,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "The condition that one of ax 2 +bx+c=0 the roots of is twice the other is",
+          "questionText": "The condition that one root of $ax^2 + bx + c = 0$ is twice the other is:",
           "context": "",
           "options": [
             {
@@ -11205,7 +11205,7 @@
           "exerciseQuestionNumber": 31,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "The condition that one of ax +bx+c=0 the roots of is thrice the other is",
+          "questionText": "The condition that one root of $ax^2 + bx + c = 0$ is thrice the other is:",
           "context": "",
           "options": [
             {
@@ -11304,7 +11304,7 @@
           "exerciseQuestionNumber": 34,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving x 2 +y 2 -25=0 and x -y-1=0 we get the roots as under",
+          "questionText": "Solving $x^2 + y^2 - 25 = 0$ and $x - y - 1 = 0$, we get the roots as under:",
           "context": "",
           "options": [
             {
@@ -11337,7 +11337,7 @@
           "exerciseQuestionNumber": 35,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "x y 5 Solving + - =0 and x+y-5=0 we get the roots as under y x 2",
+          "questionText": "Solving $\\frac{x}{y} + \\frac{y}{x} - \\frac{5}{2} = 0$ and $x + y - 5 = 0$, we get the roots as under:",
           "context": "",
           "options": [
             {
@@ -11370,7 +11370,7 @@
           "exerciseQuestionNumber": 36,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "1 1 1 1 Solving 2 + 2 -13=0 and + -5=0 we get the roots as under x y x y 1 1 1 1 1 1 1 1",
+          "questionText": "Solving $\\frac{1}{x^2} + \\frac{1}{y^2} - 13 = 0$ and $\\frac{1}{x} + \\frac{1}{y} - 5 = 0$, we get the roots as under:",
           "context": "",
           "options": [
             {
@@ -11403,7 +11403,7 @@
           "exerciseQuestionNumber": 37,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "8 5 2 3 13 5 4 5 Solving x 2 +xy-21=0 and xy-2y 2 +20=0 we get the roots as under",
+          "questionText": "Solving $x^2 + xy - 21 = 0$ and $xy - 2y^2 + 20 = 0$, we get the roots as under:",
           "context": "",
           "options": [
             {
@@ -11436,7 +11436,7 @@
           "exerciseQuestionNumber": 38,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "2 2 2 Solving x +xy+y =37 and 3xy+2y =68 we get the following roots",
+          "questionText": "Solving $x^2 + xy + y^2 = 37$ and $3xy + 2y^2 = 68$, we get the following roots:",
           "context": "",
           "options": [
             {
@@ -11469,7 +11469,7 @@
           "exerciseQuestionNumber": 39,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving 4 .2 =128 and 3 x y 3x +2y =9 we get the following roots xy 7 7",
+          "questionText": "Solving $4^{x+y} = 128$ and $3^{3x+2y} = 9^{xy}$, we get the following roots:",
           "context": "",
           "options": [
             {
@@ -11502,7 +11502,7 @@
           "exerciseQuestionNumber": 40,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "4 2 Solving 9 x =3 y and 5 x +y+1 =25 xy we get the following roots",
+          "questionText": "Solving $9^x = 3^y$ and $5^{x+y+1} = 25^{xy}$, we get the following roots:",
           "context": "",
           "options": [
             {
@@ -11535,7 +11535,7 @@
           "exerciseQuestionNumber": 41,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving 9x+3y-4z=3 , x+y-z=0 and 2x -5y-4z=-20 following roots are obtained",
+          "questionText": "Solving $9x + 3y - 4z = 3$, $x + y - z = 0$ and $2x - 5y - 4z = -20$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -11568,7 +11568,7 @@
           "exerciseQuestionNumber": 42,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving x+2y+2z=0 , 3x -4y+z=0 and x 2 +3y 2 +z 2 =11 following roots are obtained",
+          "questionText": "Solving $x + 2y + 2z = 0$, $3x - 4y + z = 0$ and $x^2 + 3y^2 + z^2 = 11$, following roots are obtained:",
           "context": "",
           "options": [
             {
@@ -11601,7 +11601,7 @@
           "exerciseQuestionNumber": 43,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving x 3 -6x 2 +11x -6=0 we get the following roots",
+          "questionText": "Solving $x^3 - 6x^2 + 11x - 6 = 0$, we get the following roots:",
           "context": "",
           "options": [
             {
@@ -11634,7 +11634,7 @@
           "exerciseQuestionNumber": 44,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solving x 3 +9x 2 -x -9=0 we get the following roots",
+          "questionText": "Solving $x^3 + 9x^2 - x - 9 = 0$, we get the following roots:",
           "context": "",
           "options": [
             {
@@ -11667,7 +11667,7 @@
           "exerciseQuestionNumber": 45,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "It is being given that one of the roots is half the sum of the other two solving x 3 -12x 2 +47x -60=0 we get the following roots:",
+          "questionText": "Given that one of the roots is half the sum of the other two, solving $x^3 - 12x^2 + 47x - 60 = 0$, we get the following roots:",
           "context": "",
           "options": [
             {
@@ -11700,7 +11700,7 @@
           "exerciseQuestionNumber": 46,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solve x 3 +3x 2 -x -3=0 given that the roots are in arithmetical progression",
+          "questionText": "Solve $x^3 + 3x^2 - x - 3 = 0$ given that the roots are in arithmetical progression:",
           "context": "",
           "options": [
             {
@@ -11733,7 +11733,7 @@
           "exerciseQuestionNumber": 47,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solve x 3 -7x 2 +14x -8=0 given that the roots are in geometrical progression",
+          "questionText": "Solve $x^3 - 7x^2 + 14x - 8 = 0$ given that the roots are in geometrical progression:",
           "context": "",
           "options": [
             {
@@ -11766,7 +11766,7 @@
           "exerciseQuestionNumber": 48,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "Solve x 3 -6x 2 +5x +12=0 given that the product of the two roots is 12",
+          "questionText": "Solve $x^3 - 6x^2 + 5x + 12 = 0$ given that the product of two roots is $12$:",
           "context": "",
           "options": [
             {
@@ -11799,7 +11799,7 @@
           "exerciseQuestionNumber": 49,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "3 2 Solve x -5x -2x +24=0 given that two of its roots being in the ratio of 3:4",
+          "questionText": "Solve $x^3 - 5x^2 - 2x + 24 = 0$ given that two of its roots are in the ratio of $3:4$:",
           "context": "",
           "options": [
             {
@@ -11843,28 +11843,29 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "x+y 9 x+y 9 x+y 9 x+y<9 y 1/5 x y x/3 y x/3 y 9 y x/2 y x/2 y x/2 y x/2 x 0, y 0 x 0, y 0 x 0, y 0 A dietitian wishes to mix together two kinds of food so that the vitamin content of the mixture is at least 9 units of vitamin A, 7 units of vitamin B, 10 units of vitamin C and 12 units of vitamin D. The vitamin content per Kg. of each food is shown below: A B C D Food I : 2 1 1 2 Food II: 1 1 2 3 Assuming x units of food I is to be mixed with y units of food II the situation can be expressed as",
-          "context": "",
+          "questionText": "A dietitian wishes to mix together two kinds of food so that the vitamin content of the mixture is at least 9 units of vitamin A, 7 units of vitamin B, 10 units of vitamin C, and 12 units of vitamin D. The vitamin content per kg of each food is shown in the table below:\n\n• Food I: 2 units A, 1 unit B, 1 unit C, 2 units D\n• Food II: 1 unit A, 1 unit B, 2 units C, 3 units D\n\nAssuming $x$ units of Food I is to be mixed with $y$ units of Food II, the situation can be expressed as:",
+          "context": "Linear Programming Constraint Formulation",
           "options": [
             {
               "key": "a",
-              "text": "2x + y 9"
+              "text": "$2x + y \\le 9,\\ x + y \\le 7,\\ x + 2y \\le 10,\\ 2x + 3y \\le 12,\\ x \\ge 0,\\ y \\ge 0$"
             },
             {
               "key": "b",
-              "text": "2x + y 30"
+              "text": "$2x + y \\ge 9,\\ x + y \\le 7,\\ x + 2y \\ge 10,\\ 2x + 3y \\le 12,\\ x \\ge 0,\\ y \\ge 0$"
             },
             {
               "key": "c",
-              "text": "2x + y 9"
+              "text": "$2x + y \\le 9,\\ x + y \\ge 7,\\ x + 2y \\le 10,\\ 2x + 3y \\ge 12,\\ x \\ge 0,\\ y \\ge 0$"
             },
             {
               "key": "d",
-              "text": "2x + y 9"
+              "text": "$2x + y \\ge 9,\\ x + y \\ge 7,\\ x + 2y \\ge 10,\\ 2x + 3y \\ge 12,\\ x \\ge 0,\\ y \\ge 0$"
             }
           ],
           "correctOption": "d",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: 2x + y 9. Therefore, option (D) is correct."
+          "explanation": "Because the mixture requires at least the specified units of each vitamin, all constraints take the $\\ge$ inequality:\n• Vitamin A: $2x + y \\ge 9$\n• Vitamin B: $x + y \\ge 7$\n• Vitamin C: $x + 2y \\ge 10$\n• Vitamin D: $2x + 3y \\ge 12$\n• Non-negativity: $x \\ge 0, y \\ge 0$.\nTherefore, option (d) is correct.",
+          "diagramType": "linear-inequalities-dietitian-region"
         },
         {
           "id": "qa-ch03-q002",
@@ -11876,28 +11877,29 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "x+y 7 x+y 7 x+y 7 x+y 7 x + 2y 10 x + 2y 10 x + y 10 x +2 y 10 2x +3 y 12 x + 3y 12 x + 3y 12 2x +3 y 12 x > 0, y > 0 x 0, y 0, Graphs of the inequations are drawn below : o L1 : 2x +y = 9 L2 : x + y = 7 L3 : x+2y= 10 L4 : x + 3y = 12 The common region (shaded part) indicated on the diagram is expressed by the set of inequalities",
+          "questionText": "Graphs of the boundary lines are drawn in the figure:\n• $L_1: 2x + y = 9$\n• $L_2: x + y = 7$\n• $L_3: x + 2y = 10$\n• $L_4: 2x + 3y = 12$\n\nThe common region (shaded part in the graph) is expressed by the set of inequalities:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "2x + y 9"
+              "text": "$2x + y \\le 9,\\ x + y \\le 7,\\ x + 2y \\le 10,\\ 2x + 3y \\le 12,\\ x \\ge 0,\\ y \\ge 0$"
             },
             {
               "key": "b",
-              "text": "2x + y 9"
+              "text": "$2x + y \\ge 9,\\ x + y \\le 7,\\ x + 2y \\ge 10,\\ 2x + 3y \\le 12,\\ x \\ge 0,\\ y \\ge 0$"
             },
             {
               "key": "c",
-              "text": "2x + y 9"
+              "text": "$2x + y \\ge 9,\\ x + y \\ge 7,\\ x + 2y \\ge 10,\\ 2x + 3y \\ge 12,\\ x \\ge 0,\\ y \\ge 0$"
             },
             {
               "key": "d",
-              "text": "none of these"
+              "text": "None of these"
             }
           ],
           "correctOption": "c",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: 2x + y 9. Therefore, option (C) is correct."
+          "explanation": "The shaded feasible region lies above all four lines away from the origin in the first quadrant, expressing $2x + y \\ge 9,\\ x + y \\ge 7,\\ x + 2y \\ge 10,\\ 2x + 3y \\ge 12,\\ x \\ge 0,\\ y \\ge 0$. Therefore, option (c) is correct.",
+          "diagramType": "linear-inequalities-dietitian-region"
         },
         {
           "id": "qa-ch03-q003",
@@ -11909,28 +11911,29 @@
           "exerciseQuestionNumber": 3,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "x+y 7 x+y 7 x+y 7 x + 2y 10 x +2 y 10 x +2y 10 x +3 y 12 x + 3y 12 x +3 y 12 x 0, y 0 The common region satisfied by the inequalities L1: 3x + y 6, L2: x + y 4, L3: x +3y 6, and L4: x + y 6 is indicated by",
+          "questionText": "The common region satisfied by the system of inequalities $L_1: 3x + y \\ge 6,\\ L_2: x + y \\ge 4,\\ L_3: x + 3y \\ge 6,\\ L_4: x + y \\le 6$ and $x \\ge 0,\\ y \\ge 0$ is indicated by:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "None of the above"
+              "text": "Bounded feasible polygon in the first quadrant"
             },
             {
               "key": "b",
-              "text": "o o"
+              "text": "Unbounded region in the first quadrant"
             },
             {
               "key": "c",
-              "text": "Both (a) and (b)"
+              "text": "Origin side of all four lines"
             },
             {
               "key": "d",
-              "text": "none of these"
+              "text": "None of these"
             }
           ],
           "correctOption": "a",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: None of the above. Therefore, option (A) is correct."
+          "explanation": "Due to the upper bound constraint $x + y \\le 6$ together with lower bounds and non-negativity, the feasible region is completely enclosed on all sides, forming a bounded polygon. Therefore, option (a) is correct.",
+          "diagramType": "linear-inequalities-common-region-1"
         },
         {
           "id": "qa-ch03-q004",
@@ -11942,28 +11945,29 @@
           "exerciseQuestionNumber": 4,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "o The region indicated by the shading in the graph is expressed by inequalities o",
+          "questionText": "The region indicated by the shading in the graph is expressed by the inequalities:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "x1 + x2 2"
+              "text": "$x_1 + x_2 \\le 2,\\ 2x_1 + x_2 \\le 4,\\ x_1 \\ge 0,\\ x_2 \\ge 0$"
             },
             {
               "key": "b",
-              "text": "x1 + x2 2"
+              "text": "$x_1 + x_2 \\ge 2,\\ 2x_1 + x_2 \\ge 4,\\ x_1 \\ge 0,\\ x_2 \\ge 0$"
             },
             {
               "key": "c",
-              "text": "x1 + x2 2"
+              "text": "$x_1 - x_2 \\le 2,\\ 2x_1 - x_2 \\le 4,\\ x_1 \\ge 0,\\ x_2 \\ge 0$"
             },
             {
               "key": "d",
-              "text": "x1 + x2 2"
+              "text": "None of these"
             }
           ],
           "correctOption": "a",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: x1 + x2 2. Therefore, option (A) is correct."
+          "explanation": "The shaded area lies on the origin side of boundary lines $x_1 + x_2 = 2$ and $2x_1 + x_2 = 4$ in the first quadrant, satisfying $\\le 2$ and $\\le 4$. Therefore, option (a) is correct.",
+          "diagramType": "linear-inequalities-shaded-polygon"
         },
         {
           "id": "qa-ch03-q005",
@@ -11975,28 +11979,29 @@
           "exerciseQuestionNumber": 5,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "2x1 + 2x2 8 x2 x1 + x2 4 2x1 + 2x2 8 2x1 + 2x2 > 8 x1 0 , x2 0, (i) The inequalities x1 0, x2 0, are represented by one of the graphs shown below:",
+          "questionText": "The non-negativity conditions $x_1 \\ge 0,\\ x_2 \\ge 0$ are represented by which region in the Cartesian coordinate system?",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "None of the above"
+              "text": "First quadrant ($x_1 \\ge 0,\\ x_2 \\ge 0$)"
             },
             {
               "key": "b",
-              "text": "o o"
+              "text": "Second quadrant ($x_1 \\le 0,\\ x_2 \\ge 0$)"
             },
             {
               "key": "c",
-              "text": "Both (a) and (b)"
+              "text": "Third quadrant ($x_1 \\le 0,\\ x_2 \\le 0$)"
             },
             {
               "key": "d",
-              "text": "None of these"
+              "text": "Fourth quadrant ($x_1 \\ge 0,\\ x_2 \\le 0$)"
             }
           ],
           "correctOption": "a",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: None of the above. Therefore, option (A) is correct."
+          "explanation": "Non-negativity constraints $x_1 \\ge 0, x_2 \\ge 0$ restrict any feasible region strictly to the first quadrant. Option (a) is correct.",
+          "diagramType": "linear-inequalities-first-quadrant"
         },
         {
           "id": "qa-ch03-q006",
@@ -12008,28 +12013,28 @@
           "exerciseQuestionNumber": 6,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "Part (ii): The region is expressed as",
+          "questionText": "The half-plane containing the origin $(0, 0)$ for the boundary line $x_1 + x_2 = 1$ is expressed as:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "x1 – x2 1"
+              "text": "$x_1 - x_2 \\ge 1$"
             },
             {
               "key": "b",
-              "text": "x1 + x2 1"
+              "text": "$x_1 + x_2 \\le 1$"
             },
             {
               "key": "c",
-              "text": "x1 + x2 1"
+              "text": "$x_1 + x_2 \\ge 1$"
             },
             {
               "key": "d",
-              "text": "none of these"
+              "text": "None of these"
             }
           ],
           "correctOption": "b",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: x1 + x2 1. Therefore, option (B) is correct."
+          "explanation": "Testing origin $(0, 0)$: $0 + 0 = 0 \\le 1$, which is true. Hence $x_1 + x_2 \\le 1$ contains the origin. Therefore, option (b) is correct."
         },
         {
           "id": "qa-ch03-q007",
@@ -12041,28 +12046,29 @@
           "exerciseQuestionNumber": 7,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "Part (iii): The inequality –x1 + 2x2 0 is indicated on the graph as",
+          "questionText": "The inequality $-x_1 + 2x_2 \\le 0$ (or $x_2 \\le \\frac{1}{2}x_1$) is indicated on the coordinate graph as:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "L1 : x1 0 x1 + x2 12"
+              "text": "The half-plane above the line $x_2 = \\frac{1}{2}x_1$"
             },
             {
               "key": "b",
-              "text": "o o L1 : x1 0 3x1 + 3x2 36"
+              "text": "The region to the left of the vertical axis"
             },
             {
               "key": "c",
-              "text": "L1 : x1 0 3x1 + 3x2 36"
+              "text": "The half-plane below and on the line $-x_1 + 2x_2 = 0$"
             },
             {
               "key": "d",
-              "text": "none of these None of these none of these"
+              "text": "None of these"
             }
           ],
           "correctOption": "c",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: L1 : x1 0 3x1 + 3x2 36. Therefore, option (C) is correct."
+          "explanation": "Testing point $(2, 0)$ on the positive $x_1$-axis: $-2 + 2(0) = -2 \\le 0$ (true). Hence, the solution is the half-plane below the line containing $(2, 0)$. Option (c) is correct.",
+          "diagramType": "linear-inequalities-origin-line"
         },
         {
           "id": "qa-ch03-q008",
@@ -12074,28 +12080,29 @@
           "exerciseQuestionNumber": 8,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "5x1 + 2x2 50 5x1 + 2x2 50 5x1 + 2x2 50 2x1 + 6x2 60 2x1 + 6x2 60 2x1 + 6x2 60 x1 0, x2 0 x1 0, x2 0 The set of inequalities L1: x1 + x2 12, L2: 5x1 + 2x2 50, L3: x1 + 3x2 30, x1 0, and x2 0 is represented by",
+          "questionText": "The set of inequalities $L_1: x_1 + x_2 \\le 12,\\ L_2: 5x_1 + 2x_2 \\le 50,\\ L_3: x_1 + 3x_2 \\le 30$ with $x_1 \\ge 0,\\ x_2 \\ge 0$ is represented by:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "None of the above"
+              "text": "An unbounded feasible region"
             },
             {
               "key": "b",
-              "text": "1"
+              "text": "A bounded convex feasible polygon"
             },
             {
               "key": "c",
-              "text": "Both (a) and (b)"
+              "text": "An empty solution set"
             },
             {
               "key": "d",
-              "text": "none of these"
+              "text": "None of these"
             }
           ],
           "correctOption": "b",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: . Therefore, option (B) is correct."
+          "explanation": "All inequalities have $\\le$ signs with positive coefficients and non-negativity conditions, enclosing a closed bounded convex polygon in the first quadrant. Option (b) is correct.",
+          "diagramType": "linear-inequalities-three-lines"
         },
         {
           "id": "qa-ch03-q009",
@@ -12128,7 +12135,8 @@
             }
           ],
           "correctOption": "a",
-          "explanation": "Graphing the linear boundary lines and testing test point (2,2) shows all inequalities are simultaneously satisfied within a bounded polygonal convex set. Option (a) is correct."
+          "explanation": "Graphing the linear boundary lines and testing test point (2,2) shows all inequalities are simultaneously satisfied within a bounded polygonal convex set. Option (a) is correct.",
+          "diagramType": "linear-inequalities-bounded-polygon"
         },
         {
           "id": "qa-ch03-q010",
@@ -12140,28 +12148,29 @@
           "exerciseQuestionNumber": 10,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "On solving the inequalities 2 x 5 y 20 , 3 x 2 y 12 , x 0, y 0 , we get the following situation",
+          "questionText": "On solving the system of inequalities $2x + 5y \\le 20,\\ 3x + 2y \\le 12,\\ x \\ge 0,\\ y \\ge 0$, the corner points (vertices) of the feasible region are:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "(0, 0), (0, 4), (4, 0) and 20 11, 36 11"
+              "text": "$(0, 0),\\ (0, 4),\\ (4, 0)$ and $\\left(\\frac{20}{11}, \\frac{36}{11}\\right)$"
             },
             {
               "key": "b",
-              "text": "(0, 0), (10, 0), (0, 6) and 20 11, 36 11"
+              "text": "$(0, 0),\\ (10, 0),\\ (0, 6)$ and $\\left(\\frac{20}{11}, \\frac{36}{11}\\right)$"
             },
             {
               "key": "c",
-              "text": "(0, 0), (0, 4), (4, 0) and (2, 3)"
+              "text": "$(0, 0),\\ (0, 4),\\ (4, 0)$ and $(2, 3)$"
             },
             {
               "key": "d",
-              "text": "(0, 0), (10, 0), (0, 6) and (2, 3)"
+              "text": "$(0, 0),\\ (10, 0),\\ (0, 6)$ and $(2, 3)$"
             }
           ],
           "correctOption": "a",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: (0, 0), (0, 4), (4, 0) and 20 11, 36 11. Therefore, option (A) is correct."
+          "explanation": "Solving boundary lines: $2x + 5y = 20$ meets axes at $(10, 0)$ and $(0, 4)$. $3x + 2y = 12$ meets axes at $(4, 0)$ and $(0, 6)$. Under $\\le$ constraints in the first quadrant, the vertices are $(0, 0), (0, 4), (4, 0)$, and their intersection $\\left(\\frac{20}{11}, \\frac{36}{11}\\right)$. Option (a) is correct.",
+          "diagramType": "linear-inequalities-corner-points"
         },
         {
           "id": "qa-ch03-q011",
@@ -12173,28 +12182,28 @@
           "exerciseQuestionNumber": 11,
           "unitNumberInChapter": null,
           "unitTitle": "Linear Inequalities",
-          "questionText": "On solving the inequalities 6 x y 18 , x 4 y 12 , 2 x y 10 , we get the following situation",
+          "questionText": "On solving the inequalities $6x + y \\ge 18,\\ x + 4y \\ge 12,\\ 2x + y \\le 10$ with $x \\ge 0,\\ y \\ge 0$, the feasible solution is:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "(0, 18), (12, 0), (4, 2) and (2, 6)"
+              "text": "Corner points $(0, 18),\\ (12, 0),\\ (4, 2)$ and $(2, 6)$"
             },
             {
               "key": "b",
-              "text": "(3, 0), (0, 3), (4, 2) and (7, 6)"
+              "text": "Corner points $(3, 0),\\ (0, 3),\\ (4, 2)$ and $(7, 6)$"
             },
             {
               "key": "c",
-              "text": "(5, 0), (0, 10), (4, 2) and (7, 6)"
+              "text": "Corner points $(5, 0),\\ (0, 10),\\ (4, 2)$ and $(7, 6)$"
             },
             {
               "key": "d",
-              "text": "(0, 18), (12, 0), (4, 2), (0, 0) and (7, 6)"
+              "text": "Infeasible (no common region satisfying all inequalities)"
             }
           ],
           "correctOption": "d",
-          "explanation": "For linear inequalities, the solution space (feasible region) is determined by graphing the boundary lines and checking the test point (0, 0). The inequality determines the open/closed half-plane. Intersecting the half-planes identifies the feasible corner points and bounded region: (0, 18), (12, 0), (4, 2), (0, 0) and (7, 6). Therefore, option (D) is correct."
+          "explanation": "The line $2x + y \\le 10$ restricts $y \\le 10 - 2x$, but $6x + y \\ge 18$ requires $y \\ge 18 - 6x$. There is no simultaneous non-negative point satisfying all three conditions; the solution space is empty (infeasible). Option (d) is correct."
         }
       ]
     },
@@ -13238,7 +13247,7 @@
           "exerciseQuestionNumber": 5,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 4(C) - Annuities (PV & FV)",
-          "questionText": "a = ₹100 n = 10, i = 5% find the FV of annuity Using the formula FV = a / {1 + i) n – 1}, FV is equal to",
+          "questionText": "A = ₹100 n = 10, i = 5% find the FV of annuity Using the formula FV = a / {1 + i) n – 1}, FV is equal to",
           "context": "",
           "options": [
             {
@@ -14830,7 +14839,7 @@
           "exerciseQuestionNumber": 8,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 5(A) - Permutations Basics",
-          "questionText": "n Pr can also written as n n r",
+          "questionText": "N Pr can also written as n n r",
           "context": "",
           "options": [
             {
@@ -14863,7 +14872,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 5(A) - Permutations Basics",
-          "questionText": "n r If nP4 = 12 × nP2, the n is equal to",
+          "questionText": "N r If nP4 = 12 × nP2, the n is equal to",
           "context": "",
           "options": [
             {
@@ -14962,7 +14971,7 @@
           "exerciseQuestionNumber": 12,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 5(A) - Permutations Basics",
-          "questionText": "if 5Pr = 60, then the value of r is",
+          "questionText": "If 5Pr = 60, then the value of r is",
           "context": "",
           "options": [
             {
@@ -14995,7 +15004,7 @@
           "exerciseQuestionNumber": 13,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 5(A) - Permutations Basics",
-          "questionText": "n1 +n If P2 = 132, n1–n2P2 = 30 then,",
+          "questionText": "N1 +n If P2 = 132, n1–n2P2 = 30 then,",
           "context": "",
           "options": [
             {
@@ -15127,7 +15136,7 @@
           "exerciseQuestionNumber": 17,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 5(A) - Permutations Basics",
-          "questionText": "n articles are arranged in such a way that 2 particular articles never come together. The number of such arrangements is",
+          "questionText": "N articles are arranged in such a way that 2 particular articles never come together. The number of such arrangements is",
           "context": "",
           "options": [
             {
@@ -15424,7 +15433,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 5(B) - Restricted & Circular Permutations",
-          "questionText": "places in the row. The six odd places from 1 to 11 may filled in by 6 boys in 6P6 ways. Similarly, the five even places from 2 to 10 may be filled in by 5 girls in 5P5 ways. Hence, by the fundamental principle, the total number of required arrangements = 6P6 × 5P5 = 6! × 5! = 720 × 120 = 86,400. The number of ways in which 7 girls form a ring is",
+          "questionText": "Places in the row. The six odd places from 1 to 11 may filled in by 6 boys in 6P6 ways. Similarly, the five even places from 2 to 10 may be filled in by 5 girls in 5P5 ways. Hence, by the fundamental principle, the total number of required arrangements = 6P6 × 5P5 = 6! × 5! = 720 × 120 = 86,400. The number of ways in which 7 girls form a ring is",
           "context": "",
           "options": [
             {
@@ -15787,7 +15796,7 @@
           "exerciseQuestionNumber": 12,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 5(B) - Restricted & Circular Permutations",
-          "questionText": "r The value of r. Pr is r=1",
+          "questionText": "R The value of r. Pr is r=1",
           "context": "",
           "options": [
             {
@@ -16117,20 +16126,20 @@
           "exerciseQuestionNumber": 22,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 5(B) - Restricted & Circular Permutations",
-          "questionText": "Part (i): nCo = n! / 0! ( n – 0 )! = n!/n! =1. [ As 0! = 1] n Cn = n! / n! ( n – n ) ! = n! / n! 0! = 1 [ Applying the formula for nCr with r = n ] Example 1: Find the number of different poker hands in a pack of 52 playing cards. Solution: This is the number of combinations of 52 cards taken five at a time. Now applying the formula, 52 51 50 49 48 47! C5 = 52!/5! (52 – 5)! = 52!/5! 47! = 5 4 3 2 1 47! = 2,598,960 Example 2: Let S be the collection of eight points in the plane with no three points on the straight line. Find the number of triangles that have points of S as vertices. Solution: Every choice of three points out of S determines a unique triangle. The order of the points selected is unimportant as whatever be the order, we will get the same triangle. Hence, the desired number is the number of combinations of eight things taken three at a time. Therefore, we get C3 = 8!/3!5! = 8×7×6/3×2×1 = 56 choices. Example 3: A committee is to be formed of 3 persons out of 12. Find the number of ways of forming such a committee. Solution: We want to find out the number of combinations of 12 things taken 3 at a time and this is given by C3 = 12!/3!(12 – 3)! [ by the definition of nCr] = 12!/3!9! = 12×11×10×9!/3!9! = 12×11×10/3×2 = 220 Example 4: A committee of 7 members is to be chosen from 6 Chartered Accountants, 4 Economists and 5 Cost Accountants. In how many ways can this be done if in the committee, there must be at least one member from each group and at least 3 Chartered Accountants? Solution: The various methods of selecting the persons from the various groups are shown below: Committee of 7 members C.A.s Economists Cost Accountants Method 1 3 2 2 Method 2 4 2 1 Method 3 4 1 2 Method 4 5 1 1 Method 5 3 3 1 Method 6 3 1 3 Number of ways of choosing the committee members by 6 5 4 4 3 5 4 Method 1 = 6C3×4C2×5C2 = =20×6×10=1,200. 3 2 1 2 1 2 1 6 5 4 3 5 Method 2 = 6C4×4C2×5C1 = = 15×6×5 = 450 2 1 2 1 1 6 5 5 4 Method 3 = 6C4×4C1×5C2 = 4 = 15×4×10 = 600. 2 1 2 1 Method 4 = 6C5×4C1×5C1 = 6×4×5 = 120. 6 5 4 4 3 2 Method 5 = 6C3×4C3×5C1 = 5 = 20×4×5 = 400. 3 2 1 3 2 1 6 5 4 5 4 Method 6 = 6C3×4C1×5C3 = 4 = 20×4×10 = 800. 3 2 1 2 1 Therefore, total number of ways = 1,200 + 450 + 600 + 120 + 400 + 800 = 3,570 Example 5: A person has 12 friends of whom 8 are relatives. In how many ways can he invite 7 guests such that 5 of them are relatives? Solution: Of the 12 friends, 8 are relatives and the remaining 4 are not relatives. He has to invite 5 relatives and 2 friends as his guests. 5 relatives can be chosen out of 8 in 8C5 ways; 2 friends can be chosen out of 4 in 4C2 ways. Hence, by the fundamental principle, the number of ways in which he can invite 7 guests such that 5 of them are relatives and 2 are friends. = 8C5 × 4C2 4 3 2 ! = {8! / 5! (8 – 5)!} × {4! / 2! (4 – 2 )!} = (8 7 6 5!)/5! 3! 8 7 6 2! 2! = 336. Example 6: A Company wishes to simultaneously promote two of its 6 department heads to assistant managers. In how many ways these promotions can take place? Solution: This is a problem of combination. Hence, the promotions can be done in C2 = 6×5 / 2 = 15 ways Example 7: A building contractor needs three helpers and ten men apply. In how many ways can these selections take place? Solution: There is no regard for order in this problem. Hence, the contractor can select in any of C3 ways i.e., (10 × 9 × 8) / (3 × 2 × 1) = 120 ways. Example 8: In each case, find n:",
+          "questionText": "Find the value of $n$ if $4 \\cdot {}^nC_2 = {}^{n+2}C_3$:",
           "context": "",
           "options": [
             {
               "key": "a",
-              "text": "4. nC2 = n+2 C3 We are given that 4. nC2 = n+2 C3. Now applying the formula, n! (n + 2)! 4 = 2!(n 2)! 3!(n + 2 3)! 4 n.(n 1)(n 2)! (n+2) (n+1) . n . (n 1)! or, 2!(n 2)! = 3! (n 1)! 4n(n–1) /2 = (n+2) (n+1)n /3! or, 4n(n–1) / 2 = (n+2)(n+1)n /3×2×1"
+              "text": "$n = 7$ (or $n = 2$)"
             },
             {
               "key": "b",
-              "text": "n+2 Cn = 45."
+              "text": "$n = 5$"
             },
             {
               "key": "c",
-              "text": "Both (a) and (b)"
+              "text": "$n = 6$"
             },
             {
               "key": "d",
@@ -16138,7 +16147,7 @@
             }
           ],
           "correctOption": "a",
-          "explanation": "Combinations involve selection where order does not matter: ⁿCᵣ = n! / [r! × (n - r)!]. Using factorial simplification and counting the valid independent combinations gives 4. nC2 = n+2 C3 We are given that 4. nC2 = n+2 C3. Now applying the formula, n! (n + 2)! 4 = 2!(n 2)! 3!(n + 2 3)! 4 n.(n 1)(n 2)! (n+2) (n+1) . n . (n 1)! or, 2!(n 2)! = 3! (n 1)! 4n(n–1) /2 = (n+2) (n+1)n /3! or, 4n(n–1) / 2 = (n+2)(n+1)n /3×2×1. Therefore, option (A) is correct."
+          "explanation": "Using ⁿCᵣ = n! / [r!(n - r)!]: 4 · [n(n - 1)/2] = (n + 2)(n + 1)n / 6 => 2n(n - 1) = n(n + 2)(n + 1)/6. For n > 0: 12(n - 1) = n² + 3n + 2 => n² - 9n + 14 = 0 => (n - 7)(n - 2) = 0 => n = 7 or n = 2. Thus, option (A) is correct."
         },
         {
           "id": "qa-ch05-u3-q048",
@@ -17503,7 +17512,7 @@
           "exerciseQuestionNumber": 20,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Exercise 5(D) - Grouping & Geometry Combinations",
-          "questionText": "n C1 + C2 + C3 + C4 + …..+ Cn equals n n n n",
+          "questionText": "N C1 + C2 + C3 + C4 + …..+ Cn equals n n n n",
           "context": "",
           "options": [
             {
@@ -18361,7 +18370,7 @@
           "exerciseQuestionNumber": 26,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "n If P 4 = 12, n P 2 the value of n is",
+          "questionText": "N If P 4 = 12, n P 2 the value of n is",
           "context": "",
           "options": [
             {
@@ -18427,7 +18436,7 @@
           "exerciseQuestionNumber": 28,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "n Pr n-1 Pr-1 is",
+          "questionText": "N Pr n-1 Pr-1 is",
           "context": "",
           "options": [
             {
@@ -21463,7 +21472,7 @@
           "exerciseQuestionNumber": 120,
           "unitNumberInChapter": 5,
           "unitTitle": "Unit 5: Additional Question Bank",
-          "questionText": "n 91 If C6 ÷ n-2 C3 = then the value of n is __________",
+          "questionText": "N 91 If C6 ÷ n-2 C3 = then the value of n is __________",
           "context": "",
           "options": [
             {
@@ -22423,7 +22432,7 @@
           "exerciseQuestionNumber": 5,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 6(A) - Arithmetic Progression (AP)",
-          "questionText": "k =1 k =1 k =1 The first three terms of sequence when nth term tn is n2 – 2n are",
+          "questionText": "K =1 k =1 k =1 The first three terms of sequence when nth term tn is n2 – 2n are",
           "context": "",
           "options": [
             {
@@ -23182,7 +23191,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 6(B) - Geometric Progression (GP)",
-          "questionText": "= {5 ( 5n – 1 ) / (5 – 1 )} + {n ( n + 1 ) / 2} = {5 ( 5n – 1 ) /4} + {n ( n + 1 ) / 2} Example 3: Find the sum to n terms of the series 3 + 33 + 333 + ……. Solution: Let S denote the required sum. i.e. S = 3 + 33 + 333 + ………….. to n terms = 3 (1 + 11 + 111 + ……. to n terms) = (9 + 99 + 999 + …. to n terms) = {( 10 – 1 ) + ( 102 – 1 ) + ( 103 – 1 ) + … + ( 10n – 1 )} = {( 10 + 102 + 103 + …. + 10n ) – n} = {10 ( 1 + 10 + 102 + … + 10 n–1 ) – n} = [{10 ( 10n – 1 ) / (10 – 1)} – n] = (10 n+1 – 10 – 9n) = (10 n+1 – 9n – 10) Example 4: Find the sum of n terms of the series 0.7 + 0.77 + 0.777 + …. to n terms Solution: Let S denote the required sum. i.e. S = 0.7 + 0.77 + 0.777 + ….. to n terms = 7 (0.1 + 0.11 + 0.111 + …. to n terms) = (0.9 + 0.99 + 0.999 + … to n terms ) = {(1 – 1/10 ) + ( 1 – 1/102 ) + ( 1 – 1/103 ) + … + ( 1 – 1/ 10n )} 7 1 = {n – ( 1 + 1/10 + 1/102 + …. + 1/10 n–1)} 9 10 7 1 So S = {n – ( 1 – 1/10n )/(1 – 1/10 ) } 9 10 = {n – ( 1 – 10 –n ) / 9 ) } = {9n – 1 + 10 –n } using the sum of an infinite geometric series. Example 5: Evaluate 0.2175 = 0.2175757575 ……. Solution: 0.2175 = 0.21 + 0.0075 + 0.000075 + …. = 0.21 + 75 ( 1 + 1/102 + 1/104 + …. ) / 104 = 0.21 + 75 {1 / (1– 1/102} / 104 = 0.21 + (75/104) × 102 /99 =21/100 + (¾ ) × (1/99 ) = 21/100 + 1/132 = ( 693 + 25 )/3300 = 718/3300 = 359/1650 Example 6: Find three numbers in G. P whose sum is 19 and product is 216. Solution: Let the 3 numbers be a/r, a, ar. According to the question a/r × a × ar = 216 or a3 = 63 => a =6 So the numbers are 6/r, 6, 6r Again 6/r + 6 + 6r = 19 or 6/r + 6r = 13 or 6 + 6r2 = 13r or 6r2 – 13r + 6 = 0 or 6r2 – 4r – 9r + 6 = 0 or 2r(3r –2) – 3 (3r – 2) = 2 or (3r – 2) (2r – 3) = 0 or, r = 2/3 , 3/2 So the numbers are 6/(2/3), 6, 6 × (2/3 ) = 9 , 6 , 4 or 6/(3/2), 6 , 6 × (3/2) = 4 , 6 , 9 The 7th term of the series 6, 12, 24,……is",
+          "questionText": "Three numbers are in AP and their sum is 21. If 1, 5, 15 are added to them respectively, they form a G.P. The numbers are:",
           "context": "",
           "options": [
             {
@@ -23215,7 +23224,7 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 6(B) - Geometric Progression (GP)",
-          "questionText": "t 8 of the series 6, 12, 24,…is",
+          "questionText": "T 8 of the series 6, 12, 24,…is",
           "context": "",
           "options": [
             {
@@ -23248,7 +23257,7 @@
           "exerciseQuestionNumber": 3,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 6(B) - Geometric Progression (GP)",
-          "questionText": "t12 of the series –128, 64, –32, ….is",
+          "questionText": "T12 of the series –128, 64, –32, ….is",
           "context": "",
           "options": [
             {
@@ -24040,7 +24049,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 6(C) - Special Series & Means",
-          "questionText": "find the value of the first and the last instalment. SOLUTION: Interest to be paid = 2.76 × 10 × 8000 / 100 × 12 = ₹184 Total amount to be paid in 10 monthly instalment is ₹ (8000 + 184) = ₹8184 The instalments form a G P with common ratio 2 and so ₹8184 = a (210 – 1 ) / ( 2 – 1 ), a = 1st instalment Here a = ₹8184 / 1023 = ₹8 The last instalment = ar 10—1 = 8 × 29 = 8 × 512 = ₹4096 Sequence: An ordered collection of numbers a1, a2, a3, a4, ................., an, ................. is a sequence if according to some definite rule or law, there is a definite value of a n , called the term or element of the sequence, corresponding to any value of the natural number n. An expression of the form a1 + a2 + a3 + ….. + an + ............................ which is the sum of the elements of the sequence { a n } is called a series. If the series contains a finite number of elements, it is called a finite series, otherwise called an infinite series. Arithmetic Progression: A sequence a1, a2 ,a3, ……, an is called an Arithmetic Progression (A.P.) when a2 – a1 = a3 – a2 = ….. = an – an–1. That means A. P. is a sequence in which each term is obtained by adding a constant d to the preceding term. This constant ‘d’ is called the common difference of the A.P. If 3 numbers a, b, c are in A.P., we say b – a = c – b or a + c = 2b; b is called the arithmetic mean between a and c. nth term ( tn ) = a + ( n – 1 ) d, Where a = First Term d = Common difference= tn- tn-1 Sum of n terms of AP= n s= 2a +(n - 1)d Sum of the first n terms : Sum of 1st n natural or counting numbers S = n( n + 1 )/2 Sum of 1st n odd numbers : S = n2 Sum of the Squares of the first, n natural numbers n(n + 1) (2n + 1) = sum of the cubes of the first n natural numbers is n(n + 1) 2 Geometric Progression (G.P). If in a sequence of terms each term is constant multiple of the proceeding term, then the sequence is called a Geometric Progression (G.P). The constant multiplier is called the common ratio Any term tn = = Preceding term t n-1 = ar n–1/ar n–2 = r Sum of first n terms of a G P: Sn = a ( 1 – rn) / ( 1 – r ) when r < 1 Sn = a ( rn – 1 ) / ( r – 1 ) when r > 1 Sum of infinite geometric series a S = , r<1 1– r A.M. of a & b is = ( a + b ) /2 If a, b, c are in G.P we get b/a = c/b => b2= ac, b is called the geometric mean between a and c Three numbers are in AP and their sum is 21. If 1, 5, 15 are added to them respectively, they form a G. P. The numbers are",
+          "questionText": "Three numbers are in AP and their sum is 21. If 1, 5, 15 are added to them respectively, they form a G.P. The numbers are:",
           "context": "",
           "options": [
             {
@@ -27934,7 +27943,7 @@
           "exerciseQuestionNumber": 89,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "n(n-1)(2n-1) is divisible by",
+          "questionText": "N(n-1)(2n-1) is divisible by",
           "context": "",
           "options": [
             {
@@ -30266,7 +30275,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 7(A) - Sets & Operations",
-          "questionText": "n (P ) is '",
+          "questionText": "N (P ) is '",
           "context": "",
           "options": [
             {
@@ -30299,7 +30308,7 @@
           "exerciseQuestionNumber": 10,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Exercise 7(A) - Sets & Operations",
-          "questionText": "n(Q ) is '",
+          "questionText": "N(Q ) is '",
           "context": "",
           "options": [
             {
@@ -31190,7 +31199,7 @@
           "exerciseQuestionNumber": 4,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 7(B) - Relations & Functions",
-          "questionText": "{(x, y), y=x2} where x, y R is",
+          "questionText": "{(x, y), $y = x^2$} where x, y R is",
           "context": "",
           "options": [
             {
@@ -31322,7 +31331,7 @@
           "exerciseQuestionNumber": 8,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 7(B) - Relations & Functions",
-          "questionText": "The domain and range of {(x,y) : y = x2} where x, y R is",
+          "questionText": "The domain and range of {(x,y) : $y = x^2$} where x, y R is",
           "context": "",
           "options": [
             {
@@ -31619,7 +31628,7 @@
           "exerciseQuestionNumber": 17,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 7(B) - Relations & Functions",
-          "questionText": "If f(x) = x+3, g(x) = x2, then fog(x) is",
+          "questionText": "If f(x) = x+3, $g(x) = x^2$, then fog(x) is",
           "context": "",
           "options": [
             {
@@ -32642,7 +32651,7 @@
           "exerciseQuestionNumber": 19,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 7(C) - Limits & Continuity",
-          "questionText": "x x x x At a certain conference of 100 people there are 29 Indian women and 23 Indian men. Out of these Indian people 4 are doctors and 24 are either men or doctors. There are no foreign doctors. The number of women doctors attending the conference is",
+          "questionText": "X x x x At a certain conference of 100 people there are 29 Indian women and 23 Indian men. Out of these Indian people 4 are doctors and 24 are either men or doctors. There are no foreign doctors. The number of women doctors attending the conference is",
           "context": "",
           "options": [
             {
@@ -33566,7 +33575,7 @@
           "exerciseQuestionNumber": 22,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 4: Additional Question Bank",
-          "questionText": "conditions. As per question No.(21) with same order of options (a) (b) (c) and (d) list the losing conditions.",
+          "questionText": "Conditions. As per question No.(21) with same order of options (a) (b) (c) and (d) list the losing conditions.",
           "context": "",
           "options": [
             {
@@ -36615,7 +36624,7 @@
           "exerciseQuestionNumber": 2,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "Integration of 3 – 2x – x4 will become 2 x5 2 x5",
+          "questionText": "Integration of $3 - 2x - x^4$ will become 2 x5 2 x5",
           "context": "",
           "options": [
             {
@@ -36681,7 +36690,7 @@
           "exerciseQuestionNumber": 4,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "( x - 1 ) dx Evaluate x3",
+          "questionText": "Evaluate $\\int \\frac{x - 1}{x^3}\\,dx$:",
           "context": "",
           "options": [
             {
@@ -36747,7 +36756,7 @@
           "exerciseQuestionNumber": 6,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "x – 1 / x dx is equal to 2 3/2 2 1 1",
+          "questionText": "X – 1 / x dx is equal to 2 3/2 2 1 1",
           "context": "",
           "options": [
             {
@@ -36846,7 +36855,7 @@
           "exerciseQuestionNumber": 9,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "x(x 4) dx and the answer is 2 5 Use method of substitution to evaluate",
+          "questionText": "X(x 4) dx and the answer is 2 5 Use method of substitution to evaluate",
           "context": "",
           "options": [
             {
@@ -37011,7 +37020,7 @@
           "exerciseQuestionNumber": 14,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "logx dx is equal to",
+          "questionText": "Logx dx is equal to",
           "context": "",
           "options": [
             {
@@ -37044,7 +37053,7 @@
           "exerciseQuestionNumber": 15,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "xe dx isx",
+          "questionText": "Xe dx isx",
           "context": "",
           "options": [
             {
@@ -37143,7 +37152,7 @@
           "exerciseQuestionNumber": 18,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "xe dx dx and the value is x Evaluate",
+          "questionText": "Xe dx dx and the value is x Evaluate",
           "context": "",
           "options": [
             {
@@ -37176,7 +37185,7 @@
           "exerciseQuestionNumber": 19,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "x (1 + logx) dx is equal to x x2",
+          "questionText": "X (1 + logx) dx is equal to x x2",
           "context": "",
           "options": [
             {
@@ -37308,7 +37317,7 @@
           "exerciseQuestionNumber": 23,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "a [ f(x) f(–x) ] dx is equal to a a a",
+          "questionText": "A [ f(x) f(–x) ] dx is equal to a a a",
           "context": "",
           "options": [
             {
@@ -37341,7 +37350,7 @@
           "exerciseQuestionNumber": 24,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "a xe /(x 1 ) dx is equal to x 2",
+          "questionText": "A xe /(x 1 ) dx is equal to x 2",
           "context": "",
           "options": [
             {
@@ -37506,7 +37515,7 @@
           "exerciseQuestionNumber": 29,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "x 2 x 1 dx is",
+          "questionText": "X 2 x 1 dx is",
           "context": "",
           "options": [
             {
@@ -37539,7 +37548,7 @@
           "exerciseQuestionNumber": 30,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "e2 3 3 The value of f ( 5 – x) dx – f ( x) dx is 2 2",
+          "questionText": "E2 3 3 The value of f ( 5 – x) dx – f ( x) dx is 2 2",
           "context": "",
           "options": [
             {
@@ -37572,7 +37581,7 @@
           "exerciseQuestionNumber": 31,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "x 1 e / x dx is equal to x 2",
+          "questionText": "X 1 e / x dx is equal to x 2",
           "context": "",
           "options": [
             {
@@ -37638,7 +37647,7 @@
           "exerciseQuestionNumber": 33,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "x log xdx Using integration by parts",
+          "questionText": "X log xdx Using integration by parts",
           "context": "",
           "options": [
             {
@@ -37671,7 +37680,7 @@
           "exerciseQuestionNumber": 34,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Exercise 8(B) - Integral Calculus",
-          "questionText": "ex e x Evaluate e x e x dx and the value is",
+          "questionText": "Ex e x Evaluate e x e x dx and the value is",
           "context": "",
           "options": [
             {
@@ -37737,7 +37746,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 8(C) - Marginal Cost, Revenue & Applications",
-          "questionText": "8. C APPLICATION OF INTEGRATION TO COMMERCE AND ECONOMICS We know that marginal function is obtained by differentiating the total function. Now, when Marginal function is given and initial values are given, then total function can be obtained with the help of integration. 8.C.1 Determination of cost function dC If C denotes the total cost and MC= is the marginal cost, then we can write dx ∫ C = C (x ) = ( MC ) dx + k,, where k is the constant of integration, k, being the constant, is the fixed cost. Example 8.C.1. The marginal cost function of manufacturing x units of a product is 5 + 16x – 3x2. The total cost of producing 5 times is ₹500. Find the total cost function. Solution: Given, MC = 5 + 16x – 3x2 ∫ ( 5 + 16x − 3x ) dx ∴ C (x ) = x2 x3 = 5x + 16 - 3. +k 2 3 C(x) = 5x + 8x 2 -x 3 + k When x = 5, C(x) = C(5) = ₹500 or, 500 = 25 + 200 – 125 + k This gives, k= 400 ∴ C (x ) = 5x + 8x 2 − x 3 + 400 Example 8. C.2.The marginal cost (MC) of a product is given to be a constant multiple of number of units (x) produced. Find the total cost function, if fixed cot is ₹5000 and the cot of producing 50 units is ₹5625 Solution: Here MC á x i.e MC = k1x (k1is a constant) dC ∴ dx ∫ = k1x ⇒ C= k1xdx + k 2 x2 ∴ C = k1 + k2 Since fixed cost = ₹5000 ∴ x = 0 ⇒ C = 5000 ∴ 5625 = k1 + 5000 ⇒ 625 = 1250 k1 ⇒ k1 = x2 Hence C = + 5000, is the required cost function. 8.C.3.2 Determination of Total Revenue Function If R (x) denote the total revenue function and MR is the marginal revenue function, then d MR = [R(x)] dx ∴ ∫ R(x) = (MR)dx + k Where k is the constant of integration. Rx Also, when R (x) is known, the demand function can be found as p = x Example 8.C.20 The marginal revenue function for a product is given by MR = - 4. (x-3)2 Find the total revenue function and the demand function. Solution: MR = -4 (x-3)2 6 6 ∴ R= ∫ (x-3) − 4 dx = x − 3 - 4x +k X = 0, R = 0 ⇒ k = - 2 R= - 4x -2 , which is the required revenue function. x-3 R 6 2 Now, PR = = -4- x x(x-3) x 6 2 = − - -4 x ( x - 3) x −6 − 2x + 6 = - 4 x ( x - 3) −2 2 = - 4= -4 x-3 3-x ∴ The demand function is given by p = - 4. 3-x BASIC CONCEPTS OF DIFFERENTIAL AND INTEGRAL CALCULUS 8.43 EXERCISE -8(C) \u0007 he fixed cost of a new product is ₹18000 and the variable cost per unit is ₹550. If demand T function p(x)=4000 -150x, find the break-even values.",
+          "questionText": "The fixed cost of a new product is ₹18,000 and the variable cost per unit is ₹550. If demand function is $p(x) = 4000 - 150x$, find the break-even values of $x$:",
           "context": "",
           "options": [
             {
@@ -38496,7 +38505,7 @@
           "exerciseQuestionNumber": 24,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 8(C) - Marginal Cost, Revenue & Applications",
-          "questionText": "x x Using the data (26-27) The marginal cost function of manufacturing x units of a product is given by MC = 3x 2 - 10x + 3 . The total cost of producing one unit of the product is ₹7. Find the total cost function 3 2 3 2",
+          "questionText": "X x Using the data (26-27) The marginal cost function of manufacturing x units of a product is given by MC = 3x 2 - 10x + 3 . The total cost of producing one unit of the product is ₹7. Find the total cost function 3 2 3 2",
           "context": "",
           "options": [
             {
@@ -38562,7 +38571,7 @@
           "exerciseQuestionNumber": 26,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 8(C) - Marginal Cost, Revenue & Applications",
-          "questionText": "x x \u0007Using the data (28-29). The marginal cost function of a commodity is given by MC = and the fixed cost is ₹18000. 7x + 4 Find the total cost function.",
+          "questionText": "X x \u0007Using the data (28-29). The marginal cost function of a commodity is given by MC = and the fixed cost is ₹18000. 7x + 4 Find the total cost function.",
           "context": "",
           "options": [
             {
@@ -38628,7 +38637,7 @@
           "exerciseQuestionNumber": 28,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Exercise 8(C) - Marginal Cost, Revenue & Applications",
-          "questionText": "x x2 x x The marginal revenue of a function MR = 7-4x-x2. Find the total Revenue. 4x2 x3 4x2 x3",
+          "questionText": "X x2 x x The marginal revenue of a function MR = 7-4x-x2. Find the total Revenue. 4x2 x3 4x2 x3",
           "context": "",
           "options": [
             {
@@ -42456,7 +42465,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": null,
           "unitTitle": "Seating Arrangements",
-          "questionText": "Solution: According to the given information there are possible Seating arrangements. C A D A E C B E D B A A E C C E D B B D From the above arrangements. It is clear that D is seated next to B . Also E is next to A. Clearly both statements I and II are true. Example 12: Study the following Question carefully and answer the given questions. Eight friends A, B, C, D,E, F, G and H are sitting in a circle facing the centre, not necessarily in the same order. D sits third to the left of A. E sits to the immediate right of A. B is third to left of D. G is second to the right of B. C is neighbour of B. C is third to left of H. (GIC 2012) Who amongst the following is sitting exactly between F and D?",
+          "questionText": "Eight friends A, B, C, D, E, F, G and H are sitting in a circle facing the centre, not necessarily in the same order. D sits third to the left of A. E sits to the immediate right of A. B is third to the left of D. G is second to the right of B. C is neighbour of B. C is third to the left of H. Who amongst the following is sitting exactly between F and D?",
           "context": "",
           "options": [
             {
@@ -45333,7 +45342,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Set A - Statistical Description of Data (Theory)",
-          "questionText": "Answer the following questions. Each question carries 1 mark. Which of the following statements is false?",
+          "questionText": "Which of the following statements is false?",
           "context": "",
           "options": [
             {
@@ -46092,7 +46101,7 @@
           "exerciseQuestionNumber": 24,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Set A - Statistical Description of Data (Theory)",
-          "questionText": "column and sub-column. ‘Stub’ of a table is the",
+          "questionText": "Column and sub-column. ‘Stub’ of a table is the",
           "context": "",
           "options": [
             {
@@ -46917,7 +46926,7 @@
           "exerciseQuestionNumber": 49,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Set A - Statistical Description of Data (Theory)",
-          "questionText": "length of a class is",
+          "questionText": "Length of a class is",
           "context": "",
           "options": [
             {
@@ -47247,7 +47256,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 1: Set B & C - Frequency Tables & Diagrammatic Data",
-          "questionText": "Answer the following questions. Each question carries 2 marks. Out of 1000 persons, 25 per cent were industrial workers and the rest were agricultural workers. 300 persons enjoyed world cup matches on TV. 30 per cent of the people who had not watched world cup matches were industrial workers. What is the number of agricultural workers who had enjoyed world cup matches on TV?",
+          "questionText": "Out of 1000 persons, 25 per cent were industrial workers and the rest were agricultural workers. 300 persons enjoyed world cup matches on TV. 30 per cent of the people who had not watched world cup matches were industrial workers. What is the number of agricultural workers who had enjoyed world cup matches on TV?",
           "context": "",
           "options": [
             {
@@ -47478,7 +47487,7 @@
           "exerciseQuestionNumber": 8,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 1: Set B & C - Frequency Tables & Diagrammatic Data",
-          "questionText": "Answer the following questions. Each question carries 5 marks. In a study about the male and female students of commerce and science departments of a college in 5 years, the following datas were obtained : 1995 2000 70% male students 75% male students 65% read Commerce 40% read Science 20% of female students read Science 50% of male students read Commerce 3000 total No. of students 3600 total No. of students. After combining 1995 and 2000 if x denotes the ratio of female commerce student to female Science student and y denotes the ratio of male commerce student to male Science student, then",
+          "questionText": "In a study about the male and female students of commerce and science departments of a college in 5 years, the following datas were obtained : 1995 2000 70% male students 75% male students 65% read Commerce 40% read Science 20% of female students read Science 50% of male students read Commerce 3000 total No. of students 3600 total No. of students. After combining 1995 and 2000 if x denotes the ratio of female commerce student to female Science student and y denotes the ratio of male commerce student to male Science student, then",
           "context": "",
           "options": [
             {
@@ -47643,7 +47652,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 2: Sampling Theory & Methods",
-          "questionText": "is exhausted. This type of systematic sampling is known as “linear systematic sampling “. K is known as “sample interval”. However, if N is not a multiple of n, then we may write N = nk + p, p < k and as before, we select the first unit from 1 to k by using random sampling number and thereafter selecting every kth unit in a cyclic order till we get the sample of the required size n. This type of systematic sampling is known as “circular systematic sampling.” Systematic sampling is a very convenient method of sampling when a complete and updated sampling frame is available. It is less time consuming, less expensive and simple as compared to the other methods of sampling. However, systematic sampling has a severe drawback. If there is an unknown and undetected periodicity in the sampling frame and the sampling interval is a multiple of that period, then we are going to get a most biased sample, which, by no stretch of imagination, can represent the population under investigation. Furthermore, since it is not a probability sampling, no statistical inference can be drawn about population parameter. Purposive or Judgement sampling This type of sampling is dependent solely on the discretion of the sampler and he applies his own judgement based on his belief, prejudice, whims and interest to select the sample. Since this type of sampling is non-probabilistic, it is purely subjective and, as such, varies from person to person. No statistical hypothesis can be tested on the basis of a purposive sampling. UNIT II EXERCISE Set A Answer the following questions. Each question carries one mark. Sampling can be described as a statistical procedure",
+          "questionText": "Is exhausted. This type of systematic sampling is known as “linear systematic sampling “. K is known as “sample interval”. However, if N is not a multiple of n, then we may write N = nk + p, p < k and as before, we select the first unit from 1 to k by using random sampling number and thereafter selecting every kth unit in a cyclic order till we get the sample of the required size n. This type of systematic sampling is known as “circular systematic sampling.” Systematic sampling is a very convenient method of sampling when a complete and updated sampling frame is available. It is less time consuming, less expensive and simple as compared to the other methods of sampling. However, systematic sampling has a severe drawback. If there is an unknown and undetected periodicity in the sampling frame and the sampling interval is a multiple of that period, then we are going to get a most biased sample, which, by no stretch of imagination, can represent the population under investigation. Furthermore, since it is not a probability sampling, no statistical inference can be drawn about population parameter. Purposive or Judgement sampling This type of sampling is dependent solely on the discretion of the sampler and he applies his own judgement based on his belief, prejudice, whims and interest to select the sample. Since this type of sampling is non-probabilistic, it is purely subjective and, as such, varies from person to person. No statistical hypothesis can be tested on the basis of a purposive sampling. UNIT II EXERCISE Set A Answer the following questions. Each question carries one mark. Sampling can be described as a statistical procedure",
           "context": "",
           "options": [
             {
@@ -51215,7 +51224,7 @@
           "exerciseQuestionNumber": 12,
           "unitNumberInChapter": 4,
           "unitTitle": "Unit 2: Dispersion - Set B & C (Calculations & Coefficient of Variation)",
-          "questionText": "x–a If the mean and SD of x are a and b respectively, then the SD of is b",
+          "questionText": "X–a If the mean and SD of x are a and b respectively, then the SD of is b",
           "context": "",
           "options": [
             {
@@ -53066,7 +53075,7 @@
           "exerciseQuestionNumber": 33,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Set A - Classical & Axiomatic Probability",
-          "questionText": "events. The Theorem of Compound Probability states that for any two events A and B.",
+          "questionText": "Events. The Theorem of Compound Probability states that for any two events A and B.",
           "context": "",
           "options": [
             {
@@ -53396,7 +53405,7 @@
           "exerciseQuestionNumber": 43,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Set A - Classical & Axiomatic Probability",
-          "questionText": "f(x), the probability mass function of a random variable x satisfies",
+          "questionText": "F(x), the probability mass function of a random variable x satisfies",
           "context": "",
           "options": [
             {
@@ -53429,7 +53438,7 @@
           "exerciseQuestionNumber": 44,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Set A - Classical & Axiomatic Probability",
-          "questionText": "x Variance of a random variable x is given by",
+          "questionText": "X Variance of a random variable x is given by",
           "context": "",
           "options": [
             {
@@ -56155,7 +56164,7 @@
           "exerciseQuestionNumber": 21,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Set A - Binomial Distribution Concepts",
-          "questionText": "constant k. Which one is uniparametric distribution?",
+          "questionText": "Constant k. Which one is uniparametric distribution?",
           "context": "",
           "options": [
             {
@@ -57838,8 +57847,8 @@
           "exerciseQuestionNumber": 7,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Set C - Normal (Gaussian) Distribution",
-          "questionText": "If a binomial distribution is fitted to the following data: x: 0 1 2 3 4 f: 16 25 32 17 10 then the sum of the expected frequencies for x = 2, 3 and 4 would be",
-          "context": "",
+          "questionText": "If a binomial distribution is fitted to the data shown above, then the sum of the expected frequencies for $x = 2, 3$ and $4$ is:",
+          "context": "| Variable $x$ | 0 | 1 | 2 | 3 | 4 |\n|:---|:---:|:---:|:---:|:---:|:---:|\n| Frequency $f$ | 16 | 25 | 32 | 17 | 10 |",
           "options": [
             {
               "key": "a",
@@ -58036,8 +58045,8 @@
           "exerciseQuestionNumber": 13,
           "unitNumberInChapter": 3,
           "unitTitle": "Unit 3: Set C - Normal (Gaussian) Distribution",
-          "questionText": "If a Poisson distribution is fitted to the following data: Mistake per page 0 1 2 3 4 5 Number of pages 76 74 29 17 3 1 Then the sum of the expected frequencies for x = 0, 1 and 2 is",
-          "context": "",
+          "questionText": "If a Poisson distribution is fitted to the data shown above, then the sum of the expected frequencies for $x = 0, 1$ and $2$ is:",
+          "context": "| Mistakes per page ($x$) | 0 | 1 | 2 | 3 | 4 | 5 |\n|:---|:---:|:---:|:---:|:---:|:---:|:---:|\n| Number of pages ($f$) | 76 | 74 | 29 | 17 | 3 | 1 |",
           "options": [
             {
               "key": "a",
@@ -59803,7 +59812,7 @@
           "exerciseQuestionNumber": 1,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Set B - Regression Lines & Coefficients",
-          "questionText": "Answer the following questions by writing the correct answers. Each question carries 2 marks. If for two variable x and y, the covariance, variance of x and variance of y are 40, 16 and 256 respectively, what is the value of the correlation coefficient?",
+          "questionText": "By writing the correct answers. Each question carries 2 marks. If for two variable x and y, the covariance, variance of x and variance of y are 40, 16 and 256 respectively, what is the value of the correlation coefficient?",
           "context": "",
           "options": [
             {
@@ -62707,7 +62716,7 @@
           "exerciseQuestionNumber": 41,
           "unitNumberInChapter": 1,
           "unitTitle": "Unit 1: Formulas & Tests of Adequacy (Laspeyres, Paasche, Fisher)",
-          "questionText": "previous value Original Price ×100 Shifted price Index = Price Index of the year on which it has to be shifted",
+          "questionText": "Previous value Original Price ×100 Shifted price Index = Price Index of the year on which it has to be shifted",
           "context": "",
           "options": [
             {
@@ -63169,7 +63178,7 @@
           "exerciseQuestionNumber": 11,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Additional Questions - Splicing, Deflating & Consumer Price Index",
-          "questionText": "o n o o Time reversal Test is satisfied by following index number formula is",
+          "questionText": "O n o o Time reversal Test is satisfied by following index number formula is",
           "context": "",
           "options": [
             {
@@ -63235,7 +63244,7 @@
           "exerciseQuestionNumber": 13,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Additional Questions - Splicing, Deflating & Consumer Price Index",
-          "questionText": "n n If the ratio between Laspeyre’s index number and Paasche’s Index number is 28 : 27. Then the missing figure in the following table P is : Commodity Base Year Current Year Price Quantity Price Quantity X L 10 2 5 Y L 5 P 2",
+          "questionText": "N n If the ratio between Laspeyre’s index number and Paasche’s Index number is 28 : 27. Then the missing figure in the following table P is : Commodity Base Year Current Year Price Quantity Price Quantity X L 10 2 5 Y L 5 P 2",
           "context": "",
           "options": [
             {
@@ -63400,7 +63409,7 @@
           "exerciseQuestionNumber": 18,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Additional Questions - Splicing, Deflating & Consumer Price Index",
-          "questionText": "n 1 Fisher’s Ideal Index number is expressed in terms of :",
+          "questionText": "N 1 Fisher’s Ideal Index number is expressed in terms of :",
           "context": "",
           "options": [
             {
@@ -63499,7 +63508,7 @@
           "exerciseQuestionNumber": 21,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Additional Questions - Splicing, Deflating & Consumer Price Index",
-          "questionText": "n 0 n If Pnqn = 249, Poqo = 150, Paasche’s Index Number = 150 and Drobiseh and Bowely’s Index number = 145, then the Fisher’s Ideal Index Number is",
+          "questionText": "N 0 n If Pnqn = 249, Poqo = 150, Paasche’s Index Number = 150 and Drobiseh and Bowely’s Index number = 145, then the Fisher’s Ideal Index Number is",
           "context": "",
           "options": [
             {
@@ -64027,7 +64036,7 @@
           "exerciseQuestionNumber": 37,
           "unitNumberInChapter": 2,
           "unitTitle": "Unit 2: Additional Questions - Splicing, Deflating & Consumer Price Index",
-          "questionText": "but in practice, mostly the arithmetic mean is used. Factor Reversal Test is expressed in terms of P1 Q 1 P1 Q 1 P1 Q 1",
+          "questionText": "But in practice, mostly the arithmetic mean is used. Factor Reversal Test is expressed in terms of P1 Q 1 P1 Q 1 P1 Q 1",
           "context": "",
           "options": [
             {

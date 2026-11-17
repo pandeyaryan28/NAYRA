@@ -406,6 +406,7 @@ export interface ExerciseQuestion {
   unitTitle?: string | null;
   questionText: string;
   context?: string | null; // Tables, case prompts, or data figures
+  diagramType?: string; // Optional SVG diagram/graph identifier
   options: ExerciseOption[];
   correctOption: ExerciseOptionKey;
   explanation: string;

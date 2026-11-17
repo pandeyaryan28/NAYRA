@@ -11,7 +11,6 @@ import {
   Grid,
   X,
   BookOpen,
-  Keyboard,
   Check,
   Maximize2,
   Minimize2,
@@ -24,6 +23,7 @@ import {
 } from '@/types/ca';
 import { calculateAttemptMetrics, saveExerciseAttempt } from '@/lib/ca/exerciseStorage';
 import { QuestionPalette } from './QuestionPalette';
+import { QuestionGraphVisualizer } from './QuestionGraphVisualizer';
 import { Button } from '../Button';
 import { Card } from '../Card';
 import { MathText } from '../MathText';
@@ -58,11 +58,12 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, ExerciseOptionKey>>({});
   const [markedForReview, setMarkedForReview] = useState<Record<string, boolean>>({});
   const [showPaletteModal, setShowPaletteModal] = useState(false);
+  const [showDesktopPalette, setShowDesktopPalette] = useState(true);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [showPracticeAnswer, setShowPracticeAnswer] = useState<Record<string, boolean>>({});
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Fullscreen Mode Toggle (HTML5 Fullscreen API with Viewport Immersive Fallback)
+  // Fullscreen Mode Toggle
   const toggleFullscreen = useCallback(async () => {
     try {
       if (!document.fullscreenElement && !isFullscreen) {
@@ -77,7 +78,6 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
         setIsFullscreen(false);
       }
     } catch {
-      // Graceful fallback for browser restrictions / iframes
       setIsFullscreen((prev) => !prev);
     }
   }, [isFullscreen]);
@@ -216,7 +216,7 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
     return () => clearInterval(timer);
   }, [isTimerPaused, mode, handleFinalSubmit]);
 
-  // Keyboard Shortcuts Listener
+  // Keyboard Shortcuts Listener (silent background capability)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
@@ -246,8 +246,6 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
         handleClearOption();
       } else if (key === 'c') {
         e.preventDefault();
-        // If an option is currently selected, 'c' clears it (ICAI Clear Response shortcut).
-        // If nothing is selected, 'c' selects Option C.
         if (selectedAnswers[currentQ?.id]) {
           handleClearOption();
         } else {
@@ -308,16 +306,16 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
       className={cn(
         'flex flex-col select-none transition-all duration-300',
         isFullscreen
-          ? 'fixed inset-0 z-[100] w-screen h-screen overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-4 sm:p-6 lg:p-8 gap-6'
-          : 'min-h-[calc(100vh-5rem)] max-w-6xl mx-auto px-4 py-6 gap-6'
+          ? 'fixed inset-0 z-[100] w-screen h-screen overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-4 sm:p-6 lg:p-8 gap-5'
+          : 'min-h-[calc(100vh-5rem)] max-w-6xl mx-auto px-4 py-5 gap-5'
       )}
     >
-      {/* Top Header Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-3xl bg-white/80 dark:bg-zinc-900/70 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.45)] backdrop-blur-2xl">
+      {/* Sleek, Glassy Minimalist Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-3xl bg-white/80 dark:bg-zinc-900/70 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.03)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.4)] backdrop-blur-2xl">
         <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-black/[0.04] text-zinc-700 dark:bg-white/[0.08] dark:text-zinc-300 border border-black/[0.04] dark:border-white/[0.06]">
-              Chapter {chapterNumber}
+              Ch {chapterNumber}
             </span>
             {displayUnitTitle && (
               <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 truncate max-w-xs">
@@ -332,88 +330,82 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
                   : 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20 dark:text-emerald-300'
               )}
             >
-              {mode === 'exam' ? 'Exam Mode (-0.25 mark)' : 'Practice Mode'}
+              {mode === 'exam' ? 'Exam' : 'Practice'}
             </span>
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 tracking-tight truncate">
+          <h2 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 tracking-tight truncate">
             {chapterTitle}
           </h2>
         </div>
 
-        {/* Live Timer & Action Buttons */}
-        <div className="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end shrink-0">
-          {/* Timer Container */}
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04]">
-            <Clock className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" />
-            <div className="flex flex-col">
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium uppercase leading-tight">
-                {mode === 'exam' ? 'Time Left' : 'Elapsed Time'}
-              </span>
-              <span className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-tight">
-                {formatTime(mode === 'exam' ? timeRemainingSeconds : timeElapsedSeconds)}
-              </span>
-            </div>
+        {/* Minimal Actions & Timer */}
+        <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end shrink-0">
+          {/* Streamlined Timer */}
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04]">
+            <Clock className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400 shrink-0" />
+            <span className="font-mono text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              {formatTime(mode === 'exam' ? timeRemainingSeconds : timeElapsedSeconds)}
+            </span>
             <button
               type="button"
               onClick={() => setIsTimerPaused(!isTimerPaused)}
-              className="p-1 rounded-full text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors ml-1 cursor-pointer swiftui-press active:scale-[0.9]"
+              className="p-0.5 rounded-full text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer swiftui-press active:scale-[0.9]"
               title={isTimerPaused ? 'Resume Timer' : 'Pause Timer'}
               aria-label={isTimerPaused ? 'Resume Timer' : 'Pause Timer'}
             >
-              {isTimerPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+              {isTimerPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
             </button>
           </div>
 
-          {/* Fullscreen Mode Toggle Button */}
+          {/* Fullscreen Button */}
           <Button
             variant="outline"
             size="sm"
             onClick={toggleFullscreen}
             className={cn(
-              'flex items-center gap-1.5 rounded-full min-h-[38px] px-3.5 swiftui-press active:scale-[0.97] transition-all',
+              'flex items-center gap-1.5 rounded-full min-h-[36px] px-3 swiftui-press active:scale-[0.97] transition-all',
               isFullscreen
                 ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 border-zinc-900 dark:border-zinc-100 shadow-sm'
                 : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
             )}
-            title={isFullscreen ? 'Exit Fullscreen Mode [Shortcut: F]' : 'Enter Fullscreen Mode [Shortcut: F]'}
-            aria-label={isFullscreen ? 'Exit Fullscreen Mode' : 'Enter Fullscreen Mode'}
+            title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+            aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
           >
-            {isFullscreen ? (
-              <>
-                <Minimize2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline font-semibold">Exit Fullscreen</span>
-                <span className="text-[10px] opacity-70 font-mono">[F]</span>
-              </>
-            ) : (
-              <>
-                <Maximize2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline font-medium">Fullscreen</span>
-                <span className="text-[10px] opacity-70 font-mono">[F]</span>
-              </>
-            )}
+            {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline text-xs font-medium">
+              {isFullscreen ? 'Exit' : 'Fullscreen'}
+            </span>
           </Button>
 
-          {/* Question Palette Trigger Button */}
+          {/* Palette Toggle */}
           <Button
             variant="outline"
             size="sm"
-            onClick={() => setShowPaletteModal(true)}
-            className="flex items-center gap-1.5 lg:hidden rounded-full min-h-[38px] swiftui-press active:scale-[0.97]"
-            title="Open Question Palette"
+            onClick={() => {
+              if (window.innerWidth >= 1024) {
+                setShowDesktopPalette((prev) => !prev);
+              } else {
+                setShowPaletteModal(true);
+              }
+            }}
+            className={cn(
+              'flex items-center gap-1.5 rounded-full min-h-[36px] px-3 swiftui-press active:scale-[0.97]',
+              showDesktopPalette && 'lg:bg-black/[0.03] dark:lg:bg-white/[0.05]'
+            )}
+            title="Toggle Question Palette"
           >
-            <Grid className="w-4 h-4" />
-            <span className="hidden sm:inline">Palette</span>
-            <span className="text-xs font-mono font-bold text-zinc-700 dark:text-zinc-300">
+            <Grid className="w-3.5 h-3.5" />
+            <span className="text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300">
               {totalQuestions > 0 ? currentIndex + 1 : 0}/{totalQuestions}
             </span>
           </Button>
 
-          {/* Submit Test Button */}
+          {/* Submit Button */}
           <Button
             variant="primary"
             size="sm"
             onClick={() => setShowSubmitModal(true)}
-            className="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold shadow-sm rounded-full min-h-[38px] swiftui-press active:scale-[0.97]"
+            className="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold shadow-sm rounded-full min-h-[36px] px-4 swiftui-press active:scale-[0.97]"
           >
             Submit
           </Button>
@@ -423,7 +415,7 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
             variant="ghost"
             size="sm"
             onClick={onExit}
-            className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 rounded-full min-h-[38px]"
+            className="text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 rounded-full min-h-[36px] px-2.5"
             title="Exit exercise without saving"
           >
             Exit
@@ -431,20 +423,25 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
         </div>
       </div>
 
-      {/* Main Content Area: 12-column Grid for balanced breathing room */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Question Card & Controls (8 cols) */}
-        <div className="lg:col-span-8 flex flex-col gap-5">
-          <Card className="p-6 sm:p-7 rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-zinc-900/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.45)] backdrop-blur-2xl">
-            {/* Session Progress Bar */}
-            <div className="mb-5">
-              <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 mb-2 font-medium">
+      {/* Main Content Area */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* Left Column: Question Card & Controls */}
+        <div
+          className={cn(
+            'flex flex-col gap-4 transition-all duration-300',
+            showDesktopPalette ? 'lg:col-span-8' : 'lg:col-span-12'
+          )}
+        >
+          <Card className="p-5 sm:p-7 rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-zinc-900/70 shadow-[0_8px_30px_rgb(0,0,0,0.03)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.4)] backdrop-blur-2xl">
+            {/* Minimal Progress Bar */}
+            <div className="mb-4">
+              <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 mb-1.5 font-medium">
                 <span>
                   Progress: {totalQuestions > 0 ? currentIndex + 1 : 0} of {totalQuestions}
                 </span>
                 <span>{progressPercentage}% Complete</span>
               </div>
-              <div className="w-full h-2 bg-black/[0.04] dark:bg-white/[0.06] rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-black/[0.04] dark:bg-white/[0.06] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-zinc-900 dark:bg-zinc-100 rounded-full transition-all duration-300"
                   style={{ width: `${progressPercentage}%` }}
@@ -452,10 +449,10 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
               </div>
             </div>
 
-            {/* Question Header & Mark for Review Button */}
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-black/[0.04] dark:border-white/[0.06]">
+            {/* Question Header & Mark for Review */}
+            <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-black/[0.04] dark:border-white/[0.06]">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
+                <span className="text-xs font-bold px-3 py-0.5 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
                   Question {currentIndex + 1}
                 </span>
                 {currentQ.unitTitle && (
@@ -465,42 +462,42 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
                 )}
               </div>
 
-              {/* Mark for Review Toggle Button */}
+              {/* Mark for Review Button */}
               <button
                 type="button"
                 onClick={handleToggleMarkForReview}
                 className={cn(
-                  'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer border swiftui-press active:scale-[0.96]',
+                  'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer border swiftui-press active:scale-[0.96]',
                   isCurrentMarked
                     ? 'bg-amber-500/15 text-amber-900 border-amber-500/30 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-700/70'
-                    : 'bg-black/[0.04] hover:bg-black/[0.07] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-700 dark:text-zinc-300 border-black/[0.06] dark:border-white/[0.08]'
+                    : 'bg-black/[0.03] hover:bg-black/[0.06] dark:bg-white/[0.05] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 border-black/[0.04] dark:border-white/[0.06]'
                 )}
-                title={isCurrentMarked ? 'Unmark Question [Shortcut: M]' : 'Mark Question for Review [Shortcut: M]'}
+                title={isCurrentMarked ? 'Unmark Question' : 'Mark Question for Review'}
               >
                 <Bookmark className={cn('w-3.5 h-3.5', isCurrentMarked && 'fill-current')} />
                 <span>{isCurrentMarked ? 'Marked for Review' : 'Mark for Review'}</span>
-                <span className="text-[10px] opacity-60 ml-0.5">[M]</span>
               </button>
             </div>
 
-            {/* Context Box (Tables, case figures, or problem prompt) */}
+            {/* Vector Graph Illustration if applicable */}
+            <QuestionGraphVisualizer question={currentQ} />
+
+            {/* Context Box (Tables, Schedules, Case Details) */}
             {currentQ.context && currentQ.context.trim() && !/test your knowledge/i.test(currentQ.context) && !/multiple choice/i.test(currentQ.context) && (
-              <div className="mb-5 p-4 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] font-mono text-xs text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed overflow-x-auto">
+              <div className="mb-4">
                 <MathText text={currentQ.context} block />
               </div>
             )}
 
             {/* Question Text Prompt */}
-            <div className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-100 leading-relaxed mb-6">
+            <div className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-100 leading-relaxed mb-5">
               <MathText text={currentQ.questionText} />
             </div>
 
-            {/* Options List with Enhanced Interactive Touch Targets */}
-            <div className="flex flex-col gap-3">
-              {currentQ.options.map((option, idx) => {
+            {/* Minimal, Decluttered Options */}
+            <div className="flex flex-col gap-2.5">
+              {currentQ.options.map((option) => {
                 const isSelected = currentSelectedOption === option.key;
-                const optionShortcuts = ['1', '2', '3', '4'];
-                const shortcutKey = optionShortcuts[idx] || option.key.toUpperCase();
 
                 return (
                   <button
@@ -508,20 +505,20 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
                     type="button"
                     onClick={() => handleSelectOption(option.key)}
                     className={cn(
-                      'group flex items-center justify-between gap-3.5 p-4 min-h-[52px] rounded-2xl border text-left transition-all duration-200 cursor-pointer text-sm leading-snug swiftui-press active:scale-[0.98]',
+                      'group flex items-center justify-between gap-3.5 p-3.5 sm:p-4 min-h-[50px] rounded-2xl border text-left transition-all duration-150 cursor-pointer text-sm leading-snug swiftui-press active:scale-[0.98]',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 focus-visible:ring-offset-2',
                       isSelected
                         ? 'border-zinc-900 bg-zinc-100 dark:border-zinc-100 dark:bg-zinc-800/95 text-zinc-950 dark:text-white font-medium ring-1 ring-zinc-900 dark:ring-zinc-100 shadow-sm'
                         : 'border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-black/[0.015] dark:hover:bg-white/[0.02]'
                     )}
                   >
-                    <div className="flex items-start gap-3.5 flex-1">
+                    <div className="flex items-start gap-3 flex-1">
                       <span
                         className={cn(
                           'flex items-center justify-center w-7 h-7 rounded-xl text-xs font-bold uppercase shrink-0 transition-colors',
                           isSelected
                             ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                            : 'bg-black/[0.05] text-zinc-600 dark:bg-white/[0.08] dark:text-zinc-400 group-hover:bg-black/[0.08] dark:group-hover:bg-white/[0.12]'
+                            : 'bg-black/[0.04] text-zinc-600 dark:bg-white/[0.06] dark:text-zinc-400 group-hover:bg-black/[0.07] dark:group-hover:bg-white/[0.1]'
                         )}
                       >
                         {option.key}
@@ -531,51 +528,36 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
                       </span>
                     </div>
 
-                    {/* Keyboard Shortcut Hint & Selection Checkmark */}
-                    <div className="flex items-center gap-2 shrink-0">
-                      {isSelected ? (
-                        <span className="p-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-                          <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                        </span>
-                      ) : (
-                        <span className="hidden sm:inline-block text-[11px] font-mono text-zinc-400 dark:text-zinc-500 px-2 py-0.5 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.04]">
-                          [{shortcutKey}]
-                        </span>
-                      )}
-                    </div>
+                    {isSelected && (
+                      <span className="p-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Practice Mode Instant Check Button & Explanation Box */}
+            {/* Practice Mode Instant Explanation Box */}
             {mode === 'practice' && (
-              <div className="mt-6 pt-5 border-t border-zinc-100 dark:border-zinc-800 flex flex-col gap-3">
+              <div className="mt-5 pt-4 border-t border-black/[0.04] dark:border-white/[0.06] flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={handleTogglePracticeAnswer}
                     disabled={!currentSelectedOption}
-                    className="flex items-center gap-1.5"
-                    title={!currentSelectedOption ? 'Select an option first to check answer' : undefined}
+                    className="flex items-center gap-1.5 rounded-full"
                   >
-                    <BookOpen className="w-4 h-4" />
+                    <BookOpen className="w-3.5 h-3.5" />
                     <span>{isPracticeAnswerVisible ? 'Hide Explanation' : 'Check Answer & Explanation'}</span>
                   </Button>
-
-                  {currentSelectedOption && !isPracticeAnswerVisible && (
-                    <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                      Click to reveal official answer and reasoning
-                    </span>
-                  )}
                 </div>
 
-                {/* Instant Feedback Banner */}
                 {isPracticeAnswerVisible && (
                   <div
                     className={cn(
-                      'p-4 rounded-md border text-xs leading-relaxed transition-all duration-200',
+                      'p-4 rounded-2xl border text-xs leading-relaxed transition-all duration-200',
                       currentSelectedOption?.toLowerCase() === currentQ.correctOption.toLowerCase()
                         ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100'
                         : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-100'
@@ -590,74 +572,48 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
                       ) : (
                         <>
                           <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-                          <span>Incorrect. Official Answer is ({currentQ.correctOption.toUpperCase()})</span>
+                          <span>Official Answer is ({currentQ.correctOption.toUpperCase()})</span>
                         </>
                       )}
                     </div>
                     <div className="mt-2 text-zinc-800 dark:text-zinc-200">
-                      <strong className="block text-zinc-900 dark:text-zinc-100 mb-1">
-                        Conceptual Explanation:
-                      </strong>
                       <MathText text={currentQ.explanation} />
                     </div>
                   </div>
                 )}
               </div>
             )}
-
-            {/* Subtle Keyboard Navigation Legend Bar */}
-            <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800/60 hidden md:flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-              <div className="flex items-center gap-1.5 font-medium">
-                <Keyboard className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Shortcuts:</span>
-              </div>
-              <div className="flex items-center gap-3 font-mono">
-                <span>[1-4] or [A-D] Select</span>
-                <span>•</span>
-                <span>[←/→] Navigate</span>
-                <span>•</span>
-                <span>[M/R] Mark</span>
-                <span>•</span>
-                <span>[C/Backspace] Clear</span>
-                <span>•</span>
-                <span>[F] Fullscreen</span>
-                <span>•</span>
-                <span>[Enter] Next / Submit</span>
-              </div>
-            </div>
           </Card>
 
           {/* Bottom Action Navigation Toolbar */}
-          <div className="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-3xl bg-white/80 dark:bg-zinc-900/70 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_4px_20px_rgb(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] backdrop-blur-2xl">
+          <div className="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-3xl bg-white/80 dark:bg-zinc-900/70 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_4px_20px_rgb(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] backdrop-blur-2xl">
             <Button
               variant="outline"
               size="sm"
               onClick={handlePrev}
               disabled={currentIndex === 0}
-              className="flex items-center gap-1.5 rounded-full min-h-[42px] px-5 font-semibold swiftui-press active:scale-[0.97]"
+              className="flex items-center gap-1.5 rounded-full min-h-[40px] px-4 font-medium swiftui-press active:scale-[0.97]"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Previous</span>
             </Button>
 
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleClearOption}
-                disabled={!currentSelectedOption}
-                className="text-xs text-zinc-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-full"
-              >
-                Clear Selection
-              </Button>
-            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleClearOption}
+              disabled={!currentSelectedOption}
+              className="text-xs text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-full"
+            >
+              Clear
+            </Button>
 
             {currentIndex < totalQuestions - 1 ? (
               <Button
                 variant="primary"
                 size="sm"
                 onClick={handleNext}
-                className="flex items-center gap-1.5 font-semibold rounded-full min-h-[42px] px-5 swiftui-press active:scale-[0.97]"
+                className="flex items-center gap-1.5 font-semibold rounded-full min-h-[40px] px-5 swiftui-press active:scale-[0.97]"
               >
                 <span>Next</span>
                 <ChevronRight className="w-4 h-4" />
@@ -667,35 +623,37 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
                 variant="primary"
                 size="sm"
                 onClick={() => setShowSubmitModal(true)}
-                className="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 text-white flex items-center gap-1.5 font-semibold rounded-full min-h-[42px] px-5 swiftui-press active:scale-[0.97]"
+                className="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 text-white flex items-center gap-1.5 font-semibold rounded-full min-h-[40px] px-5 swiftui-press active:scale-[0.97]"
               >
-                <span>Finish & Submit</span>
+                <span>Submit</span>
               </Button>
             )}
           </div>
         </div>
 
-        {/* Right Column: Desktop Persistent Question Palette (4 cols) */}
-        <div className="hidden lg:block lg:col-span-4">
-          <Card className="p-4 sm:p-5 rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-zinc-900/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.45)] backdrop-blur-2xl sticky top-24">
-            <div className="flex items-center justify-between mb-3 pb-2 border-b border-black/[0.04] dark:border-white/[0.06]">
-              <h3 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
-                Question Palette
-              </h3>
-              <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                {answeredCount}/{totalQuestions}
-              </span>
-            </div>
+        {/* Right Column: Desktop Collapsible Question Palette */}
+        {showDesktopPalette && (
+          <div className="hidden lg:block lg:col-span-4">
+            <Card className="p-4 sm:p-5 rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-zinc-900/70 shadow-[0_8px_30px_rgb(0,0,0,0.03)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.4)] backdrop-blur-2xl sticky top-24">
+              <div className="flex items-center justify-between mb-3 pb-2 border-b border-black/[0.04] dark:border-white/[0.06]">
+                <h3 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
+                  Palette
+                </h3>
+                <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                  {answeredCount}/{totalQuestions}
+                </span>
+              </div>
 
-            <QuestionPalette
-              questions={questions}
-              currentIndex={currentIndex}
-              selectedAnswers={selectedAnswers}
-              markedForReview={markedForReview}
-              onSelectQuestion={(idx) => setCurrentIndex(idx)}
-            />
-          </Card>
-        </div>
+              <QuestionPalette
+                questions={questions}
+                currentIndex={currentIndex}
+                selectedAnswers={selectedAnswers}
+                markedForReview={markedForReview}
+                onSelectQuestion={(idx) => setCurrentIndex(idx)}
+              />
+            </Card>
+          </div>
+        )}
       </div>
 
       {/* Mobile/Tablet Palette Modal */}
@@ -704,7 +662,7 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
           <div className="w-full max-w-md max-h-[90vh] overflow-y-auto p-6 sm:p-7 rounded-3xl bg-white/95 dark:bg-zinc-900/95 border border-black/[0.08] dark:border-white/10 shadow-2xl backdrop-blur-2xl flex flex-col gap-4">
             <div className="flex items-center justify-between pb-3 border-b border-black/[0.06] dark:border-white/[0.08]">
               <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 tracking-tight">
-                Question Palette
+                Palette
               </h3>
               <button
                 type="button"
@@ -745,10 +703,10 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
           <div className="w-full max-w-md max-h-[90vh] overflow-y-auto p-6 sm:p-7 rounded-3xl bg-white/95 dark:bg-zinc-900/95 border border-black/[0.08] dark:border-white/10 shadow-2xl backdrop-blur-2xl flex flex-col gap-4">
             <div>
               <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
-                Submit Exercise?
+                Submit Exercise
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-                You are about to submit your attempt. Here is your current progress summary:
+                Here is your current progress summary:
               </p>
             </div>
 
@@ -781,13 +739,13 @@ export const ExerciseSessionView: React.FC<ExerciseSessionViewProps> = ({
 
             {markedCount > 0 && (
               <p className="text-xs text-amber-800 dark:text-amber-300 bg-amber-500/10 p-3 rounded-2xl border border-amber-500/20">
-                Notice: You have <strong>{markedCount}</strong> questions marked for review. You can review them in detail on the post-submission verification matrix.
+                You have <strong>{markedCount}</strong> questions marked for review.
               </p>
             )}
 
             {unansweredCount > 0 && (
               <p className="text-xs text-zinc-600 dark:text-zinc-400 bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-2xl border border-black/[0.06] dark:border-white/[0.08]">
-                You have <strong>{unansweredCount}</strong> unattempted questions that will be marked as skipped (0.00 marks).
+                You have <strong>{unansweredCount}</strong> unattempted questions.
               </p>
             )}
 
