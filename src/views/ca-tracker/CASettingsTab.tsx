@@ -42,34 +42,23 @@ export const CASettingsTab: React.FC = () => {
     <div className="space-y-6 max-w-3xl animate-fade-in pb-12">
       {/* Liquid Glass Command Header */}
       <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.4)]">
-        <div className="space-y-1.5 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase border border-blue-500/20">
-            System Configuration
-          </div>
+        <div>
           <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
             <span>App Preferences & Settings</span>
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium max-w-xl">
-            Configure exam target date, real-time cloud synchronization, daily targets, and interface preferences.
-          </p>
         </div>
       </div>
 
       {/* Cloud Backend Synchronization Card */}
       <div className="relative overflow-hidden rounded-3xl p-6 bg-emerald-500/[0.05] dark:bg-emerald-500/[0.08] backdrop-blur-2xl border border-emerald-500/30 dark:border-emerald-500/20 shadow-[0_8px_30px_rgba(16,185,129,0.06)] space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                <Cloud className="w-4 h-4" />
-              </div>
-              <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-                Multi-Device Cloud Sync
-              </h3>
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <Cloud className="w-4 h-4" />
             </div>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
-              Your syllabus progress, test marks, and spaced revisions are synchronized in real-time across both NAYRA and the standalone CA-Tracker website.
-            </p>
+            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+              Multi-Device Cloud Sync
+            </h3>
           </div>
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-100/80 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60 select-none self-start shrink-0">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -103,10 +92,7 @@ export const CASettingsTab: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-emerald-500/15">
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-            Changes auto-save immediately. You can also force a full re-sync anytime.
-          </p>
+        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-end gap-3 border-t border-emerald-500/15">
           <Button
             size="sm"
             variant="outline"
@@ -161,9 +147,6 @@ export const CASettingsTab: React.FC = () => {
             }}
             className="w-full sm:w-auto px-4 py-2.5 text-xs font-medium rounded-2xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/10 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
           />
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Used to calculate the live exam countdown and daily study pace requirements. Automatically saved and synchronized to Cloud Firestore.
-          </p>
         </div>
 
         <div className="border-t border-black/5 dark:border-white/5" />
@@ -183,9 +166,6 @@ export const CASettingsTab: React.FC = () => {
             onChange={(e) => updateSettings({ dailyGoalHours: parseFloat(e.target.value) || 6 })}
             className="w-32 px-4 py-2.5 text-xs font-semibold rounded-2xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/10 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
           />
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-            Target daily study duration utilized for pacing metrics and radial gauge progress.
-          </p>
         </div>
 
         <div className="border-t border-black/5 dark:border-white/5" />

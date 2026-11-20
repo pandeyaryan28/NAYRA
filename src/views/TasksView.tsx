@@ -140,7 +140,16 @@ export const TasksView: React.FC = () => {
   const { selectTask, selectTasks, startTimer, setSessionTags, setSessionIntention } = useFocus();
   const location = useLocation();
   const quickInputRef = useRef<HTMLInputElement>(null);
+  const todayBtnRef = useRef<HTMLButtonElement>(null);
+  const tomorrowBtnRef = useRef<HTMLButtonElement>(null);
+  const calendarBtnRef = useRef<HTMLButtonElement>(null);
+  const datePickerInputRef = useRef<HTMLInputElement>(null);
+  const addBtnRef = useRef<HTMLButtonElement>(null);
+  const isSubmittingTaskRef = useRef<boolean>(false);
   const [isReconnecting, setIsReconnecting] = useState(false);
+
+  const todayDateStr = useMemo(() => format(new Date(), 'yyyy-MM-dd'), []);
+  const tomorrowDateStr = useMemo(() => format(addDays(new Date(), 1), 'yyyy-MM-dd'), []);
 
   useEffect(() => {
     const handleFocusEvent = () => {
@@ -810,62 +819,181 @@ export const TasksView: React.FC = () => {
     setModalNewSubtask('');
   };
 
-  const handleQuickAdd = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!quickTaskTitle.trim()) return;
+  const handleToggleToday = () => {
+    setQuickDueDate((prev) => (prev === todayDateStr ? '' : todayDateStr));
+  };
 
-    const { cleanTitle, extractedTags } = cleanTitleWithHashtags(quickTaskTitle);
+  const handleToggleTomorrow = () => {
+    setQuickDueDate((prev) => (prev === tomorrowDateStr ? '' : tomorrowDateStr));
+  };
 
-    if (!cleanTitle && !quickTaskTitle.trim()) return;
-
-    const defaultList = uniqueTaskLists.find((l) => l.isDefault) || uniqueTaskLists[0];
-    const defaultListId = defaultList?.id || 'list_default';
-    const targetListId =
-      activeTaskListId === 'all' ||
-      activeTaskListId === 'archived_view' ||
-      activeTaskListId === 'starred' ||
-      activeTaskListId === 'today' ||
-      activeTaskListId === 'upcoming'
-        ? defaultListId
-        : (activeList?.id || activeTaskListId);
-
-    const initialTags = Array.from(
-      new Set([
-        ...extractedTags,
-        ...(selectedTag ? [normalizeTag(selectedTag)] : []),
-      ])
-    );
-
-    // If adding while in Starred view, ensure new task is starred so it is immediately visible
-    const isStarred = activeTaskListId === 'starred';
-
-    // If adding while in Today or Upcoming view without explicit date, default appropriately so it is immediately visible
-    let resolvedDue = quickDueDate || undefined;
-    if (!resolvedDue) {
-      if (activeTaskListId === 'today') {
-        resolvedDue = format(new Date(), 'yyyy-MM-dd');
-      } else if (activeTaskListId === 'upcoming') {
-        resolvedDue = format(addDays(new Date(), 1), 'yyyy-MM-dd');
+  const handleOpenCalendar = () => {
+    if (datePickerInputRef.current) {
+      if (typeof (datePickerInputRef.current as any).showPicker === 'function') {
+        try {
+          (datePickerInputRef.current as any).showPicker();
+        } catch {
+          datePickerInputRef.current.focus();
+        }
+      } else {
+        datePickerInputRef.current.focus();
       }
     }
+  };
 
-    const targetList = uniqueTaskLists.find((l) => l.id === targetListId);
-    await createTask({
-      title: cleanTitle.trim(),
-      due: resolvedDue,
-      taskListId: targetListId,
-      taskListName: targetList?.title || (targetListId === defaultListId ? defaultList?.title : undefined),
-      priority: 'medium',
-      starred: isStarred,
-      tags: initialTags,
-    });
+  const lastSubmittedRef = useRef<{ title: string; time: number } | null>(null);
 
+  const handleQuickAdd = async (e?: React.FormEvent, overrideDate?: string) => {
+    if (e) e.preventDefault();
+
+    const rawTitle = quickTaskTitle.trim();
+    if (!rawTitle) return;
+
+    const { cleanTitle, extractedTags } = cleanTitleWithHashtags(rawTitle);
+    const finalTitle = (cleanTitle || rawTitle).trim();
+    if (!finalTitle) return;
+
+    const now = Date.now();
+    if (
+      lastSubmittedRef.current &&
+      lastSubmittedRef.current.title === finalTitle.toLowerCase() &&
+      now - lastSubmittedRef.current.time < 1200
+    ) {
+      return;
+    }
+    lastSubmittedRef.current = { title: finalTitle.toLowerCase(), time: now };
+
+    const dueDateToUse = overrideDate !== undefined ? overrideDate : quickDueDate;
+
+    // Immediately reset input fields to prevent double submission
     setQuickTaskTitle('');
     setQuickDueDate('');
 
-    // If user was filtering by archived only, switch back to active so the new task is visible
-    if (filterMode === 'archived') {
-      setFilterMode('active');
+    try {
+      const defaultList = uniqueTaskLists.find((l) => l.isDefault) || uniqueTaskLists[0];
+      const defaultListId = defaultList?.id || 'list_default';
+      const targetListId =
+        activeTaskListId === 'all' ||
+        activeTaskListId === 'archived_view' ||
+        activeTaskListId === 'starred' ||
+        activeTaskListId === 'today' ||
+        activeTaskListId === 'upcoming'
+          ? defaultListId
+          : (activeList?.id || activeTaskListId);
+
+      const initialTags = Array.from(
+        new Set([
+          ...extractedTags,
+          ...(selectedTag ? [normalizeTag(selectedTag)] : []),
+        ])
+      );
+
+      // If adding while in Starred view, ensure new task is starred so it is immediately visible
+      const isStarred = activeTaskListId === 'starred';
+
+      // If adding while in Today or Upcoming view without explicit date, default appropriately so it is immediately visible
+      let resolvedDue = dueDateToUse || undefined;
+      if (!resolvedDue) {
+        if (activeTaskListId === 'today') {
+          resolvedDue = todayDateStr;
+        } else if (activeTaskListId === 'upcoming') {
+          resolvedDue = tomorrowDateStr;
+        }
+      }
+
+      const targetList = uniqueTaskLists.find((l) => l.id === targetListId);
+      await createTask({
+        title: finalTitle,
+        due: resolvedDue,
+        taskListId: targetListId,
+        taskListName: targetList?.title || (targetListId === defaultListId ? defaultList?.title : undefined),
+        priority: 'medium',
+        starred: isStarred,
+        tags: initialTags,
+      });
+
+      // If user was filtering by archived only, switch back to active so the new task is visible
+      if (filterMode === 'archived') {
+        setFilterMode('active');
+      }
+    } finally {
+      quickInputRef.current?.focus();
+    }
+  };
+
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowRight') {
+      const isAtEnd =
+        e.currentTarget.selectionStart === e.currentTarget.value.length &&
+        e.currentTarget.selectionEnd === e.currentTarget.value.length;
+      if (isAtEnd || !e.currentTarget.value) {
+        e.preventDefault();
+        todayBtnRef.current?.focus();
+      }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      handleQuickAdd();
+    }
+  };
+
+  const handleTodayKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      tomorrowBtnRef.current?.focus();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      quickInputRef.current?.focus();
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      handleToggleToday();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      handleQuickAdd(undefined, todayDateStr);
+    }
+  };
+
+  const handleTomorrowKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      calendarBtnRef.current?.focus();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      todayBtnRef.current?.focus();
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      handleToggleTomorrow();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      handleQuickAdd(undefined, tomorrowDateStr);
+    }
+  };
+
+  const handleCalendarKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (quickTaskTitle.trim()) {
+        addBtnRef.current?.focus();
+      }
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      tomorrowBtnRef.current?.focus();
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      handleOpenCalendar();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (quickTaskTitle.trim()) {
+        handleQuickAdd();
+      } else {
+        handleOpenCalendar();
+      }
+    }
+  };
+
+  const handleAddBtnKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      calendarBtnRef.current?.focus();
     }
   };
 
@@ -2183,13 +2311,13 @@ export const TasksView: React.FC = () => {
 
         {/* Apple Reminders Task List Card Surface */}
         <div className={`space-y-4 ${densityMode !== 'board' ? 'apple-card-surface liquid-glass-card p-4 sm:p-6' : ''}`}>
-          {/* Apple Style Inline Quick Add Bar */}
+          {/* Apple Style Inline Quick Add Bar with Today, Tomorrow, Calendar CTA & Keyboard Navigation */}
           {activeTaskListId !== 'archived_view' && (
             <form
-              onSubmit={handleQuickAdd}
-              className="flex items-center gap-3 pb-3 border-b border-black/[0.05] dark:border-white/[0.06] group focus-within:border-[#007AFF]/60 transition-colors"
+              onSubmit={(e) => handleQuickAdd(e)}
+              className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 pb-3 border-b border-black/[0.05] dark:border-white/[0.06] group focus-within:border-[#007AFF]/60 transition-colors"
             >
-              <div className="h-5 w-5 rounded-[999px] border-2 border-dashed border-zinc-300 dark:border-zinc-600 flex items-center justify-center text-zinc-400 group-focus-within:border-[#007AFF] group-focus-within:text-[#007AFF] transition-colors shrink-0">
+              <div className="h-5 w-5 rounded-full border-2 border-dashed border-zinc-300 dark:border-zinc-600 flex items-center justify-center text-zinc-400 group-focus-within:border-[#007AFF] group-focus-within:text-[#007AFF] transition-colors shrink-0">
                 <Plus className="h-3 w-3 stroke-[3]" />
               </div>
               <input
@@ -2198,24 +2326,104 @@ export const TasksView: React.FC = () => {
                 placeholder="Add a task (press Enter to save)..."
                 value={quickTaskTitle}
                 onChange={(e) => setQuickTaskTitle(e.target.value)}
-                className="flex-1 bg-transparent text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none"
+                onKeyDown={handleInputKeyDown}
+                className="flex-1 min-w-[180px] bg-transparent text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none"
               />
-              <input
-                type="date"
-                value={quickDueDate}
-                onChange={(e) => setQuickDueDate(e.target.value)}
-                className="text-xs font-mono text-zinc-400 bg-transparent border-0 focus:outline-none cursor-pointer"
-              />
-              {quickTaskTitle && (
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="sm"
-                  className="h-6 px-3 text-[11px] font-semibold rounded-lg bg-[#007AFF] text-white hover:bg-[#0062cc] shadow-[0_2px_8px_rgba(0,122,255,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] swiftui-press"
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                {/* Today Pill CTA */}
+                <button
+                  ref={todayBtnRef}
+                  type="button"
+                  onClick={handleToggleToday}
+                  onKeyDown={handleTodayKeyDown}
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-full transition-all swiftui-press flex items-center gap-1 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-zinc-900 ${
+                    quickDueDate === todayDateStr
+                      ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] font-semibold'
+                      : 'bg-black/[0.04] dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-400 hover:bg-black/[0.08] dark:hover:bg-white/[0.1] hover:text-zinc-900 dark:hover:text-zinc-100 border border-black/[0.05] dark:border-white/[0.08]'
+                  }`}
+                  title="Due Today (Arrow Right from title, Enter to create task)"
                 >
-                  Add
-                </Button>
-              )}
+                  Today
+                </button>
+
+                {/* Tomorrow Pill CTA */}
+                <button
+                  ref={tomorrowBtnRef}
+                  type="button"
+                  onClick={handleToggleTomorrow}
+                  onKeyDown={handleTomorrowKeyDown}
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-full transition-all swiftui-press flex items-center gap-1 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-zinc-900 ${
+                    quickDueDate === tomorrowDateStr
+                      ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] font-semibold'
+                      : 'bg-black/[0.04] dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-400 hover:bg-black/[0.08] dark:hover:bg-white/[0.1] hover:text-zinc-900 dark:hover:text-zinc-100 border border-black/[0.05] dark:border-white/[0.08]'
+                  }`}
+                  title="Due Tomorrow (Arrow Right from Today, Enter to create task)"
+                >
+                  Tomorrow
+                </button>
+
+                {/* Calendar CTA */}
+                <div className="relative flex items-center">
+                  <button
+                    ref={calendarBtnRef}
+                    type="button"
+                    onClick={handleOpenCalendar}
+                    onKeyDown={handleCalendarKeyDown}
+                    className={`px-2.5 py-1 text-[11px] font-medium rounded-full transition-all swiftui-press flex items-center gap-1.5 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-zinc-900 ${
+                      quickDueDate && quickDueDate !== todayDateStr && quickDueDate !== tomorrowDateStr
+                        ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] font-semibold'
+                        : 'bg-black/[0.04] dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-400 hover:bg-black/[0.08] dark:hover:bg-white/[0.1] hover:text-zinc-900 dark:hover:text-zinc-100 border border-black/[0.05] dark:border-white/[0.08]'
+                    }`}
+                    title="Choose a custom date from calendar"
+                  >
+                    <CalendarIcon className="h-3 w-3" />
+                    <span>
+                      {quickDueDate && quickDueDate !== todayDateStr && quickDueDate !== tomorrowDateStr
+                        ? format(parseISO(quickDueDate), 'MMM d')
+                        : 'Calendar'}
+                    </span>
+                    {quickDueDate && quickDueDate !== todayDateStr && quickDueDate !== tomorrowDateStr && (
+                      <span
+                        role="button"
+                        tabIndex={-1}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setQuickDueDate('');
+                        }}
+                        className="hover:opacity-75"
+                        title="Clear date"
+                      >
+                        <X className="h-2.5 w-2.5" />
+                      </span>
+                    )}
+                  </button>
+
+                  <input
+                    ref={datePickerInputRef}
+                    type="date"
+                    value={quickDueDate}
+                    onChange={(e) => setQuickDueDate(e.target.value)}
+                    className="sr-only"
+                    tabIndex={-1}
+                    aria-label="Select custom due date"
+                  />
+                </div>
+
+                {/* Add CTA Button */}
+                {quickTaskTitle.trim() && (
+                  <Button
+                    ref={addBtnRef}
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    onKeyDown={handleAddBtnKeyDown}
+                    className="h-6 px-3 text-[11px] font-semibold rounded-full bg-[#007AFF] text-white hover:bg-[#0062cc] shadow-[0_2px_8px_rgba(0,122,255,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] swiftui-press"
+                  >
+                    Add
+                  </Button>
+                )}
+              </div>
             </form>
           )}
 

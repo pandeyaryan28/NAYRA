@@ -229,17 +229,10 @@ export const CADataHubTab: React.FC = () => {
     <div className="space-y-6 animate-fade-in pb-12">
       {/* Liquid Glass Command Header */}
       <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.4)]">
-        <div className="space-y-1.5 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase border border-blue-500/20">
-            Data Infrastructure & Portability
-          </div>
+        <div>
           <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Schedule Ingestion & Data Management Hub
+            Data Management & Backup
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium max-w-xl">
-            Export backup archives, ingest coaching schedules via CSV/JSON, or restore the official
-            ICAI 4-paper syllabus blueprint.
-          </p>
         </div>
       </div>
 
@@ -306,17 +299,10 @@ export const CADataHubTab: React.FC = () => {
             </div>
             <div>
               <h3 className="font-bold text-base text-zinc-900 dark:text-zinc-100">
-                Export Backup Archives
+                Export Backup
               </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Download your state as JSON or RFC-4180 CSV
-              </p>
             </div>
           </div>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Export your preparation state, topic progress, test series records, and spaced revision
-            plans with full offline portability.
-          </p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
             <Button
@@ -344,7 +330,7 @@ export const CADataHubTab: React.FC = () => {
               onClick={handleDownloadTemplate}
               className="rounded-full swiftui-press"
             >
-              Sample CSV Template
+              Sample CSV
             </Button>
           </div>
         </Card>
@@ -358,15 +344,8 @@ export const CADataHubTab: React.FC = () => {
               <h3 className="font-bold text-base text-zinc-900 dark:text-zinc-100">
                 Restore Official Blueprint
               </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Authoritative ICAI Scheme (May 2026 Onwards)
-              </p>
             </div>
           </div>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Restore all 4 papers, 46 chapters, and 99 units/chapters to the authoritative ICAI scheme. You can
-            selectively preserve custom topics, mock tests, and settings.
-          </p>
           <div className="pt-2">
             <Button
               size="sm"
@@ -375,7 +354,7 @@ export const CADataHubTab: React.FC = () => {
               onClick={() => setShowResetModal(true)}
               className="rounded-full swiftui-press"
             >
-              Reset to ICAI Blueprint...
+              Reset to Blueprint...
             </Button>
           </div>
         </Card>
@@ -390,11 +369,8 @@ export const CADataHubTab: React.FC = () => {
             </div>
             <div>
               <h3 className="font-bold text-base text-zinc-900 dark:text-zinc-100">
-                Schedule & Backup Ingestion Engine
+                Schedule & Backup Ingestion
               </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Upload CSV or JSON files to merge or replace schedules
-              </p>
             </div>
           </div>
 
@@ -422,7 +398,6 @@ export const CADataHubTab: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-black/[0.02] dark:bg-white/[0.03] p-3 rounded-2xl border border-black/5 dark:border-white/5">
             {/* Format Selector */}
             <div className="flex items-center gap-2.5">
-              <span className="text-xs text-zinc-400 font-semibold uppercase tracking-wider">Payload Format:</span>
               <div className="flex items-center p-1 rounded-full bg-white dark:bg-zinc-800 border border-black/5 dark:border-white/10 shadow-xs">
                 {(['json', 'csv'] as const).map((fmt) => (
                   <button

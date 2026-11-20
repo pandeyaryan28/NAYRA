@@ -229,9 +229,6 @@ export const CAScheduleTab: React.FC = () => {
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             Daily Study Schedule & Roadmap
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-xl">
-            Strictly synchronized with your preparation notes. Track daily milestones, review upcoming revision intervals, and stay on top of the ICAI curriculum.
-          </p>
         </div>
 
         {/* View Switcher & Quick Actions */}
@@ -384,8 +381,8 @@ export const CAScheduleTab: React.FC = () => {
 
       {/* 3. Subject Filter Pills — Apple Segmented Control */}
       <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-zinc-200/50 dark:bg-zinc-800/50 backdrop-blur-md border border-zinc-300/40 dark:border-zinc-700/40 text-xs overflow-x-auto max-w-full">
-        <span className="text-zinc-500 dark:text-zinc-400 font-semibold px-2 flex items-center gap-1 shrink-0">
-          <Filter className="w-3.5 h-3.5" /> Filter:
+        <span className="text-zinc-500 dark:text-zinc-400 font-semibold px-2 flex items-center shrink-0">
+          <Filter className="w-3.5 h-3.5" />
         </span>
         <button
           type="button"
@@ -947,7 +944,7 @@ export const CAScheduleTab: React.FC = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                  Task Title (as written in notes) *
+                  Task Title *
                 </label>
                 <input
                   type="text"

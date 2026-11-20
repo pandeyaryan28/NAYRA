@@ -393,6 +393,78 @@ export function deduplicateFocusSessions(sessions: FocusSession[]): FocusSession
 }
 
 /**
+ * Deduplicates tasks, merging duplicates created from rapid creation, dual sync,
+ * or concurrent Google Tasks / Firestore operations.
+ */
+export function deduplicateTasks(tasks: TaskItem[]): TaskItem[] {
+  if (!Array.isArray(tasks) || tasks.length === 0) return [];
+
+  const clean: TaskItem[] = [];
+  const seenIds = new Set<string>();
+  const seenGoogleIds = new Set<string>();
+  const signatureMap = new Map<string, number>();
+
+  for (const t of tasks) {
+    if (!t || !t.id) continue;
+
+    // 1. Direct ID duplicate check
+    if (seenIds.has(t.id)) {
+      continue;
+    }
+
+    // 2. Google Task ID duplicate check
+    if (t.googleTaskId && seenGoogleIds.has(t.googleTaskId)) {
+      continue;
+    }
+
+    // 3. Semantic signature check for active/pending tasks
+    const isCompletedOrArchived = t.completed || t.status === 'completed' || t.archived;
+    const normTitle = (t.title || '').trim().toLowerCase();
+
+    if (!isCompletedOrArchived && normTitle) {
+      const sig = `${t.taskListId || 'list_default'}::${normTitle}::${t.due || ''}`;
+      if (signatureMap.has(sig)) {
+        const existingIdx = signatureMap.get(sig)!;
+        const existing = clean[existingIdx];
+
+        // Merge attributes into canonical task
+        const mergedGoogleTaskId = existing.googleTaskId || t.googleTaskId;
+        const mergedFocus = Math.max(existing.totalFocusSeconds || 0, t.totalFocusSeconds || 0);
+        const mergedPomodoros = Math.max(existing.pomodoroCount || 0, t.pomodoroCount || 0);
+        const mergedTags = mergeTags(existing.tags, t.tags || []);
+        const mergedNotes = existing.notes || t.notes || '';
+        const mergedStarred = Boolean(existing.starred || t.starred);
+
+        clean[existingIdx] = {
+          ...existing,
+          googleTaskId: mergedGoogleTaskId,
+          totalFocusSeconds: mergedFocus,
+          pomodoroCount: mergedPomodoros,
+          tags: mergedTags,
+          notes: mergedNotes,
+          starred: mergedStarred,
+        };
+
+        if (t.googleTaskId) {
+          seenGoogleIds.add(t.googleTaskId);
+        }
+        continue;
+      }
+
+      signatureMap.set(sig, clean.length);
+    }
+
+    seenIds.add(t.id);
+    if (t.googleTaskId) {
+      seenGoogleIds.add(t.googleTaskId);
+    }
+    clean.push(t);
+  }
+
+  return clean;
+}
+
+/**
  * Automatically extracts hashtags from task titles and notes wherever '#' appears,
  * deduplicating and merging them into `tags` case-insensitively, so existing tasks
  * immediately participate in tag monitoring without requiring manual recreation.
@@ -492,7 +564,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       isGuest ? INITIAL_TASKS : []
     );
     const { normalizedTasks } = normalizeTasksHashtags(raw);
-    return normalizedTasks;
+    return deduplicateTasks(normalizedTasks);
   });
   const [activeTaskListId, setActiveTaskListId] = useState<string>(() => {
     return taskLists[0]?.id || 'list_default';
@@ -597,6 +669,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const calendarsRef = useRef(calendars);
   const focusSessionsRef = useRef(focusSessions);
   const deletedTaskListIdsRef = useRef<Set<string>>(new Set());
+  const inFlightGoogleTaskCreationsRef = useRef<Set<string>>(new Set());
 
   // Load tombstoned deleted list IDs on mount
   useEffect(() => {
@@ -682,10 +755,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           isUserGuest ? INITIAL_TASK_LISTS : [{ id: 'list_default', title: 'My Tasks', isDefault: true, updatedAt: new Date().toISOString() }]
         );
         const { cleanLists: uTaskLists, idRemap } = deduplicateTaskLists(rawTaskLists);
-        let uTasks = safeLocalStorageGet<TaskItem[]>(
-          `nayra_${uid}_tasks`,
-          isUserGuest ? INITIAL_TASKS : []
-        ).filter((t) => !t.archived && t.status !== 'completed' && !t.completed);
+        let uTasks = deduplicateTasks(
+          safeLocalStorageGet<TaskItem[]>(
+            `nayra_${uid}_tasks`,
+            isUserGuest ? INITIAL_TASKS : []
+          )
+        );
         if (idRemap.size > 0) {
           uTasks = uTasks.map((t) => {
             const mapped = idRemap.get(t.taskListId);
@@ -801,7 +876,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                       }
                       return item;
                     });
-                    const merged = [...mergedActive, ...remainingCompleted];
+                    const merged = deduplicateTasks([...mergedActive, ...remainingCompleted]);
                     tasksRef.current = merged;
                     const activeOnly = mergedActive.filter((t) => !t.archived && t.status !== 'completed' && !t.completed);
                     const activeSignature = activeOnly
@@ -831,12 +906,17 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                           }
                         } else if (!item.archived && !item.completed && item.status !== 'completed' && (!prevItem || !prevItem.googleTaskId)) {
                           // Brand new task created in Firestore without googleTaskId
+                          if (inFlightGoogleTaskCreationsRef.current.has(item.id)) return;
+                          inFlightGoogleTaskCreationsRef.current.add(item.id);
                           const gtlId = resolveGoogleTaskListId(item.taskListId || '@default', taskListsRef.current);
                           createGoogleTask(googleAccessToken, gtlId, item, taskListsRef.current)
                             .then((created) => {
                               if (created?.id) {
-                                setTasks((curr) => curr.map((t) => (t.id === item.id ? { ...t, googleTaskId: created.id } : t)));
-                                tasksRef.current = tasksRef.current.map((t) => (t.id === item.id ? { ...t, googleTaskId: created.id } : t));
+                                setTasks((curr) => {
+                                  const updated = curr.map((t) => (t.id === item.id ? { ...t, googleTaskId: created.id } : t));
+                                  tasksRef.current = updated;
+                                  return updated;
+                                });
                                 setDoc(doc(getUserTasksCollection(uid), item.id), { googleTaskId: created.id }, { merge: true }).catch(console.warn);
                               }
                             })
@@ -845,6 +925,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                                 setIsGoogleTokenExpired(true);
                               }
                               console.warn('Realtime sync to Google Tasks notice:', err);
+                            })
+                            .finally(() => {
+                              inFlightGoogleTaskCreationsRef.current.delete(item.id);
                             });
                         }
                       });
@@ -949,12 +1032,14 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   });
 
                   if (changed) {
-                    const next = Array.from(prevMap.values());
+                    const next = deduplicateTasks(Array.from(prevMap.values()));
                     tasksRef.current = next;
 
                     // If user is connected to Google Tasks, sync new tasks directly
                     if (googleAccessToken && newTasksForGoogle.length > 0) {
                       newTasksForGoogle.forEach(async (t) => {
+                        if (inFlightGoogleTaskCreationsRef.current.has(t.id)) return;
+                        inFlightGoogleTaskCreationsRef.current.add(t.id);
                         try {
                           const gtlId = resolveGoogleTaskListId(t.taskListId || '@default', taskListsRef.current);
                           const created = await createGoogleTask(googleAccessToken, gtlId, t, taskListsRef.current);
@@ -970,6 +1055,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                           }
                         } catch (err) {
                           console.warn('[DataContext] Syncing incoming task to Google failed:', err);
+                        } finally {
+                          inFlightGoogleTaskCreationsRef.current.delete(t.id);
                         }
                       });
                     }
@@ -1591,7 +1678,24 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
           allRemoteTasks.forEach(({ rt, list }) => {
             const rGid = rt.googleTaskId!;
-            const existing = unifiedMap.get(rGid) || googleIdToLocalMap.get(rGid) || initialTasksMap.get(rt.id);
+            let existing = unifiedMap.get(rGid) || googleIdToLocalMap.get(rGid) || initialTasksMap.get(rt.id);
+
+            // If not found by googleTaskId or remote ID, check for unlinked local task with matching title & list
+            if (!existing) {
+              for (const [key, candidate] of unifiedMap.entries()) {
+                if (
+                  !candidate.googleTaskId &&
+                  !candidate.archived &&
+                  candidate.title?.trim().toLowerCase() === (rt.title || '').trim().toLowerCase() &&
+                  (candidate.taskListId === list.id || candidate.taskListId === 'list_default' || list.isDefault) &&
+                  (!candidate.due || !rt.due || candidate.due === rt.due)
+                ) {
+                  existing = candidate;
+                  break;
+                }
+              }
+            }
+
             if (existing) {
               if (existing.id !== rGid && unifiedMap.has(existing.id)) {
                 unifiedMap.delete(existing.id);
@@ -1627,7 +1731,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
             });
           }
 
-          const newArr = Array.from(unifiedMap.values());
+          const newArr = deduplicateTasks(Array.from(unifiedMap.values()));
           tasksRef.current = newArr;
           setTasks(newArr);
 
@@ -1660,7 +1764,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const currentLists = taskListsRef.current;
           let anyPushed = false;
           for (const t of currentTasks) {
-            if (!t.googleTaskId && !t.archived) {
+            if (!t.googleTaskId && !t.archived && !inFlightGoogleTaskCreationsRef.current.has(t.id)) {
+              inFlightGoogleTaskCreationsRef.current.add(t.id);
               try {
                 const gtlId = resolveGoogleTaskListId(t.taskListId || '@default', currentLists);
                 const created = await createGoogleTask(token, gtlId, t, currentLists);
@@ -1685,6 +1790,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   return;
                 }
                 console.warn('Could not sync local task to Google Tasks:', err);
+              } finally {
+                inFlightGoogleTaskCreationsRef.current.delete(t.id);
               }
             }
           }
@@ -1977,6 +2084,22 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const combinedTags = mergeTags(taskData.tags, [...titleExtract.extractedTags, ...notesTags]);
     const cleanTaskTitle = titleExtract.cleanTitle || (taskData.title || 'New Task').trim();
 
+    // Prevent duplicate task creation from rapid clicks or concurrent event triggers
+    const recentDuplicate = tasksRef.current.find(
+      (t) =>
+        !t.archived &&
+        t.status !== 'completed' &&
+        !t.completed &&
+        t.title.trim().toLowerCase() === cleanTaskTitle.toLowerCase() &&
+        t.taskListId === (targetList?.id || targetListId) &&
+        (t.due || '') === (taskData.due || '') &&
+        Date.now() - new Date(t.createdAt).getTime() < 2000
+    );
+    if (recentDuplicate) {
+      console.warn('Prevented duplicate task creation within 2 seconds:', cleanTaskTitle);
+      return recentDuplicate;
+    }
+
     const newTask: TaskItem = {
       id: newId,
       googleTaskId: undefined,
@@ -2014,6 +2137,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // 2. Asynchronous Google Tasks synchronization without blocking the UI
     if (googleAccessToken && targetListId) {
       const pushTask = async (tokenToUse: string) => {
+        if (inFlightGoogleTaskCreationsRef.current.has(newId)) return;
+        inFlightGoogleTaskCreationsRef.current.add(newId);
         try {
           const gtlId = resolveGoogleTaskListId(targetListId, taskListsRef.current);
           const resp = await createGoogleTask(tokenToUse, gtlId, newTask, taskListsRef.current);
@@ -2054,6 +2179,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           } else {
             console.warn('Google Tasks direct create notice:', e);
           }
+        } finally {
+          inFlightGoogleTaskCreationsRef.current.delete(newId);
         }
       };
       pushTask(googleAccessToken);

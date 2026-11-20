@@ -200,7 +200,7 @@ export const CADashboardTab: React.FC<CADashboardTabProps> = ({
                 Syllabus Completion: <span className="text-emerald-600 dark:text-emerald-400">{metrics.overallProgressPercentage}%</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-                {metrics.completedTopics} of {metrics.totalTopics} topics completed across all 4 papers • {totalRemainingStudyHours} hrs of study remaining
+                {metrics.completedTopics}/{metrics.totalTopics} topics • {totalRemainingStudyHours}h remaining
               </p>
             </div>
 
@@ -294,9 +294,6 @@ export const CADashboardTab: React.FC<CADashboardTabProps> = ({
             <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
               Official 4-Paper Progress
             </h3>
-            <p className="text-xs text-zinc-500">
-              ICAI minimum passing threshold is 40% per subject & 50% aggregate score
-            </p>
           </div>
           {onNavigateTab && (
             <button
@@ -373,10 +370,10 @@ export const CADashboardTab: React.FC<CADashboardTabProps> = ({
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300 border border-cyan-200/60 dark:border-cyan-800/60">
-                Paper 3 • Quantitative Aptitude
+                Paper 3 • Quantitative Aptitude (1,930 Qs)
               </span>
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
-                Paper 4 • Business Economics
+                Paper 4 • Business Economics (617 Qs)
               </span>
               <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
                 Official ICAI Study Module MCQ Bank
@@ -386,10 +383,6 @@ export const CADashboardTab: React.FC<CADashboardTabProps> = ({
             <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">
               Digital Exercise & Practice Hub
             </h3>
-
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-              2,547 official ICAI multiple-choice questions across 28 chapters in Paper 3 (Quantitative Aptitude: 1,930 Qs) and Paper 4 (Business Economics: 617 Qs) with verified answer keys, step-by-step mathematical explanations, and instant keyboard shortcuts.
-            </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs">
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/[0.03] dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300 border border-black/[0.04] dark:border-white/[0.08]">
@@ -402,7 +395,7 @@ export const CADashboardTab: React.FC<CADashboardTabProps> = ({
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/[0.03] dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300 border border-black/[0.04] dark:border-white/[0.08]">
                 <span className="font-bold tabular-nums text-rose-600 dark:text-rose-400">-0.25</span>
-                <span className="text-zinc-500">Exam Negative Marking</span>
+                <span className="text-zinc-500">Negative Marking</span>
               </div>
             </div>
           </div>
@@ -423,9 +416,6 @@ export const CADashboardTab: React.FC<CADashboardTabProps> = ({
             >
               Practice Exercises
             </Button>
-            <span className="text-[11px] text-zinc-500 text-center lg:text-right">
-              Exam & Practice modes available
-            </span>
           </div>
         </div>
       </Card>
@@ -607,7 +597,6 @@ export const CADashboardTab: React.FC<CADashboardTabProps> = ({
                   <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
                     Set CA Exam Date
                   </h3>
-                  <p className="text-[11px] text-zinc-500">Target Foundation Exam</p>
                 </div>
               </div>
               <button
@@ -663,9 +652,6 @@ export const CADashboardTab: React.FC<CADashboardTabProps> = ({
                   className="w-full p-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/10 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   required
                 />
-                <p className="text-[11px] text-zinc-500 mt-2">
-                  Synchronized across all your devices via Firebase Cloud Firestore.
-                </p>
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2">

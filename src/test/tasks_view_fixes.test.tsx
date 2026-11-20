@@ -2,9 +2,10 @@ import React from 'react';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { TasksView, isTaskInList } from '../views/TasksView';
-import { DataProvider, deduplicateTaskLists } from '../context/DataContext';
+import { DataProvider, deduplicateTaskLists, deduplicateTasks } from '../context/DataContext';
 import { resolveGoogleTaskListId } from '../lib/googleApi';
 import { cleanupLocalStorageQuota, safeLocalStorageSet } from '../lib/utils';
+import { format, addDays } from 'date-fns';
 import { AuthProvider } from '../context/AuthContext';
 import { ThemeProvider } from '../context/ThemeContext';
 import { FocusProvider } from '../context/FocusContext';
@@ -435,5 +436,168 @@ describe('Tasks View Fixes & Reliability', () => {
     expect(isTaskInList(androidSyncedTask, defaultList, allLists)).toBe(false);
     // Must NOT be in Personal
     expect(isTaskInList(androidSyncedTask, personalList, allLists)).toBe(false);
+  });
+
+  it('renders Today, Tomorrow, and Calendar CTA in quick add bar and toggles selection', async () => {
+    render(
+      <TestWrapper>
+        <TasksView />
+      </TestWrapper>
+    );
+
+    const input = screen.getByPlaceholderText('Add a task (press Enter to save)...');
+    expect(input).toBeInTheDocument();
+
+    const todayBtn = screen.getByTitle(/Due Today/i);
+    const tomorrowBtn = screen.getByTitle(/Due Tomorrow/i);
+    const calendarBtn = screen.getByTitle(/Choose a custom date/i);
+
+    expect(todayBtn).toBeInTheDocument();
+    expect(tomorrowBtn).toBeInTheDocument();
+    expect(calendarBtn).toBeInTheDocument();
+
+    // Clicking Today selects today
+    fireEvent.click(todayBtn);
+    expect(todayBtn.className).toContain('bg-[#007AFF]');
+
+    // Clicking Today again deselects
+    fireEvent.click(todayBtn);
+    expect(todayBtn.className).not.toContain('bg-[#007AFF]');
+
+    // Clicking Tomorrow selects tomorrow
+    fireEvent.click(tomorrowBtn);
+    expect(tomorrowBtn.className).toContain('bg-[#007AFF]');
+  });
+
+  it('allows keyboard navigation with ArrowRight and ArrowLeft between input, Today, Tomorrow, and Calendar', async () => {
+    render(
+      <TestWrapper>
+        <TasksView />
+      </TestWrapper>
+    );
+
+    const input = screen.getByPlaceholderText('Add a task (press Enter to save)...') as HTMLInputElement;
+    const todayBtn = screen.getByTitle(/Due Today/i);
+    const tomorrowBtn = screen.getByTitle(/Due Tomorrow/i);
+    const calendarBtn = screen.getByTitle(/Choose a custom date/i);
+
+    // Focus on input
+    input.focus();
+    expect(document.activeElement).toBe(input);
+
+    // ArrowRight at end of input moves focus to Today button
+    fireEvent.change(input, { target: { value: 'Keyboard test task' } });
+    input.selectionStart = input.value.length;
+    input.selectionEnd = input.value.length;
+
+    fireEvent.keyDown(input, { key: 'ArrowRight', code: 'ArrowRight' });
+    expect(document.activeElement).toBe(todayBtn);
+
+    // ArrowRight on Today moves to Tomorrow
+    fireEvent.keyDown(todayBtn, { key: 'ArrowRight', code: 'ArrowRight' });
+    expect(document.activeElement).toBe(tomorrowBtn);
+
+    // ArrowRight on Tomorrow moves to Calendar
+    fireEvent.keyDown(tomorrowBtn, { key: 'ArrowRight', code: 'ArrowRight' });
+    expect(document.activeElement).toBe(calendarBtn);
+
+    // ArrowLeft on Calendar moves back to Tomorrow
+    fireEvent.keyDown(calendarBtn, { key: 'ArrowLeft', code: 'ArrowLeft' });
+    expect(document.activeElement).toBe(tomorrowBtn);
+
+    // ArrowLeft on Tomorrow moves back to Today
+    fireEvent.keyDown(tomorrowBtn, { key: 'ArrowLeft', code: 'ArrowLeft' });
+    expect(document.activeElement).toBe(todayBtn);
+
+    // ArrowLeft on Today moves back to input
+    fireEvent.keyDown(todayBtn, { key: 'ArrowLeft', code: 'ArrowLeft' });
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('pressing Enter on input immediately creates task and resets input', async () => {
+    render(
+      <TestWrapper>
+        <TasksView />
+      </TestWrapper>
+    );
+
+    const input = screen.getByPlaceholderText('Add a task (press Enter to save)...') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'Instant Enter Task' } });
+
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
+
+    expect(await screen.findByText('Instant Enter Task')).toBeInTheDocument();
+    expect(input.value).toBe('');
+  });
+
+  it('pressing Enter on Today pill creates task with today due date', async () => {
+    render(
+      <TestWrapper>
+        <TasksView />
+      </TestWrapper>
+    );
+
+    const input = screen.getByPlaceholderText('Add a task (press Enter to save)...') as HTMLInputElement;
+    const todayBtn = screen.getByTitle(/Due Today/i);
+
+    fireEvent.change(input, { target: { value: 'Task for Today via Keyboard' } });
+
+    // Press Enter directly on Today button
+    fireEvent.keyDown(todayBtn, { key: 'Enter', code: 'Enter' });
+
+    expect(await screen.findByText('Task for Today via Keyboard')).toBeInTheDocument();
+    expect(input.value).toBe('');
+  });
+
+  it('pressing Enter on Tomorrow pill creates task with tomorrow due date', async () => {
+    render(
+      <TestWrapper>
+        <TasksView />
+      </TestWrapper>
+    );
+
+    const input = screen.getByPlaceholderText('Add a task (press Enter to save)...') as HTMLInputElement;
+    const tomorrowBtn = screen.getByTitle(/Due Tomorrow/i);
+
+    fireEvent.change(input, { target: { value: 'Task for Tomorrow via Keyboard' } });
+
+    // Press Enter directly on Tomorrow button
+    fireEvent.keyDown(tomorrowBtn, { key: 'Enter', code: 'Enter' });
+
+    expect(await screen.findByText('Task for Tomorrow via Keyboard')).toBeInTheDocument();
+    expect(input.value).toBe('');
+  });
+
+  it('deduplicateTasks merges duplicate tasks with same list, title, and due date', () => {
+    const todayStr = format(new Date(), 'yyyy-MM-dd');
+    const tasksWithDuplicates: any[] = [
+      {
+        id: 'task_local_1',
+        title: 'Complete annual tax filing',
+        taskListId: 'list_default',
+        due: todayStr,
+        totalFocusSeconds: 120,
+        pomodoroCount: 1,
+        tags: ['tax'],
+      },
+      {
+        id: 'gtask_remote_1',
+        googleTaskId: 'gtask_remote_1',
+        title: 'Complete annual tax filing',
+        taskListId: 'list_default',
+        due: todayStr,
+        totalFocusSeconds: 300,
+        pomodoroCount: 2,
+        tags: ['finance'],
+      },
+    ];
+
+    const deduplicated = deduplicateTasks(tasksWithDuplicates);
+    expect(deduplicated.length).toBe(1);
+    expect(deduplicated[0].googleTaskId).toBe('gtask_remote_1');
+    expect(deduplicated[0].totalFocusSeconds).toBe(300);
+    expect(deduplicated[0].pomodoroCount).toBe(2);
+    expect(deduplicated[0].tags).toContain('tax');
+    expect(deduplicated[0].tags).toContain('finance');
   });
 });

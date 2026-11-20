@@ -102,8 +102,6 @@ export const CALecturesTab: React.FC = () => {
         badgeText: 'Paper 1: Accounting',
         badgeVariant: 'paper1' as const,
         title: 'Accounts Lectures',
-        subtitle:
-          'Curated One-Shot accountancy video series in chronological upload sequence, mapped to ICAI syllabus units.',
         totalSubtitle: '19 Lectures',
         progressSubject: 'paper1' as const,
       };
@@ -113,8 +111,6 @@ export const CALecturesTab: React.FC = () => {
         badgeText: 'Paper 2: Business Laws',
         badgeVariant: 'paper2' as const,
         title: 'Business Laws Lectures',
-        subtitle:
-          'PW Chanakya 3.0 One-Shot Business Laws series by CA Nikesh Agrawal, covering all 7 ICAI syllabus chapters.',
         totalSubtitle: '7 Chapters Covered',
         progressSubject: 'paper2' as const,
       };
@@ -124,8 +120,6 @@ export const CALecturesTab: React.FC = () => {
         badgeText: 'Paper 4: Business Economics',
         badgeVariant: 'paper4' as const,
         title: 'Business Economics Lectures',
-        subtitle:
-          'PW Chanakya 3.0 One-Shot Business Economics series by Love Kaushik Sir, covering all 9 ICAI syllabus chapters.',
         totalSubtitle: '7 Marathon Lectures',
         progressSubject: 'paper4' as const,
       };
@@ -134,8 +128,6 @@ export const CALecturesTab: React.FC = () => {
       badgeText: `All Subjects (${sortedLectures.length} Videos)`,
       badgeVariant: 'default' as const,
       title: 'Video Lectures & Watch History',
-      subtitle:
-        'Curated One-Shot video series for Accounting, Business Laws & Business Economics mapped directly to official ICAI syllabus chapters.',
       totalSubtitle: `${sortedLectures.length} Total Lectures`,
       progressSubject: 'paper1' as const,
     };
@@ -143,38 +135,18 @@ export const CALecturesTab: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16">
-      {/* Top Header & Cloud Status — Apple Liquid Glass Command Card */}
+      {/* Top Header — Apple Liquid Glass Command Card */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 p-6 sm:p-7 rounded-3xl border border-white/20 dark:border-white/10 bg-white/80 dark:bg-zinc-900/70 backdrop-blur-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.45)]">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <Badge variant={headerInfo.badgeVariant} size="sm">
               {headerInfo.badgeText}
             </Badge>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 dark:bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-              Cloud Synced (Firestore)
-            </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
             <Film className="w-7 h-7 text-red-600 dark:text-red-500" />
             {headerInfo.title}
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 max-w-2xl leading-relaxed">
-            {headerInfo.subtitle}
-          </p>
-        </div>
-
-        {/* Sync Info */}
-        <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 bg-zinc-100/70 dark:bg-zinc-800/70 px-3.5 py-1.5 rounded-full border border-zinc-200/50 dark:border-zinc-700/50 self-start sm:self-center">
-          <Cloud className="w-4 h-4 text-blue-500" />
-          <span>
-            {isCloudConnected ? 'Connected to Cloud Firestore' : 'Reconnecting...'}
-          </span>
-          {lastSyncedAt && (
-            <span className="hidden sm:inline opacity-70">
-              • {new Date(lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-            </span>
-          )}
         </div>
       </div>
 

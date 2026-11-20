@@ -120,18 +120,10 @@ export const CARevisionsTab: React.FC<CARevisionsTabProps> = ({ onNavigateTab: _
     <div className="space-y-6 animate-fade-in max-w-7xl mx-auto pb-16">
       {/* Header & Action — Apple Liquid Glass Command Card */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-6 sm:p-7 rounded-3xl border border-white/20 dark:border-white/10 bg-white/80 dark:bg-zinc-900/70 backdrop-blur-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.45)]">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30">
-              Retention Architecture
-            </span>
-          </div>
+        <div>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             Spaced Repetition & Mistake Notebook
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-            Intelligent spaced review schedule ($R_1 \to R_2 \to R_3+$ with confidence intervals)
-          </p>
         </div>
 
         <Button
@@ -179,7 +171,6 @@ export const CARevisionsTab: React.FC<CARevisionsTabProps> = ({ onNavigateTab: _
       {/* Filter Tabs — Apple Segmented Pill Navigation */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-zinc-200/50 dark:bg-zinc-800/50 backdrop-blur-md border border-zinc-300/40 dark:border-zinc-700/40 overflow-x-auto max-w-full">
-          <span className="text-xs text-zinc-500 dark:text-zinc-400 font-semibold px-2 shrink-0">Cycle:</span>
           {(
             [
               { id: 'all', label: 'All Cycles' },
@@ -205,7 +196,6 @@ export const CARevisionsTab: React.FC<CARevisionsTabProps> = ({ onNavigateTab: _
         </div>
 
         <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-zinc-200/50 dark:bg-zinc-800/50 backdrop-blur-md border border-zinc-300/40 dark:border-zinc-700/40 overflow-x-auto max-w-full">
-          <span className="text-xs text-zinc-500 dark:text-zinc-400 font-semibold px-2 shrink-0">Due:</span>
           {(
             [
               { id: 'all', label: 'All' },

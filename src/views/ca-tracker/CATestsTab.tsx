@@ -148,16 +148,10 @@ export const CATestsTab: React.FC = () => {
       {/* Liquid Glass Command Header */}
       <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.4)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative z-10">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase border border-blue-500/20">
-              ICAI Examination Standard
-            </div>
+          <div>
             <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
               Mock Test Series & Performance Analytics
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium max-w-xl">
-              ICAI CA Foundation Criteria: Minimum 40% individual paper pass & 50% aggregate (200/400)
-            </p>
           </div>
 
           <Button
@@ -181,25 +175,18 @@ export const CATestsTab: React.FC = () => {
         }`}
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge
-                variant={mockSeriesEval.overallPassed ? 'completed' : 'danger'}
-                size="sm"
-                className="rounded-full px-3 py-1 font-semibold"
-              >
-                {mockSeriesEval.statusMessage}
-              </Badge>
-              <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
-                Latest 4-Paper Aggregate: {mockSeriesEval.totalMarksObtained} / 400 (
-                {mockSeriesEval.aggregatePercentage}%)
-              </span>
-            </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-xl">
-              {mockSeriesEval.overallPassed
-                ? 'Excellent! Your latest mock performances qualify for ICAI CA Foundation.'
-                : 'Focus on bringing all individual papers above 40% and total score above 200.'}
-            </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Badge
+              variant={mockSeriesEval.overallPassed ? 'completed' : 'danger'}
+              size="sm"
+              className="rounded-full px-3 py-1 font-semibold"
+            >
+              {mockSeriesEval.statusMessage}
+            </Badge>
+            <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+              Latest 4-Paper Aggregate: {mockSeriesEval.totalMarksObtained} / 400 (
+              {mockSeriesEval.aggregatePercentage}%)
+            </span>
           </div>
 
           {/* 4 Papers mini-indicators */}

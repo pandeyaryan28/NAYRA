@@ -303,20 +303,18 @@ export const CrossVerificationReview: React.FC<CrossVerificationReviewProps> = (
                 ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 border-zinc-900 dark:border-zinc-100 shadow-sm'
                 : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
             )}
-            title={isFullscreen ? 'Exit Fullscreen Review [Shortcut: F]' : 'Enter Fullscreen Review [Shortcut: F]'}
+            title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
             aria-label={isFullscreen ? 'Exit Fullscreen Review' : 'Enter Fullscreen Review'}
           >
             {isFullscreen ? (
               <>
                 <Minimize2 className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline font-semibold">Exit Fullscreen</span>
-                <span className="text-[10px] opacity-70 font-mono">[F]</span>
               </>
             ) : (
               <>
                 <Maximize2 className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline font-medium">Fullscreen</span>
-                <span className="text-[10px] opacity-70 font-mono">[F]</span>
               </>
             )}
           </Button>

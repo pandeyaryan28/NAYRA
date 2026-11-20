@@ -294,7 +294,6 @@ export const CAChecklistTab: React.FC<CAChecklistTabProps> = ({
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 w-full sm:w-auto min-w-0">
             {/* Status Segmented Bar */}
             <div className="inline-flex items-center p-0.5 rounded-full bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.04] dark:border-white/[0.08] shrink-0">
-              <span className="text-[11px] font-semibold text-zinc-400 dark:text-zinc-500 px-2 select-none">Status</span>
               {(['all', 'pending', 'in_progress', 'completed'] as const).map((st) => (
                 <button
                   key={st}
@@ -318,7 +317,6 @@ export const CAChecklistTab: React.FC<CAChecklistTabProps> = ({
 
             {/* Schedule Segmented Bar */}
             <div className="inline-flex items-center p-0.5 rounded-full bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.04] dark:border-white/[0.08] shrink-0">
-              <span className="text-[11px] font-semibold text-zinc-400 dark:text-zinc-500 px-2 select-none">Schedule</span>
               {(
                 [
                   { id: 'all', label: 'All' },
@@ -526,19 +524,10 @@ export const CAChecklistTab: React.FC<CAChecklistTabProps> = ({
                                   >
                                     {chapter.title}
                                   </h4>
-                                  {hasSubunits && chapter.topics.length > 1 ? (
+                                  {hasSubunits && chapter.topics.length > 1 && (
                                     <Badge variant="outline" size="sm">
                                       {chapter.topics.length} Units
                                     </Badge>
-                                  ) : (
-                                    <Badge variant="outline" size="sm">
-                                      Single Chapter
-                                    </Badge>
-                                  )}
-                                  {isChapterCompleted && (
-                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 shrink-0">
-                                      <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> Completed
-                                    </span>
                                   )}
                                   {chapter.icaiWeightage && (
                                     <Badge variant="outline" size="sm">
@@ -705,9 +694,6 @@ export const CAChecklistTab: React.FC<CAChecklistTabProps> = ({
 
                                       <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400 mt-1">
                                         <span>{formatMinutes(topic.estimatedMinutes ?? 60)}</span>
-                                        {topic.targetDate && (
-                                          <span>• Scheduled: {formatCompactDate(topic.targetDate)} ({topic.targetDate})</span>
-                                        )}
                                         {topic.completedAt && (
                                           <span>
                                             • Completed {topic.completedAt.split('T')[0]}

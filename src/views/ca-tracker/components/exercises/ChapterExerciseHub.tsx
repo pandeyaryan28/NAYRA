@@ -110,18 +110,10 @@ export const ChapterExerciseHub: React.FC<ChapterExerciseHubProps> = ({
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-black/[0.04] text-zinc-700 dark:bg-white/[0.08] dark:text-zinc-300 border border-black/[0.04] dark:border-white/[0.06]">
             {activeSubjectId === 'paper3' ? 'Paper 3 • Quantitative Aptitude' : 'Paper 4 • Business Economics'}
           </span>
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            Official ICAI Study Module Exercises
-          </span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
           Digital Exercise & Practice Hub
         </h1>
-        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 max-w-3xl leading-relaxed">
-          {activeSubjectId === 'paper3'
-            ? 'Practice all 1,930 official multiple-choice questions from the ICAI study modules across all 18 chapters (Business Mathematics, Logical Reasoning, and Statistics). For multi-unit and set-wise chapters (e.g. Ratio, Indices, Calculus, Stats Sets A/B/C), practice individual units or entire chapters with formula-grounded step-by-step solutions.'
-            : 'Practice all 617 official multiple-choice questions from the ICAI study modules across all 10 chapters. For multi-unit chapters (Chapters 6–9), practice individual units or entire chapters. Cross-verify your answers against the verified ICAI answer key, review questions marked for review, and study conceptual solutions.'}
-        </p>
 
         {/* Aggregate Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-black/[0.04] dark:border-white/[0.06]">
@@ -204,14 +196,9 @@ export const ChapterExerciseHub: React.FC<ChapterExerciseHubProps> = ({
                 </div>
 
                 {/* Chapter Title */}
-                <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-1.5 leading-snug">
+                <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-3 leading-snug">
                   {chapter.title}
                 </h3>
-
-                {/* Description */}
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 line-clamp-2 leading-relaxed">
-                  {chapter.description}
-                </p>
 
                 {/* Multi-Unit Selection Section */}
                 {chapter.hasUnits && (
@@ -222,7 +209,7 @@ export const ChapterExerciseHub: React.FC<ChapterExerciseHubProps> = ({
                         className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider flex items-center gap-1.5"
                       >
                         <Layers className="w-3.5 h-3.5 text-zinc-500" />
-                        <span>Practice Unit or Full Chapter:</span>
+                        <span>Select Unit</span>
                       </label>
                     </div>
 
@@ -238,7 +225,7 @@ export const ChapterExerciseHub: React.FC<ChapterExerciseHubProps> = ({
                       className="w-full text-xs font-medium rounded-xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 p-2.5 focus:ring-2 focus:ring-zinc-400 focus:outline-none cursor-pointer"
                     >
                       <option value="all">
-                        Full Chapter (All {chapter.totalQuestions} Questions)
+                        All Questions ({chapter.totalQuestions})
                       </option>
                       {chapter.units.map((unit) => (
                         <option key={unit.unitNumber} value={unit.unitNumber}>
