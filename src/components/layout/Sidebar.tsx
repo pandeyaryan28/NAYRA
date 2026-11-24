@@ -96,7 +96,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggleCollapse })
   return (
     <aside
       className={cn(
-        'relative flex flex-col border-r border-black/[0.06] dark:border-white/[0.08] bg-white/75 dark:bg-[#161619]/80 backdrop-blur-3xl transition-all duration-200 select-none z-30 shadow-[1px_0_24px_rgba(0,0,0,0.03),inset_-1px_0_0_rgba(255,255,255,0.6)] dark:shadow-[1px_0_28px_rgba(0,0,0,0.45),inset_-1px_0_0_rgba(255,255,255,0.06)]',
+        'relative hidden md:flex flex-col border-r border-black/[0.06] dark:border-white/[0.08] bg-white/75 dark:bg-[#161619]/80 backdrop-blur-3xl transition-all duration-200 select-none z-30 shadow-[1px_0_24px_rgba(0,0,0,0.03),inset_-1px_0_0_rgba(255,255,255,0.6)] dark:shadow-[1px_0_28px_rgba(0,0,0,0.45),inset_-1px_0_0_rgba(255,255,255,0.06)]',
         collapsed ? 'w-16' : 'w-64'
       )}
     >
@@ -274,7 +274,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggleCollapse })
           {!collapsed && <span className="tracking-tight">Settings</span>}
           {!collapsed && (
             <span className="ml-auto text-[10px] font-mono font-medium text-zinc-400 dark:text-zinc-500">
-              v2.18.1
+              v2.22.0
             </span>
           )}
         </NavLink>

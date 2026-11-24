@@ -197,9 +197,9 @@ export const DashboardView: React.FC = () => {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8 select-none">
+    <div className="p-3.5 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-6 sm:space-y-8 select-none">
       {/* Top Banner / Hero Command Tile (visionOS Bento Hero) */}
-      <div className="p-6 rounded-2xl apple-card-surface liquid-glass-card liquid-glass-interactive backdrop-blur-2xl border border-white/80 dark:border-white/10 bg-white/75 dark:bg-zinc-900/75 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 card-enter interactive-card">
+      <div className="p-4 sm:p-6 rounded-2xl apple-card-surface liquid-glass-card liquid-glass-interactive backdrop-blur-2xl border border-white/80 dark:border-white/10 bg-white/75 dark:bg-zinc-900/75 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6 card-enter interactive-card">
         <VStack alignment="leading" spacing={1}>
           <HStack spacing={2}>
             <span className="text-xs font-mono font-medium text-zinc-500 uppercase tracking-wider">
@@ -219,7 +219,7 @@ export const DashboardView: React.FC = () => {
           </p>
         </VStack>
 
-        <HStack spacing={3} className="w-full md:w-auto">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
           {timerState !== 'running' ? (
             <Button
               variant="primary"
@@ -228,31 +228,31 @@ export const DashboardView: React.FC = () => {
                 navigate('/focus');
                 startTimer();
               }}
-              className="gap-2 w-full md:w-auto transition-transform active:scale-95 swiftui-press"
+              className="gap-2 w-full sm:w-auto min-h-[44px] justify-center transition-transform active:scale-95 swiftui-press"
             >
               <Play className="h-4 w-4 fill-current" />
-              Start Focus Session
+              <span>Start Focus Session</span>
             </Button>
           ) : (
             <Button
               variant="secondary"
               size="md"
               onClick={() => navigate('/focus')}
-              className="gap-2 w-full md:w-auto transition-transform active:scale-95 swiftui-press"
+              className="gap-2 w-full sm:w-auto min-h-[44px] justify-center transition-transform active:scale-95 swiftui-press"
             >
               <Clock className="h-4 w-4" />
-              Open Focus Lab
+              <span>Open Focus Lab</span>
             </Button>
           )}
           <Button
             variant="outline"
             size="md"
             onClick={() => navigate('/assistant')}
-            className="w-full md:w-auto transition-transform active:scale-95 swiftui-press"
+            className="w-full sm:w-auto min-h-[44px] justify-center transition-transform active:scale-95 swiftui-press"
           >
             Ask Assistant
           </Button>
-        </HStack>
+        </div>
       </div>
 
       {/* Grid: Calendar + Priority Tasks */}
@@ -349,12 +349,14 @@ export const DashboardView: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <button
-                        type="button"
-                        onClick={() => toggleTaskComplete(t.id)}
-                        className="apple-checkbox rounded-[999px] shrink-0 task-checkbox-pop"
-                        aria-label={`Mark "${t.title}" as complete`}
-                      />
+                      <div className="flex items-center justify-center min-w-[44px] min-h-[44px] shrink-0 -m-2">
+                        <button
+                          type="button"
+                          onClick={() => toggleTaskComplete(t.id)}
+                          className="apple-checkbox rounded-[999px] shrink-0 task-checkbox-pop"
+                          aria-label={`Mark "${t.title}" as complete`}
+                        />
+                      </div>
                       <div className="truncate">
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200 block truncate">
@@ -391,10 +393,10 @@ export const DashboardView: React.FC = () => {
                         variant="ghost"
                         size="sm"
                         onClick={() => handleStartTaskFocus(t)}
-                        className="h-7 text-[11px] px-2 text-zinc-600 dark:text-zinc-300 gap-1 transition-transform active:scale-95 swiftui-press"
+                        className="min-h-[44px] text-xs px-2.5 text-zinc-600 dark:text-zinc-300 gap-1.5 transition-transform active:scale-95 swiftui-press flex items-center"
                         title="Start Focus Session on this task"
                       >
-                        <Clock className="h-3 w-3" /> Focus
+                        <Clock className="h-3.5 w-3.5" /> <span>Focus</span>
                       </Button>
                     </div>
                   </div>
@@ -420,7 +422,7 @@ export const DashboardView: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={() => navigate('/habits')}
-              className="text-xs text-zinc-500 gap-1 transition-transform active:scale-95 swiftui-press"
+              className="min-h-[44px] text-xs text-zinc-500 gap-1 transition-transform active:scale-95 swiftui-press flex items-center"
             >
               Manage <ArrowRight className="h-3.5 w-3.5" />
             </Button>
@@ -451,7 +453,7 @@ export const DashboardView: React.FC = () => {
                       variant={isDone ? 'primary' : 'outline'}
                       size="sm"
                       onClick={() => toggleHabitDate(h.id, todayStr)}
-                      className="h-7 text-xs px-2.5 transition-transform active:scale-95 swiftui-press"
+                      className="min-h-[44px] text-xs px-3 transition-transform active:scale-95 swiftui-press flex items-center justify-center"
                     >
                       {isDone ? 'Completed' : 'Mark Done'}
                     </Button>
@@ -475,15 +477,15 @@ export const DashboardView: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={() => navigate('/calories')}
-              className="text-xs text-zinc-500 gap-1 transition-transform active:scale-95 swiftui-press"
+              className="min-h-[44px] text-xs text-zinc-500 gap-1 transition-transform active:scale-95 swiftui-press flex items-center"
             >
               Log Meals <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-6">
-            {/* Concentric Apple Health Rings */}
-            <div className="shrink-0">
+            {/* Concentric Apple Health Rings (Responsive Scaled) */}
+            <div className="shrink-0 mx-auto sm:mx-0">
               <SwiftUIGauge
                 rings={activityRings}
                 size={140}

@@ -153,7 +153,7 @@ export const CATrackerView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 select-none animate-in fade-in duration-200">
+    <div className="max-w-7xl mx-auto p-3.5 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 select-none animate-in fade-in duration-200">
       {/* Top Header & Integrated Status Capsule */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-1 gap-3">
         <div className="flex items-center gap-3">
@@ -176,10 +176,10 @@ export const CATrackerView: React.FC = () => {
         </div>
 
         {/* Apple-Style Minimalist Toolbar Status & Actions */}
-        <div className="flex items-center gap-2 self-start sm:self-center">
+        <div className="flex items-center gap-2 self-start sm:self-center flex-wrap">
           {/* Cloud Sync Status Pill */}
           <div
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/50 dark:bg-zinc-800/50 backdrop-blur-xl border border-black/[0.04] dark:border-white/10 shadow-xs text-xs text-zinc-600 dark:text-zinc-400"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/50 dark:bg-zinc-800/50 backdrop-blur-xl border border-black/[0.04] dark:border-white/10 shadow-xs text-xs text-zinc-600 dark:text-zinc-400 min-h-[36px]"
             title={isCloudConnected ? 'Cloud synced to Firestore' : 'Syncing changes...'}
           >
             <Cloud className={`w-3.5 h-3.5 ${isCloudConnected ? 'text-emerald-500' : 'text-amber-500 animate-pulse'}`} />
@@ -193,7 +193,7 @@ export const CATrackerView: React.FC = () => {
               setSettingsModalTab('settings');
               setIsSettingsOpen(true);
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white dark:hover:bg-zinc-700 transition-all text-xs font-medium shadow-xs swiftui-press active:scale-[0.97]"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white dark:hover:bg-zinc-700 transition-all text-xs font-medium shadow-xs swiftui-press active:scale-[0.97] min-h-[36px]"
             title="Settings & Data Backup"
             aria-label="Open CA Tracker Settings and Backup"
           >
@@ -203,9 +203,9 @@ export const CATrackerView: React.FC = () => {
         </div>
       </div>
 
-      {/* Streamlined 4-Hub Navigation Bar (Apple Sliding Pill) */}
+      {/* Streamlined 4-Hub Navigation Bar (Touch-Optimized Apple Sliding Pill) */}
       <div className="p-1 rounded-2xl bg-zinc-200/60 dark:bg-zinc-800/60 backdrop-blur-2xl border border-black/[0.04] dark:border-white/10 shadow-inner">
-        <nav className="flex space-x-1 sm:space-x-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <nav className="flex space-x-1 sm:space-x-1.5 overflow-x-auto no-scrollbar py-0.5 scroll-smooth touch-pan-x [-webkit-overflow-scrolling:touch]">
           {hubItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeHub === item.id;
@@ -217,7 +217,7 @@ export const CATrackerView: React.FC = () => {
                 data-testid={`ca-nav-tab-${item.id}`}
                 aria-label={item.badge !== undefined ? `${item.label} (${item.badge})` : item.label}
                 onClick={() => setActiveHub(item.id)}
-                className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl whitespace-nowrap transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press ${
+                className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 min-h-[44px] text-xs font-semibold rounded-xl whitespace-nowrap transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press active:scale-[0.97] ${
                   isActive
                     ? 'bg-white dark:bg-zinc-700 text-zinc-950 dark:text-zinc-50 shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -256,12 +256,12 @@ export const CATrackerView: React.FC = () => {
         {activeHub === 'syllabus' && (
           <div className="space-y-4">
             {/* Contextual Sub-Tab Toggle */}
-            <div className="flex items-center justify-start pb-1">
-              <div className="inline-flex p-1 rounded-full bg-zinc-500/10 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xs">
+            <div className="flex items-center justify-start pb-1 overflow-x-auto no-scrollbar scroll-smooth touch-pan-x">
+              <div className="inline-flex p-1 rounded-full bg-zinc-500/10 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xs min-h-[44px] items-center">
                 <button
                   type="button"
                   onClick={() => setSyllabusSubTab('checklist')}
-                  className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press ${
+                  className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[36px] text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press active:scale-95 ${
                     syllabusSubTab === 'checklist'
                       ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm'
                       : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -274,7 +274,7 @@ export const CATrackerView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSyllabusSubTab('lectures')}
-                  className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press ${
+                  className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[36px] text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press active:scale-95 ${
                     syllabusSubTab === 'lectures'
                       ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm'
                       : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -306,12 +306,12 @@ export const CATrackerView: React.FC = () => {
         {activeHub === 'exercises' && (
           <div className="space-y-4">
             {/* Contextual Sub-Tab Toggle */}
-            <div className="flex items-center justify-start pb-1">
-              <div className="inline-flex p-1 rounded-full bg-zinc-500/10 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xs">
+            <div className="flex items-center justify-start pb-1 overflow-x-auto no-scrollbar scroll-smooth touch-pan-x">
+              <div className="inline-flex p-1 rounded-full bg-zinc-500/10 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xs min-h-[44px] items-center">
                 <button
                   type="button"
                   onClick={() => setExercisesSubTab('exercises')}
-                  className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press ${
+                  className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[36px] text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press active:scale-95 ${
                     exercisesSubTab === 'exercises'
                       ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm'
                       : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -324,7 +324,7 @@ export const CATrackerView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setExercisesSubTab('tests')}
-                  className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press ${
+                  className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[36px] text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press active:scale-95 ${
                     exercisesSubTab === 'tests'
                       ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm'
                       : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -359,12 +359,12 @@ export const CATrackerView: React.FC = () => {
         {activeHub === 'schedule' && (
           <div className="space-y-4">
             {/* Contextual Sub-Tab Toggle */}
-            <div className="flex items-center justify-start pb-1">
-              <div className="inline-flex p-1 rounded-full bg-zinc-500/10 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xs">
+            <div className="flex items-center justify-start pb-1 overflow-x-auto no-scrollbar scroll-smooth touch-pan-x">
+              <div className="inline-flex p-1 rounded-full bg-zinc-500/10 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xs min-h-[44px] items-center">
                 <button
                   type="button"
                   onClick={() => setScheduleSubTab('calendar')}
-                  className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press ${
+                  className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[36px] text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press active:scale-95 ${
                     scheduleSubTab === 'calendar'
                       ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm'
                       : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -377,7 +377,7 @@ export const CATrackerView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setScheduleSubTab('revisions')}
-                  className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press ${
+                  className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[36px] text-xs font-semibold rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] swiftui-press active:scale-95 ${
                     scheduleSubTab === 'revisions'
                       ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm'
                       : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'

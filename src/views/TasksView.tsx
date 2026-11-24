@@ -1799,8 +1799,8 @@ export const TasksView: React.FC = () => {
       <div className="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-[999px] bg-indigo-500/10 dark:bg-indigo-600/15 blur-[110px]" />
       <div className="pointer-events-none absolute -bottom-20 left-1/3 w-80 h-80 rounded-[999px] bg-sky-400/10 dark:bg-sky-500/10 blur-[90px]" />
 
-      {/* Apple Reminders Sidebar */}
-      <div className="w-full md:w-64 lg:w-72 p-4 flex flex-col gap-4 shrink-0 border-r border-white/80 dark:border-white/10 bg-white/60 dark:bg-[#1a1a1d]/65 backdrop-blur-3xl shadow-[inset_-1px_0_0_0_rgba(255,255,255,0.6)] dark:shadow-[inset_-1px_0_0_0_rgba(255,255,255,0.04)]">
+      {/* Apple Reminders Sidebar (Desktop >= md) */}
+      <div className="hidden md:flex w-full md:w-64 lg:w-72 p-4 flex-col gap-4 shrink-0 border-r border-white/80 dark:border-white/10 bg-white/60 dark:bg-[#1a1a1d]/65 backdrop-blur-3xl shadow-[inset_-1px_0_0_0_rgba(255,255,255,0.6)] dark:shadow-[inset_-1px_0_0_0_rgba(255,255,255,0.04)]">
         {/* Search Bar in Sidebar (Apple Reminders Location) */}
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-400" />
@@ -2067,8 +2067,135 @@ export const TasksView: React.FC = () => {
         </div>
       </div>
 
+      {/* Mobile Sleek Category Filter Pill Bar (< md) */}
+      <div className="md:hidden w-full overflow-x-auto no-scrollbar scroll-smooth touch-pan-x [-webkit-overflow-scrolling:touch] py-2 px-3.5 border-b border-black/[0.05] dark:border-white/[0.08] bg-white/75 dark:bg-[#161619]/80 backdrop-blur-xl shrink-0 z-10 sticky top-0">
+        <div className="flex items-center gap-1.5 min-w-max">
+          {/* Today Pill */}
+          <button
+            type="button"
+            data-testid="mobile-pill-today"
+            aria-label={`Today tasks (${todayTasksCount})`}
+            onClick={() => {
+              setActiveTaskListId('today');
+              if (filterMode === 'archived') setFilterMode('active');
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 swiftui-press active:scale-95 ${
+              activeTaskListId === 'today'
+                ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.35)]'
+                : 'bg-black/[0.04] dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-black/[0.05] dark:border-white/[0.08]'
+            }`}
+          >
+            <CalendarIcon className="h-3.5 w-3.5" />
+            <span>Today</span>
+            <span className="font-mono text-[11px] opacity-80">({todayTasksCount})</span>
+          </button>
+
+          {/* Upcoming Pill */}
+          <button
+            type="button"
+            data-testid="mobile-pill-upcoming"
+            aria-label={`Upcoming tasks (${upcomingTasksCount})`}
+            onClick={() => {
+              setActiveTaskListId('upcoming');
+              if (filterMode === 'archived') setFilterMode('active');
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 swiftui-press active:scale-95 ${
+              activeTaskListId === 'upcoming'
+                ? 'bg-[#FF9500] text-white shadow-[0_2px_8px_rgba(255,149,0,0.35)]'
+                : 'bg-black/[0.04] dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-black/[0.05] dark:border-white/[0.08]'
+            }`}
+          >
+            <Clock className="h-3.5 w-3.5" />
+            <span>Upcoming</span>
+            <span className="font-mono text-[11px] opacity-80">({upcomingTasksCount})</span>
+          </button>
+
+          {/* All Tasks Pill */}
+          <button
+            type="button"
+            data-testid="mobile-pill-all"
+            aria-label={`All tasks (${totalActiveTasksCount})`}
+            onClick={() => {
+              setActiveTaskListId('all');
+              if (filterMode === 'archived') setFilterMode('active');
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 swiftui-press active:scale-95 ${
+              activeTaskListId === 'all'
+                ? 'bg-[#5856D6] text-white shadow-[0_2px_8px_rgba(88,86,214,0.35)]'
+                : 'bg-black/[0.04] dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-black/[0.05] dark:border-white/[0.08]'
+            }`}
+          >
+            <CheckSquare className="h-3.5 w-3.5" />
+            <span>All</span>
+            <span className="font-mono text-[11px] opacity-80">({totalActiveTasksCount})</span>
+          </button>
+
+          {/* Flagged / Starred Pill */}
+          <button
+            type="button"
+            data-testid="mobile-pill-flagged"
+            aria-label={`Flagged tasks (${totalStarredCount})`}
+            onClick={() => {
+              setActiveTaskListId('starred');
+              if (filterMode === 'archived') setFilterMode('active');
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 swiftui-press active:scale-95 ${
+              activeTaskListId === 'starred'
+                ? 'bg-[#FF9F0A] text-white shadow-[0_2px_8px_rgba(255,159,10,0.35)]'
+                : 'bg-black/[0.04] dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-black/[0.05] dark:border-white/[0.08]'
+            }`}
+          >
+            <Star className="h-3.5 w-3.5 fill-current" />
+            <span>Flagged</span>
+            <span className="font-mono text-[11px] opacity-80">({totalStarredCount})</span>
+          </button>
+
+          {/* Custom Lists */}
+          {uniqueTaskLists.map((list) => {
+            const count = tasks.filter((t) => {
+              if (t.archived || t.status === 'completed' || t.completed) return false;
+              return isTaskInList(t, list, uniqueTaskLists);
+            }).length;
+            const isSelected = list.id === activeTaskListId;
+
+            return (
+              <button
+                key={list.id}
+                type="button"
+                data-testid={`mobile-pill-list-${list.id}`}
+                aria-label={`${list.title} (${count})`}
+                onClick={() => {
+                  setActiveTaskListId(list.id);
+                  if (activeTaskListId === 'archived_view') setFilterMode('active');
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 swiftui-press active:scale-95 ${
+                  isSelected
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs'
+                    : 'bg-black/[0.04] dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-black/[0.05] dark:border-white/[0.08]'
+                }`}
+              >
+                <Folder className="h-3.5 w-3.5" />
+                <span className="truncate max-w-[120px]">{list.title}</span>
+                {count > 0 && <span className="font-mono text-[11px] opacity-80">({count})</span>}
+              </button>
+            );
+          })}
+
+          {/* + New List */}
+          <button
+            type="button"
+            onClick={() => setIsNewListModalOpen(true)}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-black/[0.02] dark:bg-white/[0.04] border border-dashed border-zinc-300 dark:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 swiftui-press active:scale-95"
+            title="Create new list"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>List</span>
+          </button>
+        </div>
+      </div>
+
       {/* Main Task List Area (World-Class Clean Canvas) */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto p-5 sm:p-8 w-full max-w-6xl xl:max-w-7xl 2xl:max-w-full mx-auto space-y-5 tasks-zoomout-container">
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto p-3.5 sm:p-6 md:p-8 w-full max-w-6xl xl:max-w-7xl 2xl:max-w-full mx-auto space-y-4 sm:space-y-5 tasks-zoomout-container">
         {/* Apple Reminders Large Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-2 gap-4">
           <div>
@@ -3067,6 +3194,23 @@ export const TasksView: React.FC = () => {
           </div>
         </form>
       </Modal>
+
+      {/* Mobile Floating Action Button (FAB) for one-tap task creation */}
+      <button
+        type="button"
+        data-testid="mobile-task-fab"
+        aria-label="Create Task"
+        title="Create Task"
+        onClick={() => {
+          quickInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => {
+            quickInputRef.current?.focus();
+          }, 100);
+        }}
+        className="md:hidden fixed bottom-24 right-4 z-40 h-14 w-14 rounded-full bg-[#007AFF] text-white shadow-[0_8px_24px_rgba(0,122,255,0.45),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-center justify-center active:scale-90 transition-transform swiftui-press cursor-pointer border border-white/20"
+      >
+        <Plus className="h-6 w-6 stroke-[2.5]" />
+      </button>
     </div>
   );
 };

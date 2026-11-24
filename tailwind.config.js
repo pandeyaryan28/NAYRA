@@ -98,6 +98,10 @@ export default {
           '60%': { transform: 'scale(1.015)' },
           '100%': { transform: 'scale(1)', opacity: '1' },
         },
+        sheetSlideUp: {
+          '0%': { transform: 'translateY(100%)', opacity: '0.5' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
       },
       animation: {
         'fade-in': 'fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
@@ -115,6 +119,7 @@ export default {
         'liquid-float': 'liquidFloat 4s ease-in-out infinite',
         'spring-subtle': 'appleSpringSubtle 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
         'spring-scale': 'appleSpringScale 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+        'sheet-slide-up': 'sheetSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards',
       },
     },
   },

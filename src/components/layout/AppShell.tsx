@@ -2,10 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
+import { MobileTabBar } from './MobileTabBar';
+import { MobileMoreSheet } from './MobileMoreSheet';
 import { PWAInstallPrompt, OfflineIndicator, UpdateAvailableToast } from '@/components/pwa';
 
 export const AppShell: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -61,19 +64,25 @@ export const AppShell: React.FC = () => {
 
       {/* Main macOS Sequoia / visionOS Desktop Window Shell */}
       <div className="relative flex w-full h-full overflow-hidden z-10 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_24px_70px_rgba(0,0,0,0.1)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.7)]">
-        {/* macOS Finder / Reminders Translucent Sidebar */}
-        <Sidebar collapsed={collapsed} onToggleCollapse={() => setCollapsed(!collapsed)} />
+        {/* macOS Finder / Reminders Translucent Sidebar (hidden on mobile < md) */}
+        <div className="hidden md:flex h-full shrink-0">
+          <Sidebar collapsed={collapsed} onToggleCollapse={() => setCollapsed(!collapsed)} />
+        </div>
 
         {/* Main Content Area with Unified Toolbar */}
         <div className="relative flex flex-col flex-1 min-w-0 overflow-hidden z-10 bg-white/40 dark:bg-black/20 backdrop-blur-md">
           <Header />
-          <main className="flex-1 overflow-y-auto">
+          <main className="flex-1 overflow-y-auto pb-24 md:pb-0">
             <div key={location.pathname} className="view-enter min-h-full">
               <Outlet />
             </div>
           </main>
         </div>
       </div>
+
+      {/* Mobile Liquid Glass Bottom Tab Bar & iOS Slide-Up More Sheet */}
+      <MobileTabBar onOpenMore={() => setIsMoreOpen(true)} isMoreOpen={isMoreOpen} />
+      <MobileMoreSheet isOpen={isMoreOpen} onClose={() => setIsMoreOpen(false)} />
 
       {/* PWA Lifecycle & Notification Layer */}
       <OfflineIndicator />

@@ -105,9 +105,8 @@ export const PWAInstallPrompt: React.FC = () => {
     <aside
       role="region"
       aria-label="Install NAYRA Application"
-      className="fixed z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] animate-spring-scale"
+      className="fixed bottom-24 md:bottom-5 z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] animate-spring-scale"
       style={{
-        bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))',
         right: 'calc(1.25rem + env(safe-area-inset-right, 0px))',
         left: 'calc(1.25rem + env(safe-area-inset-left, 0px))',
         maxWidth: '26rem',

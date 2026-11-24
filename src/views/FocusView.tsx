@@ -136,7 +136,7 @@ export const FocusView: React.FC = () => {
   const strokeDashoffset = 283 - (283 * progressPercentage) / 100;
 
   return (
-    <div className="max-w-4xl mx-auto p-6 md:p-8 space-y-8 select-none">
+    <div className="max-w-4xl mx-auto p-3.5 sm:p-6 md:p-8 space-y-6 sm:space-y-8 select-none">
       {/* Title & Mode Switcher */}
       <div className="flex flex-col sm:flex-row items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800 gap-4 card-enter">
         <div>
@@ -164,7 +164,7 @@ export const FocusView: React.FC = () => {
       {/* Main Timer Dial */}
       <div className="flex flex-col items-center justify-center py-6 card-enter stagger-1">
         <div className={`relative flex items-center justify-center p-6 sm:p-8 rounded-[999px] liquid-glass transition-all duration-500 ${timerState === 'running' ? 'animate-dial-pulse shadow-[0_20px_60px_rgba(59,130,246,0.15)] dark:shadow-[0_24px_70px_rgba(59,130,246,0.25)]' : 'shadow-[0_16px_50px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)]'}`}>
-          <div className="relative flex items-center justify-center h-64 w-64 sm:h-72 sm:w-72">
+          <div className="relative flex items-center justify-center h-56 w-56 sm:h-72 sm:w-72">
           {/* Circular SVG Ring */}
           <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
             <circle
@@ -190,7 +190,7 @@ export const FocusView: React.FC = () => {
 
           {/* Center Digital Clock */}
           <div className="absolute flex flex-col items-center justify-center text-center space-y-1">
-            <span className="text-5xl font-mono font-bold tracking-tight text-zinc-900 dark:text-zinc-50 tabular-nums transition-transform duration-150">
+            <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-zinc-900 dark:text-zinc-50 tabular-nums transition-transform duration-150">
               {formatSecondsToTimer(remainingSeconds)}
             </span>
             <span className="text-xs uppercase tracking-wider text-zinc-400 font-medium">
@@ -220,14 +220,14 @@ export const FocusView: React.FC = () => {
         </div>
       </div>
 
-        {/* Timer Action Buttons */}
-        <HStack alignment="center" spacing={3} className="mt-8">
+        {/* Timer Action Buttons (Large Thumb-Friendly Controls) */}
+        <div className="flex items-center justify-center gap-3 mt-6 sm:mt-8 w-full max-w-sm sm:max-w-md px-2">
           {timerState === 'idle' && (
             <Button
               variant="primary"
               size="lg"
               onClick={() => startTimer()}
-              className="gap-2 px-8 rounded-xl shadow-[0_4px_14px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.25)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.85)] swiftui-press"
+              className="gap-2.5 w-full sm:w-auto px-8 py-3.5 min-h-[48px] text-base font-semibold rounded-2xl shadow-[0_4px_14px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.25)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.85)] active:scale-[0.96] transition-transform swiftui-press"
             >
               <Play className="h-5 w-5 fill-current" />
               <span>Start Focus</span>
@@ -235,12 +235,12 @@ export const FocusView: React.FC = () => {
           )}
 
           {timerState === 'running' && (
-            <>
+            <div className="flex items-center justify-center gap-2.5 w-full">
               <Button
                 variant="primary"
                 size="lg"
                 onClick={pauseTimer}
-                className="gap-2 px-6 rounded-xl swiftui-press"
+                className="gap-2 flex-1 sm:flex-initial px-6 py-3.5 min-h-[48px] text-base font-semibold rounded-2xl active:scale-[0.96] transition-transform swiftui-press"
               >
                 <Pause className="h-5 w-5 fill-current" />
                 <span>Pause</span>
@@ -249,7 +249,7 @@ export const FocusView: React.FC = () => {
                 variant="outline"
                 size="lg"
                 onClick={stopTimer}
-                className="gap-2 rounded-xl swiftui-press"
+                className="gap-2 px-5 py-3.5 min-h-[48px] rounded-2xl active:scale-[0.96] transition-transform swiftui-press"
                 title="Stop and Reset"
               >
                 <Square className="h-4 w-4" />
@@ -259,22 +259,22 @@ export const FocusView: React.FC = () => {
                 variant="ghost"
                 size="lg"
                 onClick={skipSession}
-                className="gap-2 rounded-xl swiftui-press"
+                className="gap-2 px-4 py-3.5 min-h-[48px] rounded-2xl active:scale-[0.96] transition-transform swiftui-press"
                 title="Skip to next session"
               >
                 <SkipForward className="h-4 w-4" />
-                <span>Skip</span>
+                <span className="hidden xs:inline">Skip</span>
               </Button>
-            </>
+            </div>
           )}
 
           {timerState === 'paused' && (
-            <>
+            <div className="flex items-center justify-center gap-2.5 w-full">
               <Button
                 variant="primary"
                 size="lg"
                 onClick={resumeTimer}
-                className="gap-2 px-6 rounded-xl swiftui-press"
+                className="gap-2 flex-1 sm:flex-initial px-6 py-3.5 min-h-[48px] text-base font-semibold rounded-2xl active:scale-[0.96] transition-transform swiftui-press"
               >
                 <Play className="h-5 w-5 fill-current" />
                 <span>Resume</span>
@@ -283,14 +283,14 @@ export const FocusView: React.FC = () => {
                 variant="outline"
                 size="lg"
                 onClick={stopTimer}
-                className="gap-2 rounded-xl swiftui-press"
+                className="gap-2 px-6 py-3.5 min-h-[48px] rounded-2xl active:scale-[0.96] transition-transform swiftui-press"
               >
                 <Square className="h-4 w-4" />
                 <span>Reset</span>
               </Button>
-            </>
+            </div>
           )}
-        </HStack>
+        </div>
 
         {/* Focus Intention & Dynamic Hashtags Panel */}
         <div className="mt-8 w-full max-w-lg p-5 rounded-2xl border border-white/80 dark:border-white/10 bg-white/75 dark:bg-zinc-900/75 backdrop-blur-2xl space-y-3.5 interactive-card apple-card-surface liquid-glass-card liquid-glass-interactive">

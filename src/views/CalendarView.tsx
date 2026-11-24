@@ -451,9 +451,9 @@ export const CalendarView: React.FC = () => {
 
   return (
     <div className="flex h-full flex-col bg-transparent overflow-hidden select-none">
-      {/* Top Google Calendar Toolbar */}
-      <div className="flex flex-wrap items-center justify-between px-6 py-3 border-b border-white/80 dark:border-white/10 gap-4 bg-white/75 dark:bg-zinc-950/75 backdrop-blur-3xl shadow-[0_2px_12px_-2px_rgba(0,0,0,0.03)] liquid-glass">
-        <HStack alignment="center" spacing={3}>
+      {/* Top Google Calendar Toolbar (Condensed Responsive Toolbar) */}
+      <div className="flex flex-wrap items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3 border-b border-white/80 dark:border-white/10 gap-2.5 sm:gap-4 bg-white/75 dark:bg-zinc-950/75 backdrop-blur-3xl shadow-[0_2px_12px_-2px_rgba(0,0,0,0.03)] liquid-glass">
+        <div className="flex items-center gap-1.5 sm:gap-3 flex-wrap">
           <Button
             variant="primary"
             size="sm"
@@ -468,23 +468,23 @@ export const CalendarView: React.FC = () => {
             Today
           </Button>
 
-          <HStack alignment="center" spacing={1}>
+          <div className="flex items-center gap-0.5">
             <Button variant="ghost" size="icon" onClick={handlePrev} className="h-8 w-8 swiftui-press">
               <ChevronLeft className="h-4 w-4" />
             </Button>
             <Button variant="ghost" size="icon" onClick={handleNext} className="h-8 w-8 swiftui-press">
               <ChevronRight className="h-4 w-4" />
             </Button>
-          </HStack>
+          </div>
 
-          <h2 className="text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 min-w-44">
+          <h2 className="text-sm sm:text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 min-w-0 sm:min-w-44 truncate">
             {headerDateString}
           </h2>
-        </HStack>
+        </div>
 
-        <HStack alignment="center" spacing={3}>
+        <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end overflow-x-auto no-scrollbar py-0.5">
           {/* Search Bar */}
-          <div className="relative w-48 sm:w-60">
+          <div className="relative flex-1 sm:w-48 lg:w-60 min-w-[120px] max-w-[200px] sm:max-w-none">
             <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-400" />
             <input
               type="text"
@@ -501,7 +501,7 @@ export const CalendarView: React.FC = () => {
             size="sm"
             onClick={handleSyncOrReconnect}
             disabled={isSyncing || isReconnecting}
-            className={`h-8 text-xs gap-1.5 px-2.5 rounded-lg swiftui-press ${
+            className={`h-8 text-xs gap-1.5 px-2.5 rounded-lg swiftui-press shrink-0 ${
               isGoogleTokenExpired
                 ? 'text-amber-700 dark:text-amber-400 border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
@@ -525,19 +525,21 @@ export const CalendarView: React.FC = () => {
           </Button>
 
           {/* Apple Segmented View Switcher */}
-          <SwiftUISegmentedControl
-            options={[
-              { value: 'day', label: 'day' },
-              { value: 'week', label: 'week' },
-              { value: 'month', label: 'month' },
-              { value: 'agenda', label: 'agenda' },
-            ]}
-            value={viewMode}
-            onChange={(m) => setViewMode(m as ViewMode)}
-            className="capitalize"
-            ariaLabel="Calendar view switcher"
-          />
-        </HStack>
+          <div className="shrink-0">
+            <SwiftUISegmentedControl
+              options={[
+                { value: 'day', label: 'day' },
+                { value: 'week', label: 'week' },
+                { value: 'month', label: 'month' },
+                { value: 'agenda', label: 'agenda' },
+              ]}
+              value={viewMode}
+              onChange={(m) => setViewMode(m as ViewMode)}
+              className="capitalize"
+              ariaLabel="Calendar view switcher"
+            />
+          </div>
+        </div>
       </div>
 
       {/* Main Content Body: Left Mini-Calendar/List + Right Grid */}
@@ -801,7 +803,7 @@ export const CalendarView: React.FC = () => {
 
           {/* Day View */}
           {viewMode === 'day' && (
-            <div className="max-w-4xl mx-auto py-4 px-4">
+            <div className="max-w-4xl mx-auto py-3 px-2.5 sm:px-4 space-y-3">
               {/* All-Day Events in Day View */}
               {filteredEvents.filter((ev) => matchEventDayHour(ev, format(currentDate, 'yyyy-MM-dd')) && ev.allDay).length > 0 && (
                 <div className="p-3 mb-4 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 space-y-2">
@@ -872,8 +874,8 @@ export const CalendarView: React.FC = () => {
                   const hourTasks = filteredTasks.filter((t) => matchTaskDay(t, dayStr, hour));
 
                   return (
-                    <div key={hour} className="flex min-h-[54px] p-2 hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30">
-                      <div className="w-16 font-mono text-xs text-zinc-400">
+                    <div key={hour} className="flex min-h-[48px] sm:min-h-[54px] p-1.5 sm:p-2 hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30">
+                      <div className="w-12 sm:w-16 font-mono text-xs text-zinc-400 shrink-0 pt-0.5">
                         {hour}:00
                       </div>
                       <div
@@ -1072,7 +1074,7 @@ export const CalendarView: React.FC = () => {
 
           {/* Agenda View */}
           {viewMode === 'agenda' && (
-            <div className="max-w-3xl mx-auto p-6 space-y-4">
+            <div className="max-w-3xl mx-auto p-3.5 sm:p-6 space-y-3 sm:space-y-4">
               {filteredEvents.length === 0 && filteredTasks.length === 0 ? (
                 <div className="py-12 text-center text-xs text-zinc-400">
                   No upcoming events or scheduled tasks match your filter.

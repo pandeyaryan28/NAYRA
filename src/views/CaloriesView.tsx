@@ -156,7 +156,7 @@ export const CaloriesView: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto p-6 md:p-8 space-y-8 select-none">
+    <div className="max-w-5xl mx-auto p-3.5 sm:p-6 md:p-8 space-y-6 sm:space-y-8 select-none">
       {/* Header & Date Navigation */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800 gap-4 card-enter">
         <div>
@@ -169,20 +169,20 @@ export const CaloriesView: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           {!isSelectedToday && (
-            <Button variant="outline" size="sm" onClick={handleToday} className="transition-transform active:scale-95">
+            <Button variant="outline" size="sm" onClick={handleToday} className="transition-transform active:scale-95 min-h-[36px]">
               Today
             </Button>
           )}
-          <div className="flex items-center border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md px-2.5 py-1 gap-2 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-            <button onClick={handlePrevDay} className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer">
+          <div className="flex items-center border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md px-2.5 py-1 gap-2 shadow-[0_1px_3px_rgba(0,0,0,0.03)] min-h-[36px]">
+            <button onClick={handlePrevDay} className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer p-1">
               <ChevronLeft className="h-4 w-4" />
             </button>
             <span className="font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200 min-w-28 text-center">
               {format(selectedDate, 'MMM d, yyyy')}
             </span>
-            <button onClick={handleNextDay} className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer">
+            <button onClick={handleNextDay} className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer p-1">
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
@@ -190,7 +190,7 @@ export const CaloriesView: React.FC = () => {
             variant="primary"
             size="sm"
             onClick={handleOpenCreate}
-            className="gap-1.5 transition-transform active:scale-95"
+            className="gap-1.5 transition-transform active:scale-95 min-h-[36px]"
           >
             <Plus className="h-4 w-4" />
             <span>Log Food</span>
@@ -212,7 +212,7 @@ export const CaloriesView: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-5">
-            <div className="shrink-0">
+            <div className="shrink-0 mx-auto sm:mx-0">
               <SwiftUIGauge
                 rings={activityRings}
                 size={110}
@@ -249,13 +249,13 @@ export const CaloriesView: React.FC = () => {
               </div>
 
               {/* Quick Add Bar */}
-              <div className="flex items-center gap-2 pt-1">
+              <div className="flex items-center gap-2 pt-1 flex-wrap">
                 <span className="text-[11px] text-zinc-400 font-mono">Quick add:</span>
                 {[100, 250, 500].map((c) => (
                   <button
                     key={c}
                     onClick={() => handleQuickAdd(c)}
-                    className="px-2 py-0.5 rounded-md border border-black/[0.06] dark:border-white/[0.1] bg-white/60 dark:bg-zinc-800/60 hover:bg-white dark:hover:bg-zinc-800 text-[10px] font-mono text-zinc-600 dark:text-zinc-300 transition-all swiftui-press shadow-xs"
+                    className="min-h-[32px] px-2.5 py-1 rounded-lg border border-black/[0.06] dark:border-white/[0.1] bg-white/60 dark:bg-zinc-800/60 hover:bg-white dark:hover:bg-zinc-800 text-[11px] font-mono font-medium text-zinc-600 dark:text-zinc-300 transition-all swiftui-press active:scale-95 shadow-xs"
                   >
                     +{c}
                   </button>
@@ -407,7 +407,7 @@ export const CaloriesView: React.FC = () => {
           </span>
         </div>
 
-        <div className="h-40 flex items-end justify-between gap-3 pt-4 px-2">
+        <div className="h-40 flex items-end justify-between gap-1.5 sm:gap-3 pt-4 px-1 sm:px-2 overflow-x-auto no-scrollbar scroll-smooth touch-pan-x">
           {past7Days.map((d) => {
             const heightPercent = Math.min(100, Math.round((d.calories / (settings.dailyCalorieTarget * 1.2)) * 100));
             const isTargetMet = d.calories <= settings.dailyCalorieTarget && d.calories > 0;
