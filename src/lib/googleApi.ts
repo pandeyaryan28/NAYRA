@@ -496,7 +496,7 @@ export async function updateGoogleTask(
       payload.completed = null;
     }
   }
-  if (task.due !== undefined) {
+  if ('due' in task) {
     payload.due = task.due ? (task.due.includes('T') ? formatGoogleDateTime(task.due) : `${task.due}T00:00:00.000Z`) : null;
   }
 

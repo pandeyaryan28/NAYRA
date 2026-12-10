@@ -66,6 +66,7 @@ import {
   deleteDoc,
   doc,
   writeBatch,
+  deleteField,
   sanitizeForFirestore,
   GUEST_USER_ID,
   syncActiveTasksToFirestore,
@@ -2274,7 +2275,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (updatedSnapshot) {
       persistActiveTasks(tasksRef.current, 'webApp');
       if (effectiveUid) {
-        setDoc(doc(getUserTasksCollection(effectiveUid), id), sanitizeForFirestore(updatedSnapshot), { merge: true }).catch(console.warn);
+        const firestorePayload = sanitizeForFirestore(updatedSnapshot);
+        if ('due' in partial && !partial.due) {
+          firestorePayload.due = deleteField();
+        }
+        setDoc(doc(getUserTasksCollection(effectiveUid), id), firestorePayload, { merge: true }).catch(console.warn);
       }
     }
   };

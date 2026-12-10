@@ -144,6 +144,9 @@ export const TasksView: React.FC = () => {
   const tomorrowBtnRef = useRef<HTMLButtonElement>(null);
   const calendarBtnRef = useRef<HTMLButtonElement>(null);
   const datePickerInputRef = useRef<HTMLInputElement>(null);
+  const editDatePickerRef = useRef<HTMLInputElement>(null);
+  const inlineDateInputRef = useRef<HTMLInputElement>(null);
+  const [inlineDateTaskId, setInlineDateTaskId] = useState<string | null>(null);
   const addBtnRef = useRef<HTMLButtonElement>(null);
   const isSubmittingTaskRef = useRef<boolean>(false);
   const [isReconnecting, setIsReconnecting] = useState(false);
@@ -841,6 +844,47 @@ export const TasksView: React.FC = () => {
     }
   };
 
+  const normalizeDueToDateInput = (due?: string): string => {
+    if (!due) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(due)) return due;
+    try {
+      return format(parseISO(due), 'yyyy-MM-dd');
+    } catch {
+      return due.slice(0, 10);
+    }
+  };
+
+  const handleOpenEditCalendar = () => {
+    if (editDatePickerRef.current) {
+      if (typeof (editDatePickerRef.current as any).showPicker === 'function') {
+        try {
+          (editDatePickerRef.current as any).showPicker();
+          return;
+        } catch {
+          // fallback below
+        }
+      }
+      editDatePickerRef.current.focus();
+      editDatePickerRef.current.click();
+    }
+  };
+
+  const handleInlineDateTrigger = (e: React.MouseEvent, task: TaskItem) => {
+    e.stopPropagation();
+    const input = inlineDateInputRef.current;
+    if (input && typeof (input as any).showPicker === 'function') {
+      setInlineDateTaskId(task.id);
+      input.value = normalizeDueToDateInput(task.due);
+      try {
+        (input as any).showPicker();
+        return;
+      } catch {
+        // fallback to modal
+      }
+    }
+    openEditModal(task);
+  };
+
   const lastSubmittedRef = useRef<{ title: string; time: number } | null>(null);
 
   const handleQuickAdd = async (e?: React.FormEvent, overrideDate?: string) => {
@@ -1007,7 +1051,7 @@ export const TasksView: React.FC = () => {
     const { cleanTitle } = cleanTitleWithHashtags(task.title);
     setEditTitle(cleanTitle || task.title);
     setEditNotes(task.notes || '');
-    setEditDue(task.due || '');
+    setEditDue(normalizeDueToDateInput(task.due));
     setEditPriority(task.priority);
     setEditStarred(Boolean(task.starred));
     setEditTags(getEffectiveTaskTags(task));
@@ -1205,22 +1249,31 @@ export const TasksView: React.FC = () => {
         <div className="flex items-center justify-between gap-2 mt-3 pt-2 border-t border-zinc-100 dark:border-white/[0.04]">
           <div className="flex items-center gap-1.5 flex-wrap min-w-0">
             {t.due ? (
-              <span
-                className={`text-[10px] font-medium px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0 ${
+              <button
+                type="button"
+                onClick={(e) => handleInlineDateTrigger(e, t)}
+                className={`text-[10px] font-medium px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0 cursor-pointer hover:opacity-80 transition-opacity ${
                   isOverdue
                     ? 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 font-semibold'
                     : isDueToday
                     ? 'text-[#007AFF] dark:text-[#0A84FF] bg-blue-50 dark:bg-blue-950/40 font-semibold'
                     : 'text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-white/[0.06]'
                 }`}
+                title="Update due date"
               >
                 <Clock className="h-2.5 w-2.5 shrink-0" />
                 <span>{formatGoogleTasksDue(t.due)}</span>
-              </span>
+              </button>
             ) : (
-              <span className="text-[10px] text-zinc-400 dark:text-zinc-600 font-mono">
-                No due date
-              </span>
+              <button
+                type="button"
+                onClick={(e) => handleInlineDateTrigger(e, t)}
+                className="text-[10px] text-zinc-400 dark:text-zinc-500 hover:text-[#007AFF] dark:hover:text-[#0A84FF] font-mono flex items-center gap-1 px-1.5 py-0.5 rounded-md hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                title="Add due date"
+              >
+                <CalendarIcon className="h-2.5 w-2.5 shrink-0" />
+                <span>Add date</span>
+              </button>
             )}
 
             {t.totalFocusSeconds > 0 && (
@@ -1396,6 +1449,17 @@ export const TasksView: React.FC = () => {
 
             {/* Quick Actions (Hover Reveal for Zero Clutter) */}
             <HStack alignment="center" spacing={1} className="shrink-0">
+              {/* Quick date add/update button */}
+              <button
+                type="button"
+                onClick={(e) => handleInlineDateTrigger(e, t)}
+                className="p-1 rounded-lg text-zinc-400 hover:text-[#007AFF] dark:hover:text-[#0A84FF] opacity-0 group-hover:opacity-100 transition-all duration-150 swiftui-press cursor-pointer"
+                title={t.due ? 'Update due date' : 'Add due date'}
+                aria-label={t.due ? 'Update due date' : 'Add due date'}
+              >
+                <CalendarIcon className="h-3.5 w-3.5" />
+              </button>
+
               {/* Star toggle button */}
               <button
                 type="button"
@@ -1713,6 +1777,17 @@ export const TasksView: React.FC = () => {
 
         {/* Actions (Smooth Fade on Hover) */}
         <HStack alignment="center" spacing={1} className="shrink-0 ml-3">
+          {/* Quick date add/update button */}
+          <button
+            type="button"
+            onClick={(e) => handleInlineDateTrigger(e, t)}
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-[#007AFF] dark:hover:text-[#0A84FF] opacity-0 group-hover:opacity-100 transition-colors cursor-pointer swiftui-press"
+            title={t.due ? 'Update due date' : 'Add due date'}
+            aria-label={t.due ? 'Update due date' : 'Add due date'}
+          >
+            <CalendarIcon className="h-4 w-4" />
+          </button>
+
           {/* Star toggle button */}
           <button
             type="button"
@@ -2833,6 +2908,21 @@ export const TasksView: React.FC = () => {
         )}
       </div>
 
+      {/* Shared hidden inline date picker for quick task date updates */}
+      <input
+        ref={inlineDateInputRef}
+        type="date"
+        className="sr-only"
+        tabIndex={-1}
+        aria-label="Quick update task due date"
+        onChange={(e) => {
+          if (inlineDateTaskId) {
+            updateTask(inlineDateTaskId, { due: e.target.value || undefined });
+            setInlineDateTaskId(null);
+          }
+        }}
+      />
+
       {/* Edit Task Modal */}
       {/* Edit Task Modal (Streamlined Google Tasks & SwiftUI Experience) */}
       <Modal
@@ -2922,50 +3012,75 @@ export const TasksView: React.FC = () => {
           </div>
 
           {/* Minimal Google Tasks / Apple Reminders Quick Metadata Bar */}
-          <HStack alignment="center" spacing={2} wrap className="pt-0.5">
-            {/* Due Date Chip */}
-            <div className="relative flex items-center">
-              <label
-                htmlFor="edit-task-due-picker"
-                className={`flex items-center gap-1.5 h-7 px-2.5 rounded-lg border text-xs font-medium cursor-pointer transition-all swiftui-press ${
-                  editDue
-                    ? 'bg-blue-500/15 dark:bg-blue-500/20 border-[#007AFF]/40 dark:border-[#0A84FF]/40 text-[#007AFF] dark:text-[#0A84FF] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
-                    : 'bg-white/50 dark:bg-white/[0.05] backdrop-blur-md border-black/[0.06] dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white/80 dark:hover:bg-white/10'
+          <div className="space-y-2.5 pt-0.5">
+            <HStack alignment="center" spacing={1.5} wrap>
+              {/* Today Pill */}
+              <button
+                type="button"
+                onClick={() => setEditDue(editDue === todayDateStr ? '' : todayDateStr)}
+                className={`h-7 px-2.5 rounded-full text-xs font-medium transition-all swiftui-press cursor-pointer ${
+                  editDue === todayDateStr
+                    ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] font-semibold'
+                    : 'bg-white/50 dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white/80 dark:hover:bg-white/10'
                 }`}
               >
-                <CalendarIcon className="h-3 w-3 shrink-0" />
-                <span>{editDue ? formatGoogleTasksDue(editDue) : 'Add date/time'}</span>
-                {editDue && (
-                  <span
-                    role="button"
-                    tabIndex={0}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setEditDue('');
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setEditDue('');
-                      }
-                    }}
-                    className="ml-1 p-0.5 hover:text-rose-500 rounded-sm cursor-pointer"
-                    title="Clear due date"
-                  >
-                    <X className="h-3 w-3" />
+                Today
+              </button>
+
+              {/* Tomorrow Pill */}
+              <button
+                type="button"
+                onClick={() => setEditDue(editDue === tomorrowDateStr ? '' : tomorrowDateStr)}
+                className={`h-7 px-2.5 rounded-full text-xs font-medium transition-all swiftui-press cursor-pointer ${
+                  editDue === tomorrowDateStr
+                    ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] font-semibold'
+                    : 'bg-white/50 dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white/80 dark:hover:bg-white/10'
+                }`}
+              >
+                Tomorrow
+              </button>
+
+              {/* Custom Date Picker Trigger + Clear Button */}
+              <div className="relative flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={handleOpenEditCalendar}
+                  className={`flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-xs font-medium cursor-pointer transition-all swiftui-press ${
+                    editDue && editDue !== todayDateStr && editDue !== tomorrowDateStr
+                      ? 'bg-[#007AFF] text-white border-[#007AFF] shadow-[0_2px_8px_rgba(0,122,255,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] font-semibold'
+                      : 'bg-white/50 dark:bg-white/[0.05] backdrop-blur-md border-black/[0.06] dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white/80 dark:hover:bg-white/10'
+                  }`}
+                >
+                  <CalendarIcon className="h-3 w-3 shrink-0" />
+                  <span>
+                    {editDue && editDue !== todayDateStr && editDue !== tomorrowDateStr
+                      ? formatGoogleTasksDue(editDue)
+                      : 'Pick date'}
                   </span>
+                </button>
+                <input
+                  ref={editDatePickerRef}
+                  id="edit-task-due-picker"
+                  type="date"
+                  value={editDue}
+                  onChange={(e) => setEditDue(e.target.value)}
+                  className="sr-only"
+                  tabIndex={-1}
+                  aria-label="Due date"
+                />
+                {editDue && (
+                  <button
+                    type="button"
+                    onClick={() => setEditDue('')}
+                    className="h-7 w-7 flex items-center justify-center rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-zinc-500 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer swiftui-press"
+                    title="Clear due date"
+                    aria-label="Clear due date"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
                 )}
-              </label>
-              <input
-                id="edit-task-due-picker"
-                type="date"
-                value={editDue}
-                onChange={(e) => setEditDue(e.target.value)}
-                className="absolute inset-0 opacity-0 cursor-pointer pointer-events-auto w-full h-full"
-              />
-            </div>
+              </div>
+            </HStack>
 
             {/* Priority Segmented Chip Selector */}
             <HStack alignment="center" spacing={0.5} className="rounded-lg p-0.5 bg-white/50 dark:bg-white/[0.05] backdrop-blur-md border border-black/[0.06] dark:border-white/[0.08]">
@@ -2999,7 +3114,7 @@ export const TasksView: React.FC = () => {
                 );
               })}
             </HStack>
-          </HStack>
+          </div>
 
           {/* Subtasks Section (Minimal Google Tasks Checklist) */}
           <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.06] space-y-1.5">
